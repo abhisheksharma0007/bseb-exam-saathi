@@ -235,3 +235,15 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 .choice-active { background: var(--gradient-primary) !important; color: var(--primary-foreground) !important; border-color: transparent !important; box-shadow: 0 8px 18px -10px oklch(0.45 0.2 262 / .8); }
+/* Real 3D icon tiles: soft tinted squircle behind a colourful illustration */
+.quick-tile3d { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; transition: transform 160ms ease; }
+.quick-tile3d.tile-blue { background: linear-gradient(160deg, oklch(0.96 0.04 240), oklch(0.9 0.07 245)); }
+.quick-tile3d.tile-green { background: linear-gradient(160deg, oklch(0.96 0.05 150), oklch(0.9 0.09 150)); }
+.quick-tile3d.tile-orange { background: linear-gradient(160deg, oklch(0.97 0.05 70), oklch(0.91 0.1 65)); }
+.quick-tile3d.tile-rose { background: linear-gradient(160deg, oklch(0.97 0.04 15), oklch(0.91 0.08 10)); }
+.quick-tile3d.tile-violet { background: linear-gradient(160deg, oklch(0.96 0.04 300), oklch(0.9 0.08 300)); }
+.quick-tile3d.tile-navy { background: linear-gradient(160deg, oklch(0.95 0.04 260), oklch(0.88 0.08 262)); }
+.quick-tile3d.tile-teal { background: linear-gradient(160deg, oklch(0.96 0.04 190), oklch(0.9 0.07 190)); }
+.quick-tile3d.tile-sky { background: linear-gradient(160deg, oklch(0.96 0.03 90), oklch(0.92 0.07 85)); }
+.quick-tile3d img { filter: drop-shadow(0 6px 8px oklch(0.3 0.08 260 / .28)); }
+.dashboard-quick a:hover .quick-tile3d, .dashboard-quick a:active .quick-tile3d { transform: translateY(-3px) scale(1.05); }

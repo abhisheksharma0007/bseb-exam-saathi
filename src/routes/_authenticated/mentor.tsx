@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { Compass, RotateCcw, Square, Zap, NotebookPen, ArrowRight } from "lucide-react";
+import { Square, ArrowRight } from "lucide-react";
+import { ICONS3D } from "@/lib/icons3d";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -66,7 +67,7 @@ function Mentor() {
           <p className="mt-4 text-[11px] text-muted-foreground">यह केवल आपकी तैयारी का संकेत है, आधिकारिक परिणाम या बोर्ड अंकों की गारंटी नहीं। जिन हिस्सों का डेटा नहीं है उन्हें गिनती से बाहर रखा गया है।</p>
         </section>
         <section className="flex flex-col border-y border-leaf/25 bg-leaf-soft/40 p-5">
-          <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-leaf-soft text-leaf"><Compass className="h-5 w-5" /></span><p className="font-bold">आज क्या पढ़ूँ?</p></div>
+          <div className="flex items-center gap-2"><span className="quick-tile3d tile-green"><img src={ICONS3D.ai} alt="" width={160} height={160} loading="lazy" className="h-10 w-10 object-contain" /></span><p className="font-bold">आज क्या पढ़ूँ?</p></div>
           {!plan && !busy && <p className="mt-2 text-sm text-muted-foreground">Mentor आपकी महारत, गलतियों, टेस्ट और रिवीजन को देखकर आज का ठोस प्लान बनाएगा।</p>}
           {plan ? <div className="prose-note mt-3 max-h-[28rem] overflow-y-auto text-sm"><ReactMarkdown>{plan}</ReactMarkdown></div> : busy && <p className="mt-3 animate-pulse text-sm text-muted-foreground">आपका डेटा देख रहा हूँ…</p>}
           <div className="mt-auto flex gap-2 pt-4">
@@ -75,9 +76,9 @@ function Mentor() {
         </section>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        <Link to="/revision"><Card className="h-full hover:border-primary"><RotateCcw className="h-5 w-5 text-primary" /><p className="mt-2 font-bold">आज का रिवीजन</p><p className="text-sm text-muted-foreground">{r ? `${r.revision_due} प्रश्न बाकी` : "…"}</p></Card></Link>
-        <Link to="/practice/smart"><Card className="h-full hover:border-primary"><Zap className="h-5 w-5 text-saffron" /><p className="mt-2 font-bold">स्मार्ट अभ्यास</p><p className="text-sm text-muted-foreground">आपके स्तर के अनुसार प्रश्न</p></Card></Link>
-        <Link to="/mistakes"><Card className="h-full hover:border-primary"><NotebookPen className="h-5 w-5 text-leaf" /><p className="mt-1 font-bold">गलती नोटबुक</p><p className="text-sm text-muted-foreground">गलत प्रश्न दोबारा करें</p></Card></Link>
+        <Link to="/revision"><Card className="h-full hover:border-primary"><span className="quick-tile3d tile-blue"><img src={ICONS3D.progress} alt="" width={160} height={160} loading="lazy" className="h-10 w-10 object-contain" /></span><p className="mt-3 font-bold">आज का रिवीजन</p><p className="text-sm text-muted-foreground">{r ? `${r.revision_due} प्रश्न बाकी` : "…"}</p></Card></Link>
+        <Link to="/practice/smart"><Card className="h-full hover:border-primary"><span className="quick-tile3d tile-orange"><img src={ICONS3D.mcq} alt="" width={160} height={160} loading="lazy" className="h-10 w-10 object-contain" /></span><p className="mt-3 font-bold">स्मार्ट अभ्यास</p><p className="text-sm text-muted-foreground">आपके स्तर के अनुसार प्रश्न</p></Card></Link>
+        <Link to="/mistakes"><Card className="h-full hover:border-primary"><span className="quick-tile3d tile-rose"><img src={ICONS3D.paper} alt="" width={160} height={160} loading="lazy" className="h-10 w-10 object-contain" /></span><p className="mt-3 font-bold">गलती नोटबुक</p><p className="text-sm text-muted-foreground">गलत प्रश्न दोबारा करें</p></Card></Link>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <Card><p className="font-bold">विषय-वार तैयारी</p><div className="mt-3 space-y-3">{bySubject.map(({ s, n, v }) => <div key={s.id}><div className="mb-1 flex justify-between text-sm"><span>{s.name_hi}</span><span className="text-xs text-muted-foreground">{v == null ? "डेटा नहीं" : `${v}% · ${n} अध्याय`}</span></div><Bar v={v} /></div>)}</div></Card>

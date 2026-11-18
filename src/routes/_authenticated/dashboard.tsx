@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Flame, ListChecks, PlayCircle, Star, Target, TrendingUp, Zap, ArrowUpRight, ArrowRight, Compass, Clock3 } from "lucide-react";
+import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Flame, ListChecks, PlayCircle, Star, Target, TrendingUp, Zap, ArrowUpRight, ArrowRight, Clock3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { classLabel } from "@/lib/labels";
@@ -8,6 +8,7 @@ import { subjectsQuery, myProgressQuery } from "@/lib/queries";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ICONS3D } from "@/lib/icons3d";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{"title": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:title", "content": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -15,14 +16,14 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 const QUICK = [
-  { to: "/study", l: "अध्ययन सामग्री", i: BookOpen, c: "quick-tile tile-blue" },
-  { to: "/practice", l: "MCQ अभ्यास", i: ListChecks, c: "quick-tile tile-green" },
-  { to: "/pyq", l: "PYQ", i: FileText, c: "quick-tile tile-orange" },
-  { to: "/vvi", l: "VVI प्रश्न", i: Star, c: "quick-tile tile-rose" },
-  { to: "/mock-tests", l: "मॉक टेस्ट", i: ClipboardList, c: "quick-tile tile-violet" },
-  { to: "/ai-teacher", l: "AI Teacher", i: Bot, c: "quick-tile tile-navy" },
-  { to: "/mock-tests", l: "मॉडल पेपर", i: FileText, c: "quick-tile tile-teal" },
-  { to: "/profile", l: "मेरी प्रगति", i: TrendingUp, c: "quick-tile tile-sky" },
+  { to: "/study", l: "अध्ययन सामग्री", i: BookOpen, c: "quick-tile tile-blue", img: ICONS3D.study },
+  { to: "/practice", l: "MCQ अभ्यास", i: ListChecks, c: "quick-tile tile-green", img: ICONS3D.mcq },
+  { to: "/pyq", l: "PYQ", i: FileText, c: "quick-tile tile-orange", img: ICONS3D.pyq },
+  { to: "/vvi", l: "VVI प्रश्न", i: Star, c: "quick-tile tile-rose", img: ICONS3D.vvi },
+  { to: "/mock-tests", l: "मॉक टेस्ट", i: ClipboardList, c: "quick-tile tile-violet", img: ICONS3D.mock },
+  { to: "/ai-teacher", l: "AI Teacher", i: Bot, c: "quick-tile tile-navy", img: ICONS3D.ai },
+  { to: "/mock-tests", l: "मॉडल पेपर", i: FileText, c: "quick-tile tile-teal", img: ICONS3D.paper },
+  { to: "/profile", l: "मेरी प्रगति", i: TrendingUp, c: "quick-tile tile-sky", img: ICONS3D.progress },
 ] as const;
 
 function Dashboard() {
@@ -90,7 +91,7 @@ function Dashboard() {
       </div>
       <section>
         <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">पढ़ाई के लिए सब कुछ</h2><span className="text-xs text-muted-foreground">आपकी कक्षा के अनुसार</span></div>
-        <div className="dashboard-quick grid grid-cols-4 gap-x-2 gap-y-4 md:grid-cols-8">{QUICK.map((q) => <Link key={q.l} to={q.to} className="group flex min-h-20 min-w-0 flex-col items-center justify-center gap-2 p-1 text-center text-xs font-semibold"><span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg transition-colors ${q.c}`}><q.i className="h-6 w-6" /></span><span className="leading-tight">{q.l}</span></Link>)}</div>
+        <div className="dashboard-quick grid grid-cols-4 gap-x-2 gap-y-4 md:grid-cols-8">{QUICK.map((q) => <Link key={q.l} to={q.to} className="group flex min-h-20 min-w-0 flex-col items-center justify-center gap-2 p-1 text-center text-xs font-semibold"><span className={`quick-tile3d ${q.c.replace("quick-tile ", "")}`}><img src={q.img} alt="" width={160} height={160} loading="lazy" className="h-11 w-11 object-contain" /></span><span className="leading-tight">{q.l}</span></Link>)}</div>
       </section>
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
         <section className="dashboard-section">
@@ -103,7 +104,7 @@ function Dashboard() {
           <div className="mt-4 space-y-2">{tasks.isPending ? <Skeleton className="h-10" /> : !tasks.data?.length ? <Link to="/study-planner" className="flex items-center justify-between text-sm text-primary">आज के टास्क जोड़ें <ArrowRight className="h-4 w-4" /></Link> : tasks.data.map((t) => <p key={t.id} className={`text-sm ${t.done ? "line-through opacity-60" : ""}`}>• {t.title}</p>)}</div>
         </section>
       </div>
-      <Link to="/mentor" className="flex items-center gap-3 border-y bg-leaf-soft/50 px-4 py-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-leaf-soft text-leaf"><Compass className="h-6 w-6" /></span><div className="flex-1"><h2 className="font-bold">मेरा Exam Mentor</h2><p className="text-sm text-muted-foreground">आपकी तैयारी और आज का व्यक्तिगत प्लान</p></div><ArrowRight className="h-5 w-5 text-leaf" /></Link>
+      <Link to="/mentor" className="flex items-center gap-3 border-y bg-leaf-soft/50 px-4 py-4"><span className="quick-tile3d tile-green shrink-0"><img src={ICONS3D.ai} alt="" width={160} height={160} loading="lazy" className="h-10 w-10 object-contain" /></span><div className="flex-1"><h2 className="font-bold">मेरा Exam Mentor</h2><p className="text-sm text-muted-foreground">आपकी तैयारी और आज का व्यक्तिगत प्लान</p></div><ArrowRight className="h-5 w-5 text-leaf" /></Link>
       <div className="grid gap-6 md:grid-cols-3">
         <section className="dashboard-section"><h2 className="flex items-center gap-2 font-bold"><Clock3 className="h-4 w-4 text-muted-foreground" /> हाल में पढ़े अध्याय</h2><div className="space-y-2 text-sm">{recent.length === 0 ? <p className="text-muted-foreground">अभी तक कोई अध्याय नहीं पढ़ा।</p> : recent.map((r) => <Link key={r.chapter_id} to="/chapters/$id" params={{ id: r.chapter_id }} className="block text-primary">{(r.chapters as { title_hi: string } | null)?.title_hi}</Link>)}</div></section>
         <section className="dashboard-section"><h2 className="font-bold">कमज़ोर अध्याय</h2><div className="space-y-2 text-sm">{weak.length === 0 ? <p className="text-muted-foreground">कम से कम 3 प्रश्न हल करने पर यहाँ दिखेंगे।</p> : weak.map((w) => <Link key={w.id} to="/practice/$id" params={{ id: w.id }} className="block text-destructive">{w.title_hi} → अभ्यास</Link>)}</div></section>
