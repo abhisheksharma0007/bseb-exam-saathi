@@ -1,3 +1,4 @@
+import { ICONS3D } from "@/lib/icons3d";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -83,27 +84,28 @@ function Teacher() {
         <div className="mt-3 space-y-1">{convos.data?.map((c) => <Button variant="ghost" key={c.id} onClick={() => open(c.id)} className={`block w-full truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-muted ${conv === c.id ? "bg-primary-soft font-semibold" : ""}`}>{c.title}</Button>)}</div>
       </aside>
       <section className="teacher-workspace flex min-w-0 flex-col overflow-hidden bg-card">
-        <header className="flex items-center gap-2 border-b p-3 sm:gap-3 sm:p-4">
-          <span className="grid h-10 w-10 place-items-center shrink-0 rounded-lg bg-primary-soft text-primary"><GraduationCap className="h-5 w-5" /></span>
-          <div className="min-w-0 flex-1"><p className="font-bold">AI Teacher</p><p className="text-xs text-muted-foreground">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
-          <Button asChild size="sm" className="h-11 w-11 px-0 sm:w-auto sm:px-3" variant="ghost" aria-label="बोलकर पढ़ें"><Link to="/voice-teacher"><Mic /><span className="hidden sm:inline">बोलकर पढ़ें</span></Link></Button>
-          <Button size="icon" variant="ghost" aria-label="नई बातचीत" className="lg:hidden" onClick={() => { setConv(null); setMsgs([]); }}><Plus /></Button>
+        <header className="teacher-head flex items-center gap-2 p-3 sm:gap-3 sm:p-4">
+          <span className="teacher-avatar"><img src={ICONS3D.ai} alt="" width={160} height={160} /><i aria-hidden /></span>
+          <div className="min-w-0 flex-1"><p className="font-display text-lg font-extrabold">AI Teacher</p><p className="text-xs opacity-85">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
+          <Button asChild size="sm" className="teacher-head-btn h-11 w-11 px-0 sm:w-auto sm:px-3" variant="ghost" aria-label="बोलकर पढ़ें"><Link to="/voice-teacher"><Mic /><span className="hidden sm:inline">बोलकर पढ़ें</span></Link></Button>
+          <Button size="icon" variant="ghost" aria-label="नई बातचीत" className="teacher-head-btn lg:hidden" onClick={() => { setConv(null); setMsgs([]); }}><Plus /></Button>
         </header>
-        <div className="teacher-mode flex shrink-0 gap-1 overflow-x-auto border-b bg-muted/40 px-3 py-2" role="radiogroup" aria-label="व्याख्या का तरीका">
+        <div className="teacher-mode flex shrink-0 gap-2 overflow-x-auto px-3 py-3" role="radiogroup" aria-label="व्याख्या का तरीका">
           {([["simple", "सरल व्याख्या"], ["board", "बोर्ड परीक्षा उत्तर"], ["deep", "गहरी अवधारणा"]] as const).map(([k, l]) => (
-            <Button variant="ghost" key={k} role="radio" aria-checked={explain === k} onClick={() => setExplain(k)} className={`h-9 shrink-0 rounded-md px-3 text-xs font-semibold ${explain === k ? "bg-card text-primary shadow-card" : "text-muted-foreground"}`}>{l}</Button>
+            <Button variant="ghost" key={k} role="radio" aria-checked={explain === k} onClick={() => setExplain(k)} className={`teacher-pill h-9 shrink-0 rounded-full px-4 text-xs font-bold ${explain === k ? "is-on" : ""}`}>{l}</Button>
           ))}
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
           {msgs.length === 0 && (
             <div className="teacher-intro mx-auto max-w-lg">
-              <h1 className="text-center text-2xl font-bold text-navy">आज क्या पढ़ें?</h1>
+              <img src={ICONS3D.ai} alt="" width={160} height={160} className="teacher-hero-bot" />
+              <h1 className="text-center font-display text-3xl font-extrabold text-navy">आज क्या <span className="text-saffron">पढ़ें?</span></h1>
               <p className="mt-1 text-center text-sm text-muted-foreground">आपका Bihar Board AI Teacher</p>
-              <div className="mt-4 grid grid-cols-2 gap-2">{STARTERS.map((s, index) => { const Icon = [BookOpen, Calculator, FileText, ListChecks][index] ?? BookOpen; return <Button key={s} variant="outline" onClick={() => send(s)} className="h-auto min-h-24 flex-col items-start gap-2 whitespace-normal px-3 py-3 text-left text-xs font-normal"><Icon className="text-primary" /><span className="leading-snug">{s}</span></Button>; })}</div>
+              <div className="mt-4 grid grid-cols-2 gap-2">{STARTERS.map((s, index) => { const img = [ICONS3D.study, ICONS3D.mcq, ICONS3D.paper, ICONS3D.vvi][index] ?? ICONS3D.study; return <button type="button" key={s} onClick={() => send(s)} className="teacher-starter" data-c={index}><img src={img} alt="" width={160} height={160} loading="lazy" /><span>{s}</span><ArrowUpRight className="teacher-starter-arrow h-4 w-4" /></button>; })}</div>
             </div>
           )}
           {msgs.map((m, i) => m.role === "user" ? (
-            <div key={i} className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-navy px-4 py-2.5 text-sm text-navy-foreground">{m.content}</div>
+            <div key={i} className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm teacher-user-msg px-4 py-2.5 text-sm text-navy-foreground">{m.content}</div>
           ) : (
             <div key={i} className="max-w-[95%]">
               {m.content ? <div className="prose-note text-sm"><ReactMarkdown>{m.content}</ReactMarkdown></div> : <p className="animate-pulse text-sm text-muted-foreground">सोच रहा हूँ…</p>}
@@ -113,16 +115,16 @@ function Teacher() {
           <div ref={end} />
         </div>
         <p className="px-4 text-[11px] text-muted-foreground">AI गलती कर सकता है। महत्वपूर्ण बातें पाठ्यपुस्तक से जाँचें।</p>
-        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="shrink-0 border-t bg-muted/30 p-3">
+        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="teacher-composer shrink-0 p-3">
           {image && <div className="mb-2 flex items-center gap-2 text-xs"><img src={image} alt="" className="h-12 w-12 rounded-lg object-cover" /> फ़ोटो संलग्न <Button variant="ghost" size="icon" type="button" onClick={() => setImage(null)} aria-label="हटाएँ"><X className="h-4 w-4" /></Button></div>}
-          <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="अपना सवाल लिखें…" aria-label="अपना सवाल लिखें" rows={2} className="resize-none border-input bg-card shadow-none"
+          <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="अपना सवाल लिखें…" aria-label="अपना सवाल लिखें" rows={2} className="resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} />
           <div className="mt-2 flex items-center gap-1">
             <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setImage(await fileToDataUrl(f)); e.target.value = ""; }} />
-            <Button type="button" size="icon" variant="ghost" onClick={() => fileRef.current?.click()} aria-label="फ़ोटो जोड़ें"><ImagePlus /></Button>
-            <Button type="button" size="icon" variant="ghost" onClick={listen} aria-label="बोलकर लिखें"><Mic /></Button>
+            <Button type="button" size="icon" variant="ghost" onClick={() => fileRef.current?.click()} className="teacher-tool" data-c={2} aria-label="फ़ोटो जोड़ें"><ImagePlus /></Button>
+            <Button type="button" size="icon" variant="ghost" onClick={listen} className="teacher-tool" data-c={3} aria-label="बोलकर लिखें"><Mic /></Button>
             {busy ? <Button type="button" size="icon" className="ml-auto" variant="outline" onClick={() => abort.current?.abort()} aria-label="रोकें"><Square /></Button>
-              : <Button type="submit" size="icon" className="ml-auto" disabled={!input.trim()} aria-label="भेजें"><Send /></Button>}
+              : <Button type="submit" size="icon" className="teacher-send ml-auto" disabled={!input.trim()} aria-label="भेजें"><Send /></Button>}
           </div>
         </form>
       </section>

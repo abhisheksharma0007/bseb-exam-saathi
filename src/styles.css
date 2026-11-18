@@ -194,7 +194,6 @@
 .dashboard-section a { transition: background-color 180ms; }
 .app-teacher-content { padding-block: 12px; }
 .teacher-workspace { height: calc(100dvh - 154px - env(safe-area-inset-bottom)); min-height: 360px; }
-.teacher-workspace > header { background: var(--card); }
 .teacher-workspace .teacher-intro { padding-block: 14px; }
 .teacher-mode { scrollbar-width: none; }
 .teacher-mode::-webkit-scrollbar { display: none; }
@@ -336,3 +335,31 @@
 .lp-final-img { position: absolute; right: 4%; bottom: -10px; width: 150px; height: 150px; opacity: .95; filter: drop-shadow(0 14px 20px oklch(0.1 0.1 270 / .5)); }
 @media (max-width: 640px) { .lp-final-img { width: 96px; height: 96px; right: -6px; top: 10px; bottom: auto; opacity: .5; } .lp-f1 { right: 0; } .lp-f2, .lp-c2 { left: 0; } .lp-c1 { left: 2%; } }
 @media (prefers-reduced-motion: reduce) { .lp-marquee, .lp-float, .lp-orbit, .lp-c2, .lp-dot { animation: none; } }
+/* ===== AI Teacher pro ===== */
+.teacher-head { position: relative; overflow: hidden; color: var(--primary-foreground); background: var(--gradient-brand); }
+.teacher-head::after { content: ""; position: absolute; right: -40px; top: -50px; width: 160px; height: 160px; border-radius: 9999px; background: radial-gradient(circle, oklch(0.85 0.16 70 / .45), transparent 70%); pointer-events: none; }
+.teacher-avatar { position: relative; display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; background: oklch(1 0 0 / .9); box-shadow: 0 6px 16px -6px oklch(0.1 0.1 270 / .5); }
+.teacher-avatar img { width: 40px; height: 40px; }
+.teacher-avatar i { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border-radius: 9999px; background: oklch(0.72 0.2 145); box-shadow: 0 0 0 2px var(--card); }
+.teacher-head-btn { position: relative; z-index: 1; color: var(--primary-foreground) !important; background: oklch(1 0 0 / .14); border-radius: 9999px; }
+.teacher-head-btn:hover { background: oklch(1 0 0 / .25) !important; }
+.teacher-mode { background: var(--card); border-bottom: 1px solid var(--border); }
+.teacher-pill { color: var(--muted-foreground); background: var(--muted); }
+.teacher-pill.is-on { color: var(--primary-foreground) !important; background: var(--gradient-saffron) !important; box-shadow: 0 8px 18px -10px oklch(0.7 0.18 48 / .9); }
+.teacher-hero-bot { display: block; margin: 4px auto 8px; width: 96px; height: 96px; filter: drop-shadow(0 12px 16px oklch(0.3 0.1 270 / .35)); animation: lp-bob 5s ease-in-out infinite; }
+.teacher-starter { position: relative; display: flex; min-height: 118px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border-radius: 20px; text-align: left; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--foreground); background: var(--chip-bg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--chip-fg) 18%, transparent); transition: transform 160ms ease, box-shadow 160ms ease; }
+.teacher-starter:hover, .teacher-starter:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 24px -14px var(--chip-fg), inset 0 0 0 1.5px var(--chip-fg); }
+.teacher-starter:active { transform: scale(.98); }
+.teacher-starter img { width: 40px; height: 40px; filter: drop-shadow(0 4px 6px oklch(0.2 0.05 260 / .25)); }
+.teacher-starter-arrow { position: absolute; top: 14px; right: 12px; color: var(--chip-fg); }
+.teacher-composer { background: var(--card); }
+.teacher-composer > textarea, .teacher-composer textarea { border-radius: 18px; background: var(--muted) !important; padding: 12px 14px; }
+.teacher-tool { color: var(--chip-fg) !important; background: var(--chip-bg) !important; border-radius: 9999px; }
+.teacher-send { width: 48px; height: 48px; border-radius: 9999px; background: var(--gradient-saffron) !important; color: var(--primary-foreground) !important; box-shadow: 0 10px 20px -10px oklch(0.7 0.18 48 / .9); }
+.teacher-send:disabled { opacity: .45; box-shadow: none; }
+/* Profile panels */
+.profile-panel { padding: 18px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow-card); }
+.profile-panel-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--navy); }
+.profile-panel-title > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--chip-bg); color: var(--chip-fg); }
+.profile-panel-title img { width: 30px; height: 30px; }
+.teacher-user-msg { background: var(--gradient-brand); color: var(--primary-foreground); }

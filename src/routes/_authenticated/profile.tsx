@@ -65,8 +65,8 @@ function Profile() {
           <div key={l} className="profile-stat" data-c={i}><img src={img} alt="" width={160} height={160} loading="lazy" className="h-11 w-11 object-contain" /><div><p className="text-xs font-medium opacity-90">{l}</p><p className="font-display text-2xl font-bold">{v}</p></div></div>
         ))}
       </div>
-      <section className="space-y-5 border-y py-5">
-        <h2 className="font-bold">मेरी जानकारी</h2>
+      <section className="profile-panel space-y-5">
+        <h2 className="profile-panel-title"><span data-c={0}><img src={ICONS3D.profile} alt="" width={160} height={160} /></span>मेरी जानकारी</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><Label htmlFor="pn">नाम</Label><Input id="pn" value={name} onChange={(e) => setName(e.target.value)} className="mt-1" /></div>
           <div><Label htmlFor="pm">मोबाइल</Label><Input id="pm" value={mobile} onChange={(e) => setMobile(e.target.value)} className="mt-1" /></div>
@@ -74,13 +74,13 @@ function Profile() {
           <div className="flex items-center gap-3 pt-6"><Switch checked={visible} onCheckedChange={setVisible} id="lv" /><Label htmlFor="lv">लीडरबोर्ड पर नाम दिखाएँ</Label></div>
         </div>
         <StudentFields v={p} set={setP} />
-        <Button onClick={save} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <Save />}{saving ? "सेव हो रहा है…" : "बदलाव सेव करें"}</Button>
+        <Button onClick={save} disabled={saving} variant="saffron" size="lg" className="w-full sm:w-auto">{saving ? <LoaderCircle className="animate-spin" /> : <Save />}{saving ? "सेव हो रहा है…" : "बदलाव सेव करें"}</Button>
       </section>
-      <section className="space-y-3 border-b py-5">
-        <h2 className="flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-muted-foreground" /> अकाउंट और सुरक्षा</h2>
-        <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); nav({ to: "/login" }); }}><LogOut /> लॉगआउट</Button>
+      <section className="profile-panel space-y-3">
+        <h2 className="profile-panel-title"><span data-c={1} className="nav-chip"><ShieldCheck className="h-5 w-5" /></span>अकाउंट और सुरक्षा</h2>
+        <Button variant="outline" className="w-full justify-start sm:w-auto" onClick={async () => { await supabase.auth.signOut(); nav({ to: "/login" }); }}><LogOut /> लॉगआउट</Button>
         <div>{profile?.deletion_requested_at ? <p className="text-sm text-destructive">हटाने का अनुरोध {new Date(profile.deletion_requested_at).toLocaleDateString("hi-IN")} को भेजा गया।</p>
-          : <Button variant="ghost" className="text-destructive" onClick={requestDeletion}>अकाउंट हटाने का अनुरोध</Button>}</div>
+          : <Button variant="ghost" className="w-full justify-start text-destructive hover:bg-destructive/10 sm:w-auto" onClick={requestDeletion}>अकाउंट हटाने का अनुरोध</Button>}</div>
       </section>
     </div>
   );
