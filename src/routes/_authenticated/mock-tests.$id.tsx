@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/mock-tests/$id")({
-  head: () => ({ meta: [{ title: "टेस्ट — Bihar Board Exam Saathi" }, { name: "description", content: "मॉक टेस्ट दें" }] }),
+  head: () => ({ meta: [{"title": "टेस्ट — Bihar Board Exam Saathi"}, {"name": "description", "content": "मॉक टेस्ट दें"}, {"property": "og:title", "content": "टेस्ट — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "मॉक टेस्ट दें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: TestRunner,
 });
 

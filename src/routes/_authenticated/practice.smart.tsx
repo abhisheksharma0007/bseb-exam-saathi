@@ -11,7 +11,7 @@ import { Card, Empty, PageHeader } from "@/components/app/ui";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/practice/smart")({
-  head: () => ({ meta: [{ title: "स्मार्ट अभ्यास — Bihar Board Exam Saathi" }, { name: "description", content: "आपके प्रदर्शन के अनुसार कठिनाई बदलने वाला अभ्यास" }] }),
+  head: () => ({ meta: [{"title": "स्मार्ट अभ्यास — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपके प्रदर्शन के अनुसार कठिनाई बदलने वाला अभ्यास"}, {"property": "og:title", "content": "स्मार्ट अभ्यास — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपके प्रदर्शन के अनुसार कठिनाई बदलने वाला अभ्यास"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Smart,
 });
 

@@ -8,6 +8,8 @@ import { McqCard } from "./McqCard";
 import { Card, Empty, ErrorBox, SourceBadge } from "./ui";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Search } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 
 const PAGE = 10;
@@ -37,18 +39,22 @@ export function QuestionBrowser({ filter }: { filter: Filter }) {
       return { rows: (data ?? []) as QuestionRow[], count: count ?? 0 };
     },
   });
-  const sel = "h-10 rounded-xl border bg-card px-3 text-sm";
+  const choose = (setter: (v: string) => void) => (value: string) => { setter(value === "all" ? "" : value); setPage(0); };
+  const rows = q.data?.rows ?? [];
   return (
     <div>
-      <div className="mb-4 grid gap-2 sm:grid-cols-4">
-        <Input placeholder="प्रश्न खोजें…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} className="h-10" />
-        <select className={sel} value={subject} onChange={(e) => { setSubject(e.target.value); setPage(0); }} aria-label="विषय"><option value="">सभी विषय</option>{subjects.data?.map((s) => <option key={s.id} value={s.id}>{s.name_hi}</option>)}</select>
-        <select className={sel} value={qtype} onChange={(e) => { setQtype(e.target.value); setPage(0); }} aria-label="प्रकार"><option value="">सभी प्रकार</option><option value="mcq">वस्तुनिष्ठ</option><option value="short">लघु उत्तरीय</option><option value="long">दीर्घ उत्तरीय</option></select>
-        <select className={sel} value={marks} onChange={(e) => { setMarks(e.target.value); setPage(0); }} aria-label="अंक"><option value="">सभी अंक</option>{[1, 2, 3, 5].map((m) => <option key={m} value={m}>{m} अंक</option>)}</select>
+      <div className="mb-5 space-y-3 border-b pb-5">
+        <div className="relative"><Search className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-muted-foreground" /><Input aria-label="प्रश्न खोजें" placeholder="प्रश्न खोजें…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} className="h-11 bg-card pl-10" /></div>
+        <div className="grid grid-cols-3 gap-2">
+          <Select value={subject || "all"} onValueChange={choose(setSubject)}><SelectTrigger aria-label="विषय" className="h-11 bg-card"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">सभी विषय</SelectItem>{subjects.data?.map((s) => <SelectItem key={s.id} value={s.id}>{s.name_hi}</SelectItem>)}</SelectContent></Select>
+          <Select value={qtype || "all"} onValueChange={choose(setQtype)}><SelectTrigger aria-label="प्रकार" className="h-11 bg-card"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">सभी प्रकार</SelectItem><SelectItem value="mcq">वस्तुनिष्ठ</SelectItem><SelectItem value="short">लघु उत्तरीय</SelectItem><SelectItem value="long">दीर्घ उत्तरीय</SelectItem></SelectContent></Select>
+          <Select value={marks || "all"} onValueChange={choose(setMarks)}><SelectTrigger aria-label="अंक" className="h-11 bg-card"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">सभी अंक</SelectItem>{[1, 2, 3, 5].map((m) => <SelectItem key={m} value={String(m)}>{m} अंक</SelectItem>)}</SelectContent></Select>
+        </div>
+        {q.data && <p className="text-xs text-muted-foreground">{q.data.count} प्रश्न मिले</p>}
       </div>
       {q.isPending || subjects.isPending ? <Skeleton className="h-40 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} />
-        : q.data!.rows.length === 0 ? <Empty title="कोई प्रश्न नहीं मिला" hint="सत्यापित प्रश्न जुड़ते ही यहाँ दिखेंगे।" />
-        : <div className="space-y-3">{q.data!.rows.map((r, i) => r.qtype === "mcq" ? <McqCard key={r.id} q={r} index={page * PAGE + i} /> : <SubjectiveCard key={r.id} q={r} />)}</div>}
+        : rows.length === 0 ? <Empty title="कोई प्रश्न नहीं मिला" hint="सत्यापित प्रश्न जुड़ते ही यहाँ दिखेंगे।" />
+        : <div className="space-y-3">{rows.map((r, i) => r.qtype === "mcq" ? <McqCard key={r.id} q={r} index={page * PAGE + i} /> : <SubjectiveCard key={r.id} q={r} />)}</div>}
       {q.data && q.data.count > PAGE && (
         <div className="mt-4 flex items-center justify-center gap-3">
           <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>पिछला</Button>

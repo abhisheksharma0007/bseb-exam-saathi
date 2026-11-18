@@ -1,12 +1,14 @@
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 
 export type StudentPrefs = { class_level: string; stream: string; medium: string; session_label: string };
 
 const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
-  <button type="button" onClick={onClick} aria-pressed={active}
-    className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${active ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary/50"}`}>
-    {children}
-  </button>
+  <Button type="button" variant="outline" onClick={onClick} aria-pressed={active}
+    className={`h-auto min-h-11 whitespace-normal px-2 py-2 text-sm ${active ? "border-primary bg-primary-soft text-primary" : "bg-card hover:border-primary/50"}`}>
+    {active && <Check className="h-3.5 w-3.5" />}{children}
+  </Button>
 );
 
 export function StudentFields({ v, set }: { v: StudentPrefs; set: (p: StudentPrefs) => void }) {

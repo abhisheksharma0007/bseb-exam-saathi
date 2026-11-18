@@ -1,17 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Flame, ListChecks, PlayCircle, Star, Target, TrendingUp, Zap } from "lucide-react";
+import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Flame, ListChecks, PlayCircle, Star, Target, TrendingUp, Zap, ArrowUpRight, ArrowRight, Compass, Clock3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { classLabel } from "@/lib/labels";
 import { subjectsQuery, myProgressQuery } from "@/lib/queries";
-import { Card } from "@/components/app/ui";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "डैशबोर्ड — Bihar Board Exam Saathi" }, { name: "description", content: "आपकी तैयारी का सारांश" }] }),
+  head: () => ({ meta: [{"title": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:title", "content": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Dashboard,
 });
 
@@ -66,83 +65,56 @@ function Dashboard() {
   const todayCount = answers.filter((a) => a.created_at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
 
   return (
-    <div className="space-y-5">
-      <section className="overflow-hidden rounded-3xl bg-hero p-5 text-navy-foreground shadow-lift md:p-7">
-        <p className="text-sm opacity-80">नमस्ते 👋</p>
-        <h1 className="text-2xl font-bold md:text-3xl">{profile?.full_name || "छात्र"}</h1>
-        <p className="mt-1 text-sm opacity-80">{classLabel(profile?.class_level, profile?.stream)} · सत्र {profile?.session_label ?? "—"} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम</p>
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <Stat icon={<Target className="h-4 w-4" />} label="तैयारी" value={`${pct}%`} />
-          <Stat icon={<Flame className="h-4 w-4 text-saffron" />} label="स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />
-          <Stat icon={<Zap className="h-4 w-4 text-saffron" />} label="XP" value={String(profile?.xp ?? 0)} />
-        </div>
-        <div className="mt-4"><Progress value={pct} className="h-2 bg-navy-foreground/20" /></div>
-        {next && <Button asChild variant="saffron" className="mt-5"><Link to="/chapters/$id" params={{ id: next.id }}><PlayCircle /> पढ़ाई जारी रखें</Link></Button>}
+    <div className="space-y-6">
+      <section className="flex flex-wrap items-center justify-between gap-4">
+        <div><p className="text-sm text-muted-foreground">नमस्ते, {profile?.full_name || "छात्र"}</p><h1 className="mt-1 text-2xl font-bold text-navy md:text-3xl">आज की तैयारी शुरू करें</h1><p className="mt-1 text-sm text-muted-foreground">{classLabel(profile?.class_level, profile?.stream)} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम · {profile?.session_label ?? "—"}</p></div>
+        <Button asChild variant="outline"><Link to="/study-planner"><CalendarCheck /> मेरा स्टडी प्लान</Link></Button>
       </section>
-
-      <section className="grid grid-cols-4 gap-2 md:grid-cols-8">
-        {QUICK.map((q) => (
-          <Link key={q.l} to={q.to} className="flex flex-col items-center gap-1.5 rounded-2xl border bg-card p-2.5 text-center text-[11px] font-semibold shadow-card hover:shadow-lift">
-            <span className={`grid h-10 w-10 place-items-center rounded-xl ${q.c}`}><q.i className="h-5 w-5" /></span>{q.l}
-          </Link>
-        ))}
+      <section className="grid grid-cols-3 gap-2 sm:gap-4">
+        <Stat icon={<Target className="h-5 w-5 text-primary" />} label="अध्याय पूरे" value={`${pct}%`} />
+        <Stat icon={<Flame className="h-5 w-5 text-saffron" />} label="स्टडी स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />
+        <Stat icon={<Zap className="h-5 w-5 text-leaf" />} label="कुल XP" value={String(profile?.xp ?? 0)} />
       </section>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <h2 className="flex items-center gap-2 font-bold"><Target className="h-4 w-4 text-primary" /> आज का लक्ष्य</h2>
-          <p className="mt-1 text-sm text-muted-foreground">रोज़ {profile?.daily_goal_minutes ?? 60} मिनट · आज {todayCount}/20 MCQ</p>
-          <Progress value={Math.min(100, (todayCount / 20) * 100)} className="mt-3 h-2" />
-          <div className="mt-4 space-y-2">
-            {tasks.isPending ? <Skeleton className="h-10" /> : tasks.data!.length === 0 ? <p className="text-sm text-muted-foreground">आज कोई टास्क नहीं। <Link to="/study-planner" className="text-primary">टास्क जोड़ें</Link></p>
-              : tasks.data!.map((t) => <p key={t.id} className={`text-sm ${t.done ? "line-through opacity-60" : ""}`}>• {t.title}</p>)}
-          </div>
-        </Card>
-        <Card className="bg-saffron-soft">
-          <h2 className="flex items-center gap-2 font-bold"><Zap className="h-4 w-4 text-saffron" /> डेली चैलेंज</h2>
-          <p className="mt-1 text-sm">आज के 10 मिक्स प्रश्न हल करें और XP कमाएँ।</p>
-          <Button asChild variant="saffron" className="mt-4"><Link to="/practice" search={{ mode: "daily" }}>चैलेंज शुरू करें</Link></Button>
-        </Card>
+      <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+        <section className="border-l-4 border-primary bg-primary-soft px-5 py-5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-primary"><BookOpen className="h-4 w-4" /> अगला अध्याय</div>
+          <h2 className="mt-2 font-bold text-navy">{next?.title_hi ?? "अपनी पढ़ाई शुरू करें"}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{done.size} / {totalCh} अध्याय पूरे</p>
+          <Progress value={pct} className="mt-3 h-1.5" />
+          {next ? <Button asChild className="mt-4"><Link to="/chapters/$id" params={{ id: next.id }}>पढ़ाई जारी रखें <ArrowRight /></Link></Button> : <Button asChild className="mt-4"><Link to="/study">अध्ययन सामग्री <ArrowRight /></Link></Button>}
+        </section>
+        <section className="border-l-4 border-saffron bg-saffron-soft px-5 py-5">
+          <div className="flex items-center gap-2 text-sm font-semibold text-saffron-foreground"><Zap className="h-4 w-4" /> डेली चैलेंज</div>
+          <h2 className="mt-2 font-bold">आज के 10 मिक्स प्रश्न</h2><p className="mt-1 text-sm text-muted-foreground">अभ्यास करें और XP कमाएँ।</p>
+          <Button asChild variant="saffron" className="mt-4"><Link to="/practice" search={{ mode: "daily" }}>चैलेंज शुरू करें <ArrowRight /></Link></Button>
+        </section>
       </div>
-
-      <Card>
-        <h2 className="font-bold">विषय-वार प्रगति (सटीकता)</h2>
-        {subjects.isPending ? <Skeleton className="mt-3 h-24" /> : (
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {subjects.data?.map((s) => { const v = bySubject.get(s.id); const p = v ? Math.round((v.c / v.t) * 100) : 0; return (
-              <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="block">
-                <div className="flex justify-between text-sm"><span>{s.name_hi}</span><span className="text-muted-foreground">{v ? `${p}% · ${v.t} प्रश्न` : "शुरू नहीं"}</span></div>
-                <Progress value={p} className="mt-1 h-1.5" />
-              </Link>); })}
-          </div>
-        )}
-      </Card>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <h2 className="font-bold">हाल में पढ़े अध्याय</h2>
-          <div className="mt-2 space-y-1.5 text-sm">{recent.length === 0 ? <p className="text-muted-foreground">अभी तक कुछ नहीं।</p> : recent.map((r) => <Link key={r.chapter_id} to="/chapters/$id" params={{ id: r.chapter_id }} className="block text-primary">{(r.chapters as { title_hi: string } | null)?.title_hi}</Link>)}</div>
-          {next && <p className="mt-3 text-xs text-muted-foreground">सुझाया अगला: <Link to="/chapters/$id" params={{ id: next.id }} className="font-semibold text-primary">{next.title_hi}</Link></p>}
-        </Card>
-        <Card>
-          <h2 className="font-bold">कमज़ोर अध्याय</h2>
-          <div className="mt-2 space-y-1.5 text-sm">{weak.length === 0 ? <p className="text-muted-foreground">कम से कम 3 प्रश्न हल करने पर यहाँ दिखेंगे।</p> : weak.map((w) => <Link key={w.id} to="/practice/$id" params={{ id: w.id }} className="block text-destructive">{w.title_hi} → अभ्यास</Link>)}</div>
-        </Card>
-        <Card>
-          <h2 className="font-bold">आगामी मॉक टेस्ट</h2>
-          <div className="mt-2 space-y-1.5 text-sm">{(tests.data ?? []).length === 0 ? <p className="text-muted-foreground">कोई टेस्ट नहीं।</p> : tests.data!.map((t) => <Link key={t.id} to="/mock-tests/$id" params={{ id: t.id }} className="block text-primary">{t.title} · {t.duration_minutes} मिनट</Link>)}</div>
-        </Card>
+      <section>
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">पढ़ाई के लिए सब कुछ</h2><span className="text-xs text-muted-foreground">आपकी कक्षा के अनुसार</span></div>
+        <div className="grid grid-cols-4 gap-2 md:grid-cols-8">{QUICK.map((q) => <Link key={q.l} to={q.to} className="group flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-center text-xs font-semibold transition-colors hover:border-primary/40 hover:bg-primary-soft/40"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${q.c}`}><q.i className="h-5 w-5" /></span><span className="leading-tight">{q.l}</span></Link>)}</div>
+      </section>
+      <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+        <section className="dashboard-section">
+          <div className="flex items-center justify-between"><h2 className="font-bold">विषय-वार सटीकता</h2><Link to="/mentor" aria-label="विषय-वार तैयारी देखें" className="text-primary"><ArrowUpRight className="h-5 w-5" /></Link></div>
+          {subjects.isPending ? <Skeleton className="h-24" /> : <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">{subjects.data?.map((s) => { const v = bySubject.get(s.id); const p = v ? Math.round(v.c / v.t * 100) : 0; return <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="rounded-md py-1"><div className="flex justify-between gap-2 text-sm"><span className="font-medium">{s.name_hi}</span><span className="text-xs text-muted-foreground">{v ? `${p}% · ${v.t} प्रश्न` : "शुरू नहीं"}</span></div><Progress value={p} className="mt-2 h-1.5" /></Link>; })}</div>}
+        </section>
+        <section className="dashboard-section">
+          <h2 className="flex items-center gap-2 font-bold"><Target className="h-4 w-4 text-leaf" /> आज का लक्ष्य</h2>
+          <div className="flex items-center justify-between text-sm"><span className="text-muted-foreground">{profile?.daily_goal_minutes ?? 60} मिनट पढ़ाई</span><span className="font-semibold">{todayCount}/20 MCQ</span></div><Progress value={Math.min(100, todayCount / 20 * 100)} className="mt-2 h-1.5" />
+          <div className="mt-4 space-y-2">{tasks.isPending ? <Skeleton className="h-10" /> : !tasks.data?.length ? <Link to="/study-planner" className="flex items-center justify-between text-sm text-primary">आज के टास्क जोड़ें <ArrowRight className="h-4 w-4" /></Link> : tasks.data.map((t) => <p key={t.id} className={`text-sm ${t.done ? "line-through opacity-60" : ""}`}>• {t.title}</p>)}</div>
+        </section>
       </div>
-
-      <Card>
-        <h2 className="flex items-center gap-2 font-bold"><Bell className="h-4 w-4" /> ताज़ा सूचनाएँ</h2>
-        <div className="mt-2 space-y-1.5 text-sm">{(ann.data ?? []).map((a) => <Link key={a.id} to="/notifications" className="block">{a.title} <span className="text-xs text-muted-foreground">· {new Date(a.publish_at).toLocaleDateString("hi-IN")}</span></Link>)}</div>
-      </Card>
-      <Link to="/study-planner" className="flex items-center gap-2 text-sm font-semibold text-primary"><CalendarCheck className="h-4 w-4" /> स्टडी प्लानर खोलें</Link>
+      <Link to="/mentor" className="flex items-center gap-3 border-y bg-leaf-soft/50 px-4 py-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-leaf-soft text-leaf"><Compass className="h-6 w-6" /></span><div className="flex-1"><h2 className="font-bold">मेरा Exam Mentor</h2><p className="text-sm text-muted-foreground">आपकी तैयारी और आज का व्यक्तिगत प्लान</p></div><ArrowRight className="h-5 w-5 text-leaf" /></Link>
+      <div className="grid gap-6 md:grid-cols-3">
+        <section className="dashboard-section"><h2 className="flex items-center gap-2 font-bold"><Clock3 className="h-4 w-4 text-muted-foreground" /> हाल में पढ़े अध्याय</h2><div className="space-y-2 text-sm">{recent.length === 0 ? <p className="text-muted-foreground">अभी तक कोई अध्याय नहीं पढ़ा।</p> : recent.map((r) => <Link key={r.chapter_id} to="/chapters/$id" params={{ id: r.chapter_id }} className="block text-primary">{(r.chapters as { title_hi: string } | null)?.title_hi}</Link>)}</div></section>
+        <section className="dashboard-section"><h2 className="font-bold">कमज़ोर अध्याय</h2><div className="space-y-2 text-sm">{weak.length === 0 ? <p className="text-muted-foreground">कम से कम 3 प्रश्न हल करने पर यहाँ दिखेंगे।</p> : weak.map((w) => <Link key={w.id} to="/practice/$id" params={{ id: w.id }} className="block text-destructive">{w.title_hi} → अभ्यास</Link>)}</div></section>
+        <section className="dashboard-section"><h2 className="font-bold">आगामी मॉक टेस्ट</h2><div className="divide-y">{!tests.data?.length ? <p className="text-sm text-muted-foreground">कोई टेस्ट नहीं।</p> : tests.data.map((t) => <Link key={t.id} to="/mock-tests/$id" params={{ id: t.id }} className="flex items-center justify-between gap-2 py-2 text-sm"><div><p className="font-medium">{t.title}</p><p className="text-xs text-muted-foreground">{t.duration_minutes} मिनट</p></div><ArrowUpRight className="h-4 w-4 shrink-0 text-primary" /></Link>)}</div></section>
+      </div>
+      <section className="dashboard-section"><h2 className="flex items-center gap-2 font-bold"><Bell className="h-4 w-4" /> ताज़ा सूचनाएँ</h2><div className="divide-y">{(ann.data ?? []).map((a) => <Link key={a.id} to="/notifications" className="flex items-center justify-between gap-4 py-2 text-sm"><span>{a.title}</span><span className="shrink-0 text-xs text-muted-foreground">{new Date(a.publish_at).toLocaleDateString("hi-IN")}</span></Link>)}</div></section>
     </div>
   );
 }
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
-  return <div className="rounded-2xl bg-navy-foreground/10 p-3"><p className="flex items-center gap-1 text-[11px] opacity-80">{icon}{label}</p><p className="font-display text-xl font-bold">{value}</p></div>;
+  return <div className="min-w-0 rounded-lg border bg-card px-3 py-4 sm:px-5"><div className="mb-2 flex items-center gap-2">{icon}<span className="text-xs text-muted-foreground">{label}</span></div><p className="text-2xl font-bold text-navy">{value}</p></div>;
 }

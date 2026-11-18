@@ -6,7 +6,7 @@ import { PlansGrid } from "@/components/site/PlansGrid";
 import { Card, PageHeader } from "@/components/app/ui";
 
 export const Route = createFileRoute("/_authenticated/subscription")({
-  head: () => ({ meta: [{ title: "मेरा प्लान — Bihar Board Exam Saathi" }, { name: "description", content: "फ्री और प्रीमियम प्लान" }] }),
+  head: () => ({ meta: [{"title": "मेरा प्लान — Bihar Board Exam Saathi"}, {"name": "description", "content": "फ्री और प्रीमियम प्लान"}, {"property": "og:title", "content": "मेरा प्लान — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "फ्री और प्रीमियम प्लान"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: () => {
     const { user } = useAuth();
     const sub = useQuery({ queryKey: ["mysub", user?.id], queryFn: async () => (await supabase.from("subscriptions").select("*, plans(name)").eq("user_id", user!.id).eq("status", "active").order("created_at", { ascending: false }).limit(1).maybeSingle()).data });

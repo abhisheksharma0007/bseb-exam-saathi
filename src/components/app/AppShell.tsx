@@ -2,13 +2,14 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Home, LayoutDashboard, ListChecks, LogOut, PenLine, Shield, Star, Trophy, User, LifeBuoy, Crown, Compass, NotebookPen, RotateCcw, Zap, AudioLines, Search } from "lucide-react";
+import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Home, LayoutDashboard, ListChecks, LogOut, PenLine, Shield, Star, Trophy, User, LifeBuoy, Crown, Compass, NotebookPen, RotateCcw, Zap, AudioLines, Search, Menu } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudentFields, prefsError, type StudentPrefs } from "@/components/auth/StudentFields";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { DISCLAIMER } from "@/lib/labels";
 
 export const NAV = [
@@ -45,53 +46,61 @@ export function AppShell({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   const signOut = async () => { await supabase.auth.signOut(); nav({ to: "/login" }); };
 
+  const navLinks = NAV.map((n, index) => (
+    <div key={n.to}>
+      {[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-5 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}
+      <Link to={n.to} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm" activeOptions={{ exact: true }}>
+        <n.icon className="h-[18px] w-[18px] shrink-0" />{n.label}
+      </Link>
+    </div>
+  ));
+
   return (
-    <div className="min-h-screen bg-background pb-20 lg:pb-0">
+    <div className="app-workspace min-h-screen bg-background pb-20 lg:pb-0">
       <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
-        <div className="flex h-14 items-center justify-between px-4 lg:pl-72">
-          <div className="lg:hidden"><Logo /></div>
-          <div className="hidden text-sm text-muted-foreground lg:block">पढ़ो स्मार्ट. प्रैक्टिस डेली. बोर्ड में स्कोर करो.</div>
-          <div className="flex items-center gap-1">
-            {isStaff && <Button asChild size="sm" variant="ghost"><Link to="/admin"><Shield /> <span className="hidden sm:inline">एडमिन</span></Link></Button>}
+        <div className="flex h-16 items-center justify-between gap-2 px-3 lg:pl-72 lg:pr-8">
+          <div className="flex min-w-0 items-center gap-1 lg:hidden">
+            <Sheet>
+              <SheetTrigger asChild><Button size="icon" variant="ghost" aria-label="सभी पन्ने खोलें"><Menu className="h-5 w-5" /></Button></SheetTrigger>
+              <SheetContent side="left" className="flex w-[85%] max-w-xs flex-col px-3 py-5">
+                <SheetTitle className="px-3 text-left">Exam Saathi</SheetTitle>
+                <SheetDescription className="px-3 text-left">{classLabelForShell(profile)}</SheetDescription>
+                <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><n.icon className="h-4 w-4" />{n.label}</Link></SheetClose></div>)}</nav>
+                <Button variant="outline" onClick={signOut}><LogOut /> लॉगआउट</Button>
+              </SheetContent>
+            </Sheet>
+            <Logo />
+          </div>
+          <div className="hidden lg:block"><p className="text-sm font-semibold">आपकी पढ़ाई, आपका साथी</p><p className="text-xs text-muted-foreground">{classLabelForShell(profile)}</p></div>
+          <div className="flex shrink-0 items-center gap-0.5">
+            {isStaff && <Button asChild size="icon" variant="ghost" aria-label="एडमिन"><Link to="/admin"><Shield /></Link></Button>}
             <Button asChild size="icon" variant="ghost" aria-label="खोजें"><Link to="/search"><Search /></Link></Button>
             <Button asChild size="icon" variant="ghost" aria-label="सूचनाएँ"><Link to="/notifications"><Bell /></Link></Button>
-            <Button asChild size="icon" variant="ghost" aria-label="प्रोफ़ाइल" className="hidden lg:inline-flex"><Link to="/profile"><User /></Link></Button>
+            <Button asChild size="icon" variant="ghost" aria-label="प्रोफ़ाइल" className="hidden lg:inline-flex"><Link to="/profile"><span className="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary">{profile?.full_name?.slice(0, 1) || "ब"}</span></Link></Button>
           </div>
         </div>
       </header>
-
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-sidebar text-sidebar-foreground lg:flex">
-        <div className="flex h-14 items-center px-5"><Logo light /></div>
-        <div className="h-1 tricolor-bar" />
-        <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium opacity-85 hover:bg-sidebar-accent hover:opacity-100"
-              activeProps={{ className: "bg-sidebar-accent !opacity-100 text-sidebar-primary" }}>
-              <n.icon className="h-4 w-4" /> {n.label}
-            </Link>
-          ))}
-        </nav>
-        <button onClick={signOut} className="m-3 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm opacity-80 hover:bg-sidebar-accent"><LogOut className="h-4 w-4" /> लॉगआउट</button>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-sidebar text-sidebar-foreground lg:flex">
+        <div className="flex h-20 items-center border-b px-6"><Logo /></div>
+        <nav className="flex-1 overflow-y-auto px-3 pb-4">{navLinks}</nav>
+        <div className="border-t p-3"><Button onClick={signOut} variant="ghost" className="w-full justify-start text-muted-foreground"><LogOut /> लॉगआउट</Button></div>
       </aside>
-
-      <main className="mx-auto max-w-5xl px-4 py-5 lg:ml-64 lg:max-w-none lg:px-8">
-        {loading ? <Skeleton className="h-40 w-full rounded-2xl" />
+      <main className="mx-auto max-w-5xl px-4 py-6 lg:ml-64 lg:max-w-none lg:px-8">
+        {loading ? <Skeleton className="h-40 w-full rounded-lg" />
           : profile?.is_suspended ? <Suspended />
           : profile && !profile.onboarded ? <Onboarding />
           : children}
-        <p className="mt-12 text-center text-[11px] text-muted-foreground">{DISCLAIMER}</p>
+        <p className="mx-auto mt-10 max-w-2xl border-t pt-5 text-center text-xs leading-relaxed text-muted-foreground">{DISCLAIMER}</p>
       </main>
-
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card lg:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        {MOBILE.map((n) => (
-          <Link key={n.to} to={n.to} className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold text-muted-foreground"
-            activeProps={{ className: "!text-primary" }}>
-            <n.icon className="h-5 w-5" />{n.label}
-          </Link>
-        ))}
+      <nav aria-label="मुख्य नेविगेशन" className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card/95 backdrop-blur lg:hidden">
+        {MOBILE.map((n) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><n.icon className="h-5 w-5" />{n.label}</Link>)}
       </nav>
     </div>
   );
+}
+
+function classLabelForShell(profile: { class_level?: number | null; session_label?: string | null } | null) {
+  return `BSEB · कक्षा ${profile?.class_level ?? "—"} · सत्र ${profile?.session_label ?? "—"}`;
 }
 
 function Suspended() {
@@ -111,10 +120,11 @@ function Onboarding() {
         <div><label className="text-sm font-medium" htmlFor="on">पूरा नाम</label><input id="on" className="mt-1 h-11 w-full rounded-md border bg-background px-3" value={name} onChange={(e) => setName(e.target.value)} /></div>
         <StudentFields v={p} set={setP} />
         <Button size="lg" variant="saffron" className="w-full" disabled={busy} onClick={async () => {
+          if (!user) return;
           const e = prefsError(p); if (e) return toast.error(e);
           if (name.trim().length < 2) return toast.error("नाम लिखें");
           setBusy(true);
-          const { error } = await supabase.from("profiles").update({ full_name: name.trim(), class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label, onboarded: true }).eq("id", user!.id);
+          const { error } = await supabase.from("profiles").update({ full_name: name.trim(), class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label, onboarded: true }).eq("id", user.id);
           setBusy(false);
           if (error) return toast.error(error.message);
           await refresh();

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Professional UI refresh: shared styling, student/admin navigation, dashboard, AI Teacher, filters and profile; verified at 375px, 424px and desktop, including saved AI conversation.
 - [x] P1: Exam Mentor, Mistake Notebook, Adaptive practice, Spaced revision, Readiness
 - [x] P2: Photo Teacher modes + unclear-photo warning, Voice Teacher, Answer Writing Lab (typed answers), exam autosave/recovery/fullscreen
 - [x] P3 partial: Admin insights, content version history + publish validation; P4 partial: global search

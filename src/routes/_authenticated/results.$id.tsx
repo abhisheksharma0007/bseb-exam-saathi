@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/results/$id")({
-  head: () => ({ meta: [{ title: "टेस्ट रिज़ल्ट — Bihar Board Exam Saathi" }, { name: "description", content: "विस्तृत टेस्ट परिणाम" }] }),
+  head: () => ({ meta: [{"title": "टेस्ट रिज़ल्ट — Bihar Board Exam Saathi"}, {"name": "description", "content": "विस्तृत टेस्ट परिणाम"}, {"property": "og:title", "content": "टेस्ट रिज़ल्ट — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "विस्तृत टेस्ट परिणाम"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Results,
 });
 

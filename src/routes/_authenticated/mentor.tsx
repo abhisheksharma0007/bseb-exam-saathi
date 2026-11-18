@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { Compass, RotateCcw, Square, Zap } from "lucide-react";
+import { Compass, RotateCcw, Square, Zap, NotebookPen, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/mentor")({
-  head: () => ({ meta: [{ title: "मेरा Exam Mentor — तैयारी स्कोर" }, { name: "description", content: "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान" }] }),
+  head: () => ({ meta: [{"title": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:title", "content": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Mentor,
 });
 
@@ -65,8 +65,8 @@ function Mentor() {
           </div>
           <p className="mt-4 text-[11px] text-muted-foreground">यह केवल आपकी तैयारी का संकेत है, आधिकारिक परिणाम या बोर्ड अंकों की गारंटी नहीं। जिन हिस्सों का डेटा नहीं है उन्हें गिनती से बाहर रखा गया है।</p>
         </Card>
-        <Card className="flex flex-col">
-          <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-navy text-navy-foreground"><Compass className="h-5 w-5" /></span><p className="font-bold">आज क्या पढ़ूँ?</p></div>
+        <Card className="flex flex-col border-leaf/25 bg-leaf-soft/40">
+          <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-leaf-soft text-leaf"><Compass className="h-5 w-5" /></span><p className="font-bold">आज क्या पढ़ूँ?</p></div>
           {!plan && !busy && <p className="mt-2 text-sm text-muted-foreground">Mentor आपकी महारत, गलतियों, टेस्ट और रिवीजन को देखकर आज का ठोस प्लान बनाएगा।</p>}
           {plan ? <div className="prose-note mt-3 max-h-[28rem] overflow-y-auto text-sm"><ReactMarkdown>{plan}</ReactMarkdown></div> : busy && <p className="mt-3 animate-pulse text-sm text-muted-foreground">आपका डेटा देख रहा हूँ…</p>}
           <div className="mt-auto flex gap-2 pt-4">
@@ -77,9 +77,9 @@ function Mentor() {
       <div className="grid gap-4 md:grid-cols-3">
         <Link to="/revision"><Card className="h-full hover:border-primary"><RotateCcw className="h-5 w-5 text-primary" /><p className="mt-2 font-bold">आज का रिवीजन</p><p className="text-sm text-muted-foreground">{r ? `${r.revision_due} प्रश्न बाकी` : "…"}</p></Card></Link>
         <Link to="/practice/smart"><Card className="h-full hover:border-primary"><Zap className="h-5 w-5 text-saffron" /><p className="mt-2 font-bold">स्मार्ट अभ्यास</p><p className="text-sm text-muted-foreground">आपके स्तर के अनुसार प्रश्न</p></Card></Link>
-        <Link to="/mistakes"><Card className="h-full hover:border-primary"><p className="text-lg">📓</p><p className="mt-1 font-bold">गलती नोटबुक</p><p className="text-sm text-muted-foreground">गलत प्रश्न दोबारा करें</p></Card></Link>
+        <Link to="/mistakes"><Card className="h-full hover:border-primary"><NotebookPen className="h-5 w-5 text-leaf" /><p className="mt-1 font-bold">गलती नोटबुक</p><p className="text-sm text-muted-foreground">गलत प्रश्न दोबारा करें</p></Card></Link>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         <Card><p className="font-bold">विषय-वार तैयारी</p><div className="mt-3 space-y-3">{bySubject.map(({ s, n, v }) => <div key={s.id}><div className="mb-1 flex justify-between text-sm"><span>{s.name_hi}</span><span className="text-xs text-muted-foreground">{v == null ? "डेटा नहीं" : `${v}% · ${n} अध्याय`}</span></div><Bar v={v} /></div>)}</div></Card>
         <Card><p className="font-bold">कमज़ोर अध्याय</p>{weak.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">अभी कोई कमज़ोर अध्याय नहीं मिला (या पर्याप्त डेटा नहीं)।</p> :
           <ul className="mt-3 space-y-2">{weak.map((m) => <li key={m.chapter_id} className="flex items-center justify-between gap-2 text-sm"><Link to="/chapters/$id" params={{ id: m.chapter_id }} className="truncate hover:text-primary">{chName.get(m.chapter_id) ?? "अध्याय"}</Link><span className="shrink-0 rounded-full bg-destructive/10 px-2 text-xs font-semibold text-destructive">{m.mastery}% · {m.correct}/{m.answered}</span></li>)}</ul>}</Card>

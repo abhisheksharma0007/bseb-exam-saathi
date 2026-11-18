@@ -38,3 +38,5 @@ use the editor.
 - tsconfig relaxes noPropertyAccessFromIndexSignature/exactOptionalPropertyTypes/noUncheckedIndexedAccess/noImplicitReturns to keep form-heavy admin code readable.
 - Mistakes, spaced revision, chapter mastery, adaptive selection and readiness are computed in SQL (check_answer writes mistakes/revision_items; chapter_mastery/adaptive_questions/readiness/admin_insights RPCs). Why: students cannot forge progress and every number shown comes from real answers.
 - The Exam Mentor is `mode: "mentor"` on `/api/ai-teacher`; it only receives the student's real RPC data as context. Why: one AI route, no invented performance data.
+
+- Student and admin shells share the app-workspace scope and semantic CSS tokens; use compact design-system controls and unframed page sections to keep all screens visually consistent.

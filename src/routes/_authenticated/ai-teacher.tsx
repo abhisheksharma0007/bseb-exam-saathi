@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { z } from "zod";
-import { GraduationCap, ImagePlus, Mic, Plus, Send, Square, Volume2, X } from "lucide-react";
+import { GraduationCap, ImagePlus, Mic, Plus, Send, Square, Volume2, X, ArrowUpRight, BookOpen, Calculator, FileText, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/ai-teacher")({
   validateSearch: z.object({ chapter: z.string().optional() }),
-  head: () => ({ meta: [{ title: "Bihar Board AI Teacher" }, { name: "description", content: "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें" }] }),
+  head: () => ({ meta: [{"title": "Bihar Board AI Teacher — Bihar Board Exam Saathi"}, {"name": "description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:title", "content": "Bihar Board AI Teacher — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Teacher,
 });
 
@@ -37,7 +37,7 @@ function Teacher() {
   const convos = useQuery({ queryKey: ["convos", user?.id], queryFn: async () => (await supabase.from("ai_conversations").select("id,title,updated_at").eq("user_id", user!.id).order("updated_at", { ascending: false }).limit(20)).data ?? [] });
   const chapterQ = useQuery({ queryKey: ["chapter", chapter], enabled: !!chapter, queryFn: async () => (await supabase.from("chapters").select("title_hi").eq("id", chapter!).single()).data });
 
-  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs]);
+  useEffect(() => { if (msgs.length) end.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }, [msgs]);
 
   async function open(id: string) {
     const { data } = await supabase.from("ai_messages").select("role,content").eq("conversation_id", id).order("created_at");
@@ -76,29 +76,30 @@ function Teacher() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
-      <aside className="hidden lg:block">
+    <div className="grid min-w-0 gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <aside className="hidden border-r pr-5 lg:block">
         <Button className="w-full" variant="outline" onClick={() => { setConv(null); setMsgs([]); }}><Plus /> नई बातचीत</Button>
-        <div className="mt-3 space-y-1">{convos.data?.map((c) => <button key={c.id} onClick={() => open(c.id)} className={`block w-full truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-muted ${conv === c.id ? "bg-primary-soft font-semibold" : ""}`}>{c.title}</button>)}</div>
+        <div className="mt-3 space-y-1">{convos.data?.map((c) => <Button variant="ghost" key={c.id} onClick={() => open(c.id)} className={`block w-full truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-muted ${conv === c.id ? "bg-primary-soft font-semibold" : ""}`}>{c.title}</Button>)}</div>
       </aside>
-      <section className="flex h-[calc(100dvh-10rem)] flex-col rounded-3xl border bg-card shadow-card lg:h-[calc(100dvh-7rem)]">
-        <header className="flex items-center gap-3 border-b p-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-saffron-gradient text-saffron-foreground"><GraduationCap className="h-5 w-5" /></span>
-          <div className="flex-1"><p className="font-bold">Bihar Board AI Teacher</p><p className="text-xs text-muted-foreground">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
-          <Button asChild size="sm" variant="outline"><Link to="/voice-teacher"><Mic /> बोलकर पढ़ें</Link></Button>
-          <Button size="sm" variant="ghost" className="lg:hidden" onClick={() => { setConv(null); setMsgs([]); }}><Plus /></Button>
+      <section className="teacher-workspace flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
+        <header className="flex items-center gap-2 border-b p-3 sm:gap-3 sm:p-4">
+          <span className="grid h-10 w-10 place-items-center shrink-0 rounded-lg bg-primary-soft text-primary"><GraduationCap className="h-5 w-5" /></span>
+          <div className="min-w-0 flex-1"><p className="font-bold">AI Teacher</p><p className="text-xs text-muted-foreground">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
+          <Button asChild size="sm" className="h-11 w-11 px-0 sm:w-auto sm:px-3" variant="ghost" aria-label="बोलकर पढ़ें"><Link to="/voice-teacher"><Mic /><span className="hidden sm:inline">बोलकर पढ़ें</span></Link></Button>
+          <Button size="icon" variant="ghost" aria-label="नई बातचीत" className="lg:hidden" onClick={() => { setConv(null); setMsgs([]); }}><Plus /></Button>
         </header>
-        <div className="flex gap-1 overflow-x-auto border-b px-3 py-2" role="radiogroup" aria-label="व्याख्या का तरीका">
+        <div className="teacher-mode flex shrink-0 gap-1 overflow-x-auto border-b bg-muted/40 px-3 py-2" role="radiogroup" aria-label="व्याख्या का तरीका">
           {([["simple", "सरल व्याख्या"], ["board", "बोर्ड परीक्षा उत्तर"], ["deep", "गहरी अवधारणा"]] as const).map(([k, l]) => (
-            <button key={k} role="radio" aria-checked={explain === k} onClick={() => setExplain(k)} className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${explain === k ? "border-primary bg-primary text-primary-foreground" : "bg-background"}`}>{l}</button>
+            <Button variant="ghost" key={k} role="radio" aria-checked={explain === k} onClick={() => setExplain(k)} className={`h-9 shrink-0 rounded-md px-3 text-xs font-semibold ${explain === k ? "bg-card text-primary shadow-card" : "text-muted-foreground"}`}>{l}</Button>
           ))}
         </div>
-        <div className="flex-1 space-y-4 overflow-y-auto p-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
           {msgs.length === 0 && (
-            <div className="py-6 text-center">
-              <p className="font-display text-xl font-bold text-navy">नमस्ते! आज क्या पढ़ें?</p>
-              <p className="mt-1 text-sm text-muted-foreground">सवाल टाइप करें, बोलें, या किताब के सवाल की फ़ोटो खींचें — AI पढ़कर हल समझाएगा।</p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">{STARTERS.map((s) => <button key={s} onClick={() => send(s)} className="rounded-full border bg-background px-3 py-1.5 text-sm hover:border-primary">{s}</button>)}</div>
+            <div className="mx-auto max-w-lg py-5 sm:py-10">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-primary-soft text-primary"><GraduationCap className="h-7 w-7" /></span>
+              <h1 className="mt-4 text-center text-2xl font-bold text-navy">आज क्या पढ़ें?</h1>
+              <p className="mt-1 text-center text-sm text-muted-foreground">आपका Bihar Board AI Teacher</p>
+              <div className="mt-6 grid gap-2 sm:grid-cols-2">{STARTERS.map((s, index) => { const Icon = [BookOpen, Calculator, FileText, ListChecks][index] ?? BookOpen; return <Button key={s} variant="outline" onClick={() => send(s)} className="h-auto min-h-16 justify-start gap-3 whitespace-normal px-3 py-3 text-left font-normal"><Icon className="text-primary" /><span className="flex-1 leading-snug">{s}</span><ArrowUpRight className="text-muted-foreground" /></Button>; })}</div>
             </div>
           )}
           {msgs.map((m, i) => m.role === "user" ? (
@@ -106,15 +107,15 @@ function Teacher() {
           ) : (
             <div key={i} className="max-w-[95%]">
               {m.content ? <div className="prose-note text-sm"><ReactMarkdown>{m.content}</ReactMarkdown></div> : <p className="animate-pulse text-sm text-muted-foreground">सोच रहा हूँ…</p>}
-              {m.content && !busy && <button onClick={() => speak(m.content)} className="mt-1 flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"><Volume2 className="h-3 w-3" /> सुनें</button>}
+              {m.content && !busy && <Button variant="ghost" size="sm" onClick={() => speak(m.content)} className="mt-1 flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"><Volume2 className="h-3 w-3" /> सुनें</Button>}
             </div>
           ))}
           <div ref={end} />
         </div>
         <p className="px-4 text-[11px] text-muted-foreground">AI गलती कर सकता है। महत्वपूर्ण बातें पाठ्यपुस्तक से जाँचें।</p>
-        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t p-3">
-          {image && <div className="mb-2 flex items-center gap-2 text-xs"><img src={image} alt="" className="h-12 w-12 rounded-lg object-cover" /> फ़ोटो संलग्न <button type="button" onClick={() => setImage(null)} aria-label="हटाएँ"><X className="h-4 w-4" /></button></div>}
-          <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="अपना सवाल लिखें…" rows={2} className="resize-none"
+        <form onSubmit={(e) => { e.preventDefault(); send(); }} className="shrink-0 border-t bg-muted/30 p-3">
+          {image && <div className="mb-2 flex items-center gap-2 text-xs"><img src={image} alt="" className="h-12 w-12 rounded-lg object-cover" /> फ़ोटो संलग्न <Button variant="ghost" size="icon" type="button" onClick={() => setImage(null)} aria-label="हटाएँ"><X className="h-4 w-4" /></Button></div>}
+          <Textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder="अपना सवाल लिखें…" aria-label="अपना सवाल लिखें" rows={2} className="resize-none border-input bg-card shadow-none"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} />
           <div className="mt-2 flex items-center gap-1">
             <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setImage(await fileToDataUrl(f)); e.target.value = ""; }} />

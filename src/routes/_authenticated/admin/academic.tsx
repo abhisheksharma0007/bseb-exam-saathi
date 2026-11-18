@@ -15,7 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export const Route = createFileRoute("/_authenticated/admin/academic")({ component: Academic });
+export const Route = createFileRoute("/_authenticated/admin/academic")({ head: () => ({ meta: [{"title": "कक्षा और विषय प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "विषय, अध्याय, नोट्स और सामग्री का प्रबंधन।"}, {"property": "og:title", "content": "कक्षा और विषय प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "विषय, अध्याय, नोट्स और सामग्री का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Academic });
 
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 

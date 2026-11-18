@@ -7,7 +7,7 @@ import { streamTeacher } from "@/lib/ai/client";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/voice-teacher")({
-  head: () => ({ meta: [{ title: "Voice Teacher — बोलकर पढ़ें" }, { name: "description", content: "हिंदी, English या Hinglish में बोलकर सवाल पूछें और जवाब सुनें" }] }),
+  head: () => ({ meta: [{"title": "Voice Teacher — बोलकर पढ़ें — Bihar Board Exam Saathi"}, {"name": "description", "content": "हिंदी, English या Hinglish में बोलकर सवाल पूछें और जवाब सुनें"}, {"property": "og:title", "content": "Voice Teacher — बोलकर पढ़ें — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हिंदी, English या Hinglish में बोलकर सवाल पूछें और जवाब सुनें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Voice,
 });
 

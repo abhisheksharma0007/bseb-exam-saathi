@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
-export const Route = createFileRoute("/_authenticated/admin/ai")({ component: AiControl });
+export const Route = createFileRoute("/_authenticated/admin/ai")({ head: () => ({ meta: [{"title": "AI कंट्रोल सेंटर — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "AI Teacher की सेटिंग और उपयोग का प्रबंधन।"}, {"property": "og:title", "content": "AI कंट्रोल सेंटर — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "AI Teacher की सेटिंग और उपयोग का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: AiControl });
 
 const MODELS = ["google/gemini-3-flash-preview", "google/gemini-3.1-flash-lite", "google/gemini-3.8-flash", "google/gemini-3.1-pro-preview", "openai/gpt-5.4-mini", "openai/gpt-5.4"];
 

@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export const Route = createFileRoute("/_authenticated/admin/")({ component: Overview });
+export const Route = createFileRoute("/_authenticated/admin/")({ head: () => ({ meta: [{"title": "एडमिन ओवरव्यू — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "छात्रों, सामग्री और प्लेटफॉर्म का सारांश।"}, {"property": "og:title", "content": "एडमिन ओवरव्यू — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों, सामग्री और प्लेटफॉर्म का सारांश।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Overview });
 
 const count = async (t: string, f?: (q: any) => any) => { let q = supabase.from(t as never).select("*", { count: "exact", head: true }); if (f) q = f(q); return (await q).count ?? 0; };
 

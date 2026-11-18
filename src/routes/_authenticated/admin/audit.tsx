@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, PageHeader } from "@/components/app/ui";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/_authenticated/admin/audit")({ component: Audit });
+export const Route = createFileRoute("/_authenticated/admin/audit")({ head: () => ({ meta: [{"title": "एडमिन ऑडिट लॉग — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "एडमिन गतिविधियों का सुरक्षित रिकॉर्ड।"}, {"property": "og:title", "content": "एडमिन ऑडिट लॉग — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "एडमिन गतिविधियों का सुरक्षित रिकॉर्ड।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Audit });
 
 function Audit() {
   const [page, setPage] = useState(0);

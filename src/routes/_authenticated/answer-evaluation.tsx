@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/answer-evaluation")({
-  head: () => ({ meta: [{ title: "AI उत्तर जाँच — Bihar Board Exam Saathi" }, { name: "description", content: "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक" }] }),
+  head: () => ({ meta: [{"title": "AI उत्तर जाँच — Bihar Board Exam Saathi"}, {"name": "description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:title", "content": "AI उत्तर जाँच — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Evaluate,
 });
 

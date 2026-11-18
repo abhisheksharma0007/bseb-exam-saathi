@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-display: "Baloo 2", "Mukta", system-ui, sans-serif;
+  --font-display: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -58,9 +58,9 @@
 }
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.99 0.003 250);
-  --foreground: oklch(0.22 0.06 262);
+  --radius: 0.5rem;
+  --background: oklch(0.98 0.003 250);
+  --foreground: oklch(0.23 0.025 262);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.06 262);
   --popover: oklch(1 0 0);
@@ -79,7 +79,7 @@
   --secondary: oklch(0.96 0.012 255);
   --secondary-foreground: oklch(0.27 0.09 264);
   --muted: oklch(0.965 0.008 255);
-  --muted-foreground: oklch(0.5 0.03 260);
+  --muted-foreground: oklch(0.48 0.02 260);
   --accent: oklch(0.95 0.03 258);
   --accent-foreground: oklch(0.27 0.09 264);
   --destructive: oklch(0.58 0.22 27);
@@ -92,18 +92,18 @@
   --chart-3: oklch(0.58 0.14 150);
   --chart-4: oklch(0.6 0.15 300);
   --chart-5: oklch(0.65 0.18 20);
-  --sidebar: oklch(0.27 0.09 264);
-  --sidebar-foreground: oklch(0.95 0.01 250);
-  --sidebar-primary: oklch(0.74 0.17 58);
-  --sidebar-primary-foreground: oklch(0.25 0.06 50);
-  --sidebar-accent: oklch(0.33 0.09 264);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.35 0.07 264);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.4 0.025 262);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--primary-soft);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
   --sidebar-ring: oklch(0.74 0.17 58);
 
   --gradient-hero: radial-gradient(120% 80% at 90% 0%, oklch(0.45 0.17 260 / 0.55), transparent 60%), linear-gradient(160deg, oklch(0.24 0.09 264), oklch(0.3 0.11 262));
   --gradient-saffron: linear-gradient(135deg, oklch(0.78 0.16 65), oklch(0.7 0.18 48));
-  --shadow-card: 0 1px 2px oklch(0.27 0.09 264 / 0.05), 0 8px 24px -12px oklch(0.27 0.09 264 / 0.18);
+  --shadow-card: 0 1px 3px oklch(0.27 0.04 264 / 0.04);
   --shadow-lift: 0 18px 40px -18px oklch(0.27 0.09 264 / 0.35);
 }
 
@@ -117,7 +117,10 @@
     font-size: 16px;
     line-height: 1.55;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; letter-spacing: -0.01em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.35; letter-spacing: 0; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 }
 
 @utility bg-hero { background: var(--gradient-hero); }
@@ -139,3 +142,24 @@
 .flip-card[data-flipped="true"] .flip-inner { transform: rotateY(180deg); }
 .flip-face { backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
+
+.app-workspace .rounded-2xl, .app-workspace .rounded-3xl { border-radius: var(--radius); }
+.app-workspace input, .app-workspace textarea, .app-workspace select { box-shadow: none; }
+.app-workspace select { min-height: 44px; border-radius: var(--radius); }
+.app-workspace h2 { font-size: 1.0625rem; }
+.app-workspace main { min-width: 0; }
+.app-bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+.app-bottom-nav a { position: relative; min-height: 64px; justify-content: center; }
+.app-bottom-nav a[aria-current="page"]::before { content: ""; position: absolute; top: 0; width: 28px; height: 3px; background: var(--primary); border-radius: 0 0 3px 3px; }
+.app-nav-link { transition: background-color 180ms, color 180ms; }
+.app-nav-link[aria-current="page"] { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.dashboard-section { border-top: 1px solid var(--border); padding-top: 20px; }
+.dashboard-section h2 { margin-bottom: 12px; }
+.dashboard-section a { transition: background-color 180ms; }
+.teacher-workspace { height: calc(100dvh - 10rem); min-height: 510px; }
+.teacher-mode { scrollbar-width: none; }
+.teacher-mode::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .teacher-workspace { height: calc(100dvh - 8rem); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

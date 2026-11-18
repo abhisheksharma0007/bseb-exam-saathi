@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { LogOut } from "lucide-react";
+import { LogOut, UserRound, Save, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi" }, { name: "description", content: "आपकी जानकारी और प्रगति" }] }),
+  head: () => ({ meta: [{"title": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:title", "content": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Profile,
 });
 
@@ -51,13 +51,14 @@ function Profile() {
   const correct = ans.filter((a) => a.is_correct).length;
   return (
     <div className="space-y-4">
-      <PageHeader title="प्रोफ़ाइल और प्रगति" subtitle={user?.email ?? ""} />
+      <PageHeader title="मेरी प्रोफ़ाइल" subtitle="आपकी जानकारी, पढ़ाई की पसंद और प्रगति" />
+      <section className="flex items-center gap-4 border-b pb-5"><span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-primary-soft text-2xl font-bold text-primary">{profile?.full_name?.slice(0, 1) || <UserRound />}</span><div className="min-w-0"><h2 className="font-bold">{profile?.full_name}</h2><p className="break-all text-sm text-muted-foreground">{user?.email}</p><p className="mt-1 text-xs text-primary">BSEB · कक्षा {profile?.class_level} · {profile?.session_label}</p></div></section>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["कुल प्रश्न हल", ans.length], ["सटीकता", ans.length ? `${Math.round((correct / ans.length) * 100)}%` : "—"], ["पूरे अध्याय", (prog.data?.chapters ?? []).filter((c) => c.completed).length], ["XP", profile?.xp ?? 0]].map(([l, v]) => (
           <Card key={l as string}><p className="text-xs text-muted-foreground">{l}</p><p className="font-display text-2xl font-bold text-navy">{v}</p></Card>
         ))}
       </div>
-      <Card className="space-y-4">
+      <section className="space-y-5 border-y py-5">
         <h2 className="font-bold">मेरी जानकारी</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><Label htmlFor="pn">नाम</Label><Input id="pn" value={name} onChange={(e) => setName(e.target.value)} className="mt-1" /></div>
@@ -66,14 +67,14 @@ function Profile() {
           <div className="flex items-center gap-3 pt-6"><Switch checked={visible} onCheckedChange={setVisible} id="lv" /><Label htmlFor="lv">लीडरबोर्ड पर नाम दिखाएँ</Label></div>
         </div>
         <StudentFields v={p} set={setP} />
-        <Button onClick={save}>सेव करें</Button>
-      </Card>
-      <Card className="space-y-3">
-        <h2 className="font-bold">अकाउंट</h2>
+        <Button onClick={save}><Save /> बदलाव सेव करें</Button>
+      </section>
+      <section className="space-y-3 border-b py-5">
+        <h2 className="flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-muted-foreground" /> अकाउंट और सुरक्षा</h2>
         <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); nav({ to: "/login" }); }}><LogOut /> लॉगआउट</Button>
         <div>{profile?.deletion_requested_at ? <p className="text-sm text-destructive">हटाने का अनुरोध {new Date(profile.deletion_requested_at).toLocaleDateString("hi-IN")} को भेजा गया।</p>
           : <Button variant="ghost" className="text-destructive" onClick={requestDeletion}>अकाउंट हटाने का अनुरोध</Button>}</div>
-      </Card>
+      </section>
     </div>
   );
 }

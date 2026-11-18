@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 
-export const Route = createFileRoute("/_authenticated/admin/settings")({ component: Settings });
+export const Route = createFileRoute("/_authenticated/admin/settings")({ head: () => ({ meta: [{"title": "प्लेटफॉर्म सेटिंग — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "ऐप की सेटिंग और अधिकृत रोल।"}, {"property": "og:title", "content": "प्लेटफॉर्म सेटिंग — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "ऐप की सेटिंग और अधिकृत रोल।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Settings });
 
 function Settings() {
   const qc = useQueryClient();
