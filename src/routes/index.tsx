@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, ChevronDown, Flame, Languages, ShieldCheck, Sparkles, WifiOff } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Flame, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { ICONS3D } from "@/lib/icons3d";
-import hero from "@/assets/hero-student.jpg";
 import sMath from "@/assets/icons/sub-math.webp";
 import sSci from "@/assets/icons/sub-science.webp";
 import sSoc from "@/assets/icons/sub-social.webp";
@@ -54,47 +53,68 @@ function Home() {
   return (
     <PublicLayout>
       {/* HERO */}
-      <section className="lp-hero">
-        <div className="lp-grid-bg" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-16">
-          <div>
-            <span className="lp-pill"><span className="lp-dot" /> BSEB मैट्रिक · इंटर 2026-27 की तैयारी</span>
-            <h1 className="lp-title mt-5">
-              बोर्ड की तैयारी,<br />
-              <span className="lp-mark">बिहार के अंदाज़</span> में।
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed opacity-90 md:text-lg">
-              नोट्स, MCQ, PYQ, मॉक टेस्ट और 24×7 AI Teacher — कक्षा 10 और 12 (Science, Arts, Commerce) के हर छात्र के लिए, एक ही ऐप में।
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="saffron" className="lp-cta"><Link to="/register">मुफ़्त शुरू करें <ArrowRight className="h-4 w-4" /></Link></Button>
-              <Button asChild size="lg" variant="heroOutline"><Link to="/features">सारी सुविधाएँ</Link></Button>
-            </div>
-            <ul className="mt-8 grid max-w-md grid-cols-2 gap-3 text-sm">
-              {[[Languages, "हिंदी + English"], [Flame, "डेली स्ट्रीक व XP"], [WifiOff, "कम नेट में भी"], [ShieldCheck, "स्रोत-लेबल प्रश्न"]].map(([I, t]) => {
-                const Icon = I as typeof Flame;
-                return <li key={t as string} className="flex items-center gap-2"><span className="lp-tick"><Icon className="h-4 w-4" /></span>{t as string}</li>;
-              })}
-            </ul>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="lp-orbit" aria-hidden />
-            <img src={hero} alt="बिहार की एक छात्रा पढ़ाई करते हुए" width={1024} height={1152} className="lp-photo" />
-            <img src={ICONS3D.ai} alt="" width={160} height={160} className="lp-float lp-f1" />
-            <img src={ICONS3D.vvi} alt="" width={160} height={160} className="lp-float lp-f2" />
-            <div className="lp-card lp-c1">
-              <img src={ICONS3D.mcq} alt="" width={160} height={160} className="h-10 w-10" />
-              <div><p className="text-[11px] text-muted-foreground">आज का लक्ष्य</p><p className="font-bold text-navy">20 MCQ · 1 अध्याय</p>
-                <div className="mt-1.5 h-1.5 w-32 rounded-full bg-muted"><div className="h-1.5 w-3/5 rounded-full bg-leaf" /></div></div>
-            </div>
-            <div className="lp-card lp-c2">
-              <Sparkles className="h-4 w-4 text-saffron" />
-              <p className="text-xs font-semibold text-navy">AI: “प्रकाश का परावर्तन ऐसे समझो…”</p>
-            </div>
+      <section className="hx">
+        <div className="hx-ruled" aria-hidden />
+        <div className="hx-ticker" aria-hidden>
+          <div className="hx-ticker-track">
+            {Array.from({ length: 2 }).map((_, k) => (
+              <span key={k}>कक्षा 10 · 12 Science · 12 Arts · 12 Commerce · नोट्स · MCQ · PYQ · VVI · मॉक टेस्ट · AI Teacher · Exam Mentor · हिंदी + English ·&nbsp;</span>
+            ))}
           </div>
         </div>
-        <svg className="lp-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden><path d="M0 40 C 240 90 480 0 720 30 S 1200 80 1440 20 V80 H0Z" /></svg>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 md:grid-cols-[1.15fr_1fr] md:pt-14">
+          <div>
+            <span className="hx-stamp">BSEB · मैट्रिक &amp; इंटर</span>
+            <h1 className="hx-title mt-5">
+              रट्टा नहीं,<br />
+              <span className="hx-under">सही तैयारी</span>
+              <svg viewBox="0 0 300 20" className="hx-scribble" aria-hidden><path d="M4 14 C 70 2, 150 2, 296 10" /></svg>
+              <span className="hx-title-sm">बिहार बोर्ड के लिए।</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
+              अध्याय-वार नोट्स, असली PYQ, मॉक टेस्ट और आपका अपना <b className="text-navy">AI Teacher</b> — जो आपकी गलतियों से सीखकर बताता है कि आज क्या पढ़ना है।
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/register" className="hx-btn">मुफ़्त शुरू करें <ArrowRight className="h-5 w-5" /></Link>
+              <Link to="/features" className="hx-btn-ghost">सारी सुविधाएँ</Link>
+            </div>
+            <div className="mt-8 grid max-w-md grid-cols-3 gap-2">
+              {[["4", "स्ट्रीम"], ["3", "भाषा मोड"], ["24×7", "AI डाउट"]].map(([n, l]) => (
+                <div key={l} className="hx-fact"><p className="hx-fact-n">{n}</p><p className="text-xs font-semibold text-muted-foreground">{l}</p></div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[320px]">
+            <div className="hx-blob" aria-hidden />
+            <div className="hx-phone" aria-label="ऐप की झलक">
+              <div className="hx-notch" />
+              <div className="hx-screen">
+                <div className="hx-scr-head">
+                  <div><p className="text-[10px] opacity-80">नमस्ते 👋</p><p className="text-sm font-extrabold">आज का प्लान तैयार है</p></div>
+                  <span className="hx-streak"><Flame className="h-3.5 w-3.5" />7</span>
+                </div>
+                <div className="hx-goal">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-navy"><span>आज का लक्ष्य</span><span>12/20 MCQ</span></div>
+                  <div className="mt-1.5 h-2 rounded-full bg-muted"><div className="hx-goal-bar" /></div>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {[[ICONS3D.study, "पढ़ाई"], [ICONS3D.mcq, "MCQ"], [ICONS3D.pyq, "PYQ"], [ICONS3D.ai, "AI"]].map(([img, l], i) => (
+                    <div key={l} className="hx-tile" data-c={i}><img src={img} alt="" width={160} height={160} /><span>{l}</span></div>
+                  ))}
+                </div>
+                <div className="hx-chat">
+                  <img src={ICONS3D.ai} alt="" width={160} height={160} className="h-7 w-7 shrink-0" />
+                  <p>न्यूटन का दूसरा नियम: <b>F = m × a</b>। उदाहरण से समझो…</p>
+                </div>
+                <div className="hx-weak"><span>कमज़ोर अध्याय</span><b>प्रकाश · 42%</b></div>
+              </div>
+            </div>
+            <img src={ICONS3D.vvi} alt="" width={160} height={160} className="hx-sticker hx-s1" />
+            <img src={ICONS3D.mentor} alt="" width={160} height={160} className="hx-sticker hx-s2" />
+            <div className="hx-badge"><ShieldCheck className="h-4 w-4 text-leaf" /> स्रोत-लेबल प्रश्न</div>
+          </div>
+        </div>
       </section>
 
       {/* SUBJECT MARQUEE */}
