@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div key={n.to}>
       {[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-5 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}
       <Link to={n.to} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm" activeOptions={{ exact: true }}>
-        <n.icon className="h-[18px] w-[18px] shrink-0" />{n.label}
+        <span className="nav-chip" data-c={index % 6}><n.icon className="h-[18px] w-[18px]" /></span>{n.label}
       </Link>
     </div>
   ));
@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <SheetContent side="left" className="flex w-[85%] max-w-xs flex-col px-3 py-5">
                 <SheetTitle className="px-3 text-left">Exam Saathi</SheetTitle>
                 <SheetDescription className="px-3 text-left">{classLabelForShell(profile)}</SheetDescription>
-                <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><n.icon className="h-4 w-4" />{n.label}</Link></SheetClose></div>)}</nav>
+                <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><span className="nav-chip" data-c={index % 6}><n.icon className="h-4 w-4" /></span>{n.label}</Link></SheetClose></div>)}</nav>
                 <Button variant="outline" onClick={signOut}><LogOut /> लॉगआउट</Button>
                 {isStaff && <Button asChild variant="outline"><Link to="/admin"><Shield /> एडमिन पैनल</Link></Button>}
               </SheetContent>
@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!teacherPage && <p className="mx-auto mt-10 max-w-2xl border-t pt-5 text-center text-xs leading-relaxed text-muted-foreground">{DISCLAIMER}</p>}
       </main>
       <nav aria-label="मुख्य नेविगेशन" className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card lg:hidden">
-        {MOBILE.map((n) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><span className="app-bottom-icon"><n.icon className="h-5 w-5" /></span>{n.label}</Link>)}
+        {MOBILE.map((n, index) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><span className="app-bottom-icon" data-c={index % 6}><n.icon className="h-5 w-5" /></span>{n.label}</Link>)}
       </nav>
     </div>
   );
