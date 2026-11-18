@@ -6,7 +6,7 @@ export type StudentPrefs = { class_level: string; stream: string; medium: string
 
 const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
   <Button type="button" variant="outline" onClick={onClick} aria-pressed={active}
-    className={`h-auto min-h-11 whitespace-normal px-2 py-2 text-sm ${active ? "border-primary bg-primary-soft text-primary" : "bg-card hover:border-primary/50"}`}>
+    className={`h-auto min-h-11 whitespace-normal px-2 py-2 text-sm ${active ? "choice-active" : "bg-card hover:border-primary/50"}`}>
     {active && <Check className="h-3.5 w-3.5" />}{children}
   </Button>
 );

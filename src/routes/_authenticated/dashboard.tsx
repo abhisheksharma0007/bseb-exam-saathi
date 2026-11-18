@@ -15,14 +15,14 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 const QUICK = [
-  { to: "/study", l: "अध्ययन सामग्री", i: BookOpen, c: "bg-primary-soft text-primary" },
-  { to: "/practice", l: "MCQ अभ्यास", i: ListChecks, c: "bg-leaf-soft text-leaf" },
-  { to: "/pyq", l: "PYQ", i: FileText, c: "bg-saffron-soft text-saffron-foreground" },
-  { to: "/vvi", l: "VVI प्रश्न", i: Star, c: "bg-saffron-soft text-saffron-foreground" },
-  { to: "/mock-tests", l: "मॉक टेस्ट", i: ClipboardList, c: "bg-primary-soft text-primary" },
-  { to: "/ai-teacher", l: "AI Teacher", i: Bot, c: "bg-navy text-navy-foreground" },
-  { to: "/mock-tests", l: "मॉडल पेपर", i: FileText, c: "bg-leaf-soft text-leaf" },
-  { to: "/profile", l: "मेरी प्रगति", i: TrendingUp, c: "bg-primary-soft text-primary" },
+  { to: "/study", l: "अध्ययन सामग्री", i: BookOpen, c: "quick-tile tile-blue" },
+  { to: "/practice", l: "MCQ अभ्यास", i: ListChecks, c: "quick-tile tile-green" },
+  { to: "/pyq", l: "PYQ", i: FileText, c: "quick-tile tile-orange" },
+  { to: "/vvi", l: "VVI प्रश्न", i: Star, c: "quick-tile tile-rose" },
+  { to: "/mock-tests", l: "मॉक टेस्ट", i: ClipboardList, c: "quick-tile tile-violet" },
+  { to: "/ai-teacher", l: "AI Teacher", i: Bot, c: "quick-tile tile-navy" },
+  { to: "/mock-tests", l: "मॉडल पेपर", i: FileText, c: "quick-tile tile-teal" },
+  { to: "/profile", l: "मेरी प्रगति", i: TrendingUp, c: "quick-tile tile-sky" },
 ] as const;
 
 function Dashboard() {
@@ -67,7 +67,7 @@ function Dashboard() {
 
   return (
     <div className="student-dashboard space-y-6">
-      <section className="flex flex-wrap items-center justify-between gap-4">
+      <section className="dashboard-hero flex flex-wrap items-center justify-between gap-4">
         <div><p className="text-sm text-muted-foreground">नमस्ते, {profile?.full_name || "छात्र"}</p><h1 className="mt-1 text-2xl font-bold text-navy md:text-3xl">आज की तैयारी शुरू करें</h1><p className="mt-1 text-sm text-muted-foreground">{classLabel(profile?.class_level, profile?.stream)} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम · {profile?.session_label ?? "—"}</p></div>
         <Button asChild variant="ghost" className="hidden sm:inline-flex"><Link to="/study-planner"><CalendarCheck /> मेरा स्टडी प्लान</Link></Button>
       </section>
@@ -115,5 +115,5 @@ function Dashboard() {
 }
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
-  return <div className="min-w-0 rounded-lg border bg-card px-3 py-4 sm:px-5"><div className="mb-2 flex items-center gap-2">{icon}<span className="text-xs text-muted-foreground">{label}</span></div><p className="text-2xl font-bold text-navy">{value}</p></div>;
+  return <div className="stat-tile min-w-0 rounded-lg px-3 py-4 sm:px-5"><div className="mb-2 flex items-center gap-2">{icon}<span className="text-xs text-muted-foreground">{label}</span></div><p className="text-2xl font-bold">{value}</p></div>;
 }

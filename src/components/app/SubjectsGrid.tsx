@@ -20,7 +20,7 @@ export function SubjectsGrid({ title = "अध्ययन सामग्री
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {q.data?.map((s, i) => (
               <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="subject-row flex items-center gap-4 rounded-lg border bg-card p-5 transition-colors hover:border-primary">
-                <span className={`grid h-12 w-12 place-items-center rounded-xl font-display text-lg font-bold ${["bg-primary-soft text-primary", "bg-saffron-soft text-saffron-foreground", "bg-leaf-soft text-leaf"][i % 3]}`}>{s.name_hi.slice(0, 1)}</span>
+                <span className={`grid h-12 w-12 place-items-center rounded-xl font-display text-lg font-bold ${["quick-tile tile-blue", "quick-tile tile-orange", "quick-tile tile-green", "quick-tile tile-violet", "quick-tile tile-rose", "quick-tile tile-teal"][i % 6]}`}>{s.name_hi.slice(0, 1)}</span>
                 <div className="flex-1"><p className="font-bold">{s.name_hi}</p><p className="text-xs text-muted-foreground">{s.name_en}</p></div>
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </Link>
