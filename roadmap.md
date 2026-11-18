@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Logo and branding refresh: approved book/sun logo, Hindi-first name, favicon and install icons; verified light/dark placements, 320/375/424px and desktop headers, logo home link and icon loading.
 - [x] Professional UI refresh: shared styling, student/admin navigation, dashboard, AI Teacher, filters and profile; verified at 375px, 424px and desktop, including saved AI conversation.
 - [x] P1: Exam Mentor, Mistake Notebook, Adaptive practice, Spaced revision, Readiness
 - [x] P2: Photo Teacher modes + unclear-photo warning, Voice Teacher, Answer Writing Lab (typed answers), exam autosave/recovery/fullscreen

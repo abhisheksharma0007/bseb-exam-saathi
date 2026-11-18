@@ -40,3 +40,4 @@ use the editor.
 - The Exam Mentor is `mode: "mentor"` on `/api/ai-teacher`; it only receives the student's real RPC data as context. Why: one AI route, no invented performance data.
 
 - Student and admin shells share the app-workspace scope and semantic CSS tokens; use compact design-system controls and unframed page sections to keep all screens visually consistent.
+- All shared brand placements use the Logo component with a bundled raster symbol and live typeset name; derive favicon and install icons from that same symbol so branding stays consistent and lettering stays readable.
