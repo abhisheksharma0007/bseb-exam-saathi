@@ -6,8 +6,11 @@ import mock from "@/assets/icons/mock.webp";
 import ai from "@/assets/icons/ai.webp";
 import paper from "@/assets/icons/paper.webp";
 import progress from "@/assets/icons/progress.webp";
+import home from "@/assets/icons/nav-home.webp";
+import mentor from "@/assets/icons/nav-mentor.webp";
+import profileIcon from "@/assets/icons/nav-profile.webp";
 
-export const ICONS3D = { study, mcq, pyq, vvi, mock, ai, paper, progress } as const;
+export const ICONS3D = { study, mcq, pyq, vvi, mock, ai, paper, progress, home, mentor, profile: profileIcon } as const;
 export type Icon3DName = keyof typeof ICONS3D;
 
 import subMath from "@/assets/icons/sub-math.webp";

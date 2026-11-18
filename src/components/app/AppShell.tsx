@@ -1,3 +1,4 @@
+import { ICONS3D } from "@/lib/icons3d";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -34,11 +35,11 @@ export const NAV = [
 ] as const;
 
 const MOBILE = [
-  { to: "/dashboard", label: "होम", icon: Home },
-  { to: "/study", label: "पढ़ाई", icon: BookOpen },
-  { to: "/mentor", label: "Mentor", icon: Compass },
-  { to: "/ai-teacher", label: "AI", icon: Bot },
-  { to: "/profile", label: "प्रोफ़ाइल", icon: User },
+  { to: "/dashboard", label: "होम", icon: Home, img: ICONS3D.home },
+  { to: "/study", label: "पढ़ाई", icon: BookOpen, img: ICONS3D.study },
+  { to: "/mentor", label: "Mentor", icon: Compass, img: ICONS3D.mentor },
+  { to: "/ai-teacher", label: "AI", icon: Bot, img: ICONS3D.ai },
+  { to: "/profile", label: "प्रोफ़ाइल", icon: User, img: ICONS3D.profile },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -96,7 +97,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!teacherPage && <p className="mx-auto mt-10 max-w-2xl border-t pt-5 text-center text-xs leading-relaxed text-muted-foreground">{DISCLAIMER}</p>}
       </main>
       <nav aria-label="मुख्य नेविगेशन" className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card lg:hidden">
-        {MOBILE.map((n, index) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><span className="app-bottom-icon" data-c={index % 6}><n.icon className="h-5 w-5" /></span>{n.label}</Link>)}
+        {MOBILE.map((n, index) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><span className="app-bottom-icon" data-c={index % 6}><img src={n.img} alt="" width={160} height={160} className="h-7 w-7 object-contain" /></span>{n.label}</Link>)}
       </nav>
     </div>
   );

@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { myProgressQuery } from "@/lib/queries";
 import { StudentFields, prefsError, type StudentPrefs } from "@/components/auth/StudentFields";
 import { Card, PageHeader } from "@/components/app/ui";
+import { ICONS3D } from "@/lib/icons3d";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,10 +59,10 @@ function Profile() {
   return (
     <div className="space-y-4">
       <PageHeader title="मेरी प्रोफ़ाइल" subtitle="आपकी जानकारी, पढ़ाई की पसंद और प्रगति" />
-      <section className="flex items-center gap-4 border-b pb-5"><span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-primary-soft text-2xl font-bold text-primary">{profile?.full_name?.slice(0, 1) || <UserRound />}</span><div className="min-w-0"><h2 className="font-bold">{profile?.full_name}</h2><p className="break-all text-sm text-muted-foreground">{user?.email}</p><p className="mt-1 text-xs text-primary">BSEB · कक्षा {profile?.class_level} · {profile?.session_label}</p></div></section>
+      <section className="profile-hero flex items-center gap-4"><span className="profile-avatar">{profile?.full_name?.slice(0, 1) || <UserRound />}</span><div className="min-w-0"><h2 className="font-bold">{profile?.full_name}</h2><p className="break-all text-sm opacity-85">{user?.email}</p><p className="profile-badge">BSEB · कक्षा {profile?.class_level} · {profile?.session_label}</p></div></section>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {[["कुल प्रश्न हल", ans.length], ["सटीकता", ans.length ? `${Math.round((correct / ans.length) * 100)}%` : "—"], ["पूरे अध्याय", (prog.data?.chapters ?? []).filter((c) => c.completed).length], ["XP", profile?.xp ?? 0]].map(([l, v]) => (
-          <Card key={l as string}><p className="text-xs text-muted-foreground">{l}</p><p className="font-display text-2xl font-bold text-navy">{v}</p></Card>
+        {([["कुल प्रश्न हल", ans.length, ICONS3D.mcq], ["सटीकता", ans.length ? `${Math.round((correct / ans.length) * 100)}%` : "—", ICONS3D.vvi], ["पूरे अध्याय", (prog.data?.chapters ?? []).filter((c) => c.completed).length, ICONS3D.study], ["XP", profile?.xp ?? 0, ICONS3D.progress]] as const).map(([l, v, img], i) => (
+          <div key={l} className="profile-stat" data-c={i}><img src={img} alt="" width={160} height={160} loading="lazy" className="h-11 w-11 object-contain" /><div><p className="text-xs font-medium opacity-90">{l}</p><p className="font-display text-2xl font-bold">{v}</p></div></div>
         ))}
       </div>
       <section className="space-y-5 border-y py-5">
