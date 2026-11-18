@@ -34,7 +34,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="app-workspace min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r bg-sidebar text-sidebar-foreground lg:flex">
         <div className="flex h-20 items-center border-b px-4"><Logo /></div>
-        <p className="px-4 text-[11px] uppercase tracking-wider opacity-60">Admin · {roles.filter((r) => r !== "student").join(", ")}</p>
+        <p className="px-4 pt-4 text-xs text-muted-foreground">Admin · {roles.filter((r) => r !== "student").join(", ")}</p>
         <nav className="mt-2 flex-1 space-y-0.5 overflow-y-auto p-2">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: "exact" in n }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-sidebar-accent" activeProps={{ className: "bg-sidebar-accent !opacity-100 text-sidebar-primary" }}>
@@ -51,7 +51,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <ShieldCheck className="hidden h-5 w-5 text-primary sm:block" /><span className="font-semibold">एडमिन पैनल</span>
           </div><Button asChild variant="outline" size="sm"><Link to="/dashboard"><ArrowLeft /> छात्र ऐप</Link></Button>
         </header>
-        <main className="p-4 md:p-6">{children}</main>
+        <main className="app-content p-4 md:p-6">{children}</main>
       </div>
     </div>
   );

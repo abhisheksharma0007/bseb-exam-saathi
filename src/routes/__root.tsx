@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, type ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/lib/auth";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { NavigationStatus } from "@/components/app/NavigationStatus";
 
 function NotFoundComponent() {
   return (
@@ -77,17 +78,30 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const identity = useRef<string | null | undefined>(undefined);
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const next = session?.user.id ?? null;
+      if (event === "INITIAL_SESSION") { identity.current = next; return; }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries(); else queryClient.clear();
+      if (event === "SIGNED_IN" && identity.current === next) return;
+      const changed = identity.current !== next;
+      identity.current = next;
+      // Auth callbacks hold the client's lock. Never start authenticated reads inside it.
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (changed) queryClient.clear();
+        else if (event === "USER_UPDATED") void queryClient.invalidateQueries();
+        void router.invalidate();
+      }, 0);
     });
-    return () => data.subscription.unsubscribe();
+    return () => { clearTimeout(timer); data.subscription.unsubscribe(); };
   }, [router, queryClient]);
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <NavigationStatus />
         <Outlet />
         <Toaster richColors position="top-center" />
       </AuthProvider>

@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { LogOut, UserRound, Save, ShieldCheck } from "lucide-react";
+import { LogOut, UserRound, Save, ShieldCheck, LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -26,6 +26,7 @@ function Profile() {
   const [mobile, setMobile] = useState("");
   const [goal, setGoal] = useState(60);
   const [visible, setVisible] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [p, setP] = useState<StudentPrefs>({ class_level: "", stream: "", medium: "hindi", session_label: "" });
   useEffect(() => {
     if (!profile) return;
@@ -34,11 +35,16 @@ function Profile() {
   }, [profile]);
 
   async function save() {
+    if (!user || saving) return;
     const e = prefsError(p); if (e) return toast.error(e);
     if (mobile && !/^[6-9]\d{9}$/.test(mobile)) return toast.error("सही मोबाइल नंबर लिखें");
-    const { error } = await supabase.from("profiles").update({ full_name: name.trim(), mobile: mobile || null, daily_goal_minutes: Math.max(10, Math.min(600, goal)), leaderboard_visible: visible, class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label }).eq("id", user!.id);
-    if (error) return toast.error(error.message);
-    toast.success("सेव हो गया"); refresh();
+    setSaving(true);
+    try {
+      const { error } = await supabase.from("profiles").update({ full_name: name.trim(), mobile: mobile || null, daily_goal_minutes: Math.max(10, Math.min(600, goal)), leaderboard_visible: visible, class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label }).eq("id", user.id);
+      if (error) throw error;
+      await refresh(); toast.success("सेव हो गया");
+    } catch (error) { toast.error((error as Error).message); }
+    finally { setSaving(false); }
   }
   async function requestDeletion() {
     if (!confirm("क्या आप सच में अपना अकाउंट और डेटा हटाने का अनुरोध करना चाहते हैं?")) return;
@@ -67,7 +73,7 @@ function Profile() {
           <div className="flex items-center gap-3 pt-6"><Switch checked={visible} onCheckedChange={setVisible} id="lv" /><Label htmlFor="lv">लीडरबोर्ड पर नाम दिखाएँ</Label></div>
         </div>
         <StudentFields v={p} set={setP} />
-        <Button onClick={save}><Save /> बदलाव सेव करें</Button>
+        <Button onClick={save} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <Save />}{saving ? "सेव हो रहा है…" : "बदलाव सेव करें"}</Button>
       </section>
       <section className="space-y-3 border-b py-5">
         <h2 className="flex items-center gap-2 font-bold"><ShieldCheck className="h-5 w-5 text-muted-foreground" /> अकाउंट और सुरक्षा</h2>

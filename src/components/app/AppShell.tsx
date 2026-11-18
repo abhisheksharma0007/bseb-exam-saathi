@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -44,6 +44,8 @@ const MOBILE = [
 export function AppShell({ children }: { children: ReactNode }) {
   const { profile, loading, isStaff } = useAuth();
   const nav = useNavigate();
+  const location = useLocation();
+  const teacherPage = location.pathname === "/ai-teacher";
   const signOut = async () => { await supabase.auth.signOut(); nav({ to: "/login" }); };
 
   const navLinks = NAV.map((n, index) => (
@@ -57,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="app-workspace min-h-screen bg-background pb-20 lg:pb-0">
-      <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
+      <header className="app-topbar sticky top-0 z-30 border-b bg-card">
         <div className="flex h-16 items-center justify-between gap-2 px-3 lg:pl-72 lg:pr-8">
           <div className="flex min-w-0 items-center gap-1 lg:hidden">
             <Sheet>
@@ -67,13 +69,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <SheetDescription className="px-3 text-left">{classLabelForShell(profile)}</SheetDescription>
                 <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><n.icon className="h-4 w-4" />{n.label}</Link></SheetClose></div>)}</nav>
                 <Button variant="outline" onClick={signOut}><LogOut /> लॉगआउट</Button>
+                {isStaff && <Button asChild variant="outline"><Link to="/admin"><Shield /> एडमिन पैनल</Link></Button>}
               </SheetContent>
             </Sheet>
             <Logo />
           </div>
           <div className="hidden lg:block"><p className="text-sm font-semibold">आपकी पढ़ाई, आपका साथी</p><p className="text-xs text-muted-foreground">{classLabelForShell(profile)}</p></div>
           <div className="flex shrink-0 items-center gap-0.5">
-            {isStaff && <Button asChild size="icon" variant="ghost" aria-label="एडमिन"><Link to="/admin"><Shield /></Link></Button>}
+            {isStaff && <Button asChild size="icon" variant="ghost" aria-label="एडमिन" className="hidden sm:inline-flex"><Link to="/admin"><Shield /></Link></Button>}
             <Button asChild size="icon" variant="ghost" aria-label="खोजें"><Link to="/search"><Search /></Link></Button>
             <Button asChild size="icon" variant="ghost" aria-label="सूचनाएँ"><Link to="/notifications"><Bell /></Link></Button>
             <Button asChild size="icon" variant="ghost" aria-label="प्रोफ़ाइल" className="hidden lg:inline-flex"><Link to="/profile"><span className="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary">{profile?.full_name?.slice(0, 1) || "ब"}</span></Link></Button>
@@ -85,15 +88,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav className="flex-1 overflow-y-auto px-3 pb-4">{navLinks}</nav>
         <div className="border-t p-3"><Button onClick={signOut} variant="ghost" className="w-full justify-start text-muted-foreground"><LogOut /> लॉगआउट</Button></div>
       </aside>
-      <main className="mx-auto max-w-5xl px-4 py-6 lg:ml-64 lg:max-w-none lg:px-8">
+      <main className={`app-content mx-auto max-w-5xl px-4 py-5 lg:ml-64 lg:max-w-none lg:px-8 ${teacherPage ? "app-teacher-content" : ""}`}>
         {loading ? <Skeleton className="h-40 w-full rounded-lg" />
           : profile?.is_suspended ? <Suspended />
           : profile && !profile.onboarded ? <Onboarding />
           : children}
-        <p className="mx-auto mt-10 max-w-2xl border-t pt-5 text-center text-xs leading-relaxed text-muted-foreground">{DISCLAIMER}</p>
+        {!teacherPage && <p className="mx-auto mt-10 max-w-2xl border-t pt-5 text-center text-xs leading-relaxed text-muted-foreground">{DISCLAIMER}</p>}
       </main>
-      <nav aria-label="मुख्य नेविगेशन" className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card/95 backdrop-blur lg:hidden">
-        {MOBILE.map((n) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><n.icon className="h-5 w-5" />{n.label}</Link>)}
+      <nav aria-label="मुख्य नेविगेशन" className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card lg:hidden">
+        {MOBILE.map((n) => <Link key={n.to} to={n.to} className="flex flex-col items-center gap-1 py-2 text-xs font-medium text-muted-foreground" activeProps={{ className: "!text-primary" }}><span className="app-bottom-icon"><n.icon className="h-5 w-5" /></span>{n.label}</Link>)}
       </nav>
     </div>
   );

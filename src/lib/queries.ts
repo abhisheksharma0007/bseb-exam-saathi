@@ -14,8 +14,9 @@ export const subjectsQuery = (p: Profile | null) => queryOptions({
   queryKey: ["subjects", p?.class_level, p?.stream],
   enabled: !!p?.class_level,
   queryFn: () => {
-    let q = supabase.from("subjects").select("*").eq("class_level", p!.class_level!).eq("is_active", true).order("sort_order");
-    q = p!.class_level === 12 ? q.eq("stream", p!.stream ?? "science") : q.is("stream", null);
+    if (!p?.class_level) throw new Error("कक्षा चुनें");
+    let q = supabase.from("subjects").select("*").eq("class_level", p.class_level).eq("is_active", true).order("sort_order");
+    q = p.class_level === 12 ? q.eq("stream", p.stream ?? "science") : q.is("stream", null);
     return run(q);
   },
 });
@@ -29,9 +30,10 @@ export const myProgressQuery = (uid?: string) => queryOptions({
   queryKey: ["progress", uid],
   enabled: !!uid,
   queryFn: async () => {
+    if (!uid) throw new Error("लॉगिन करें");
     const [cp, pa] = await Promise.all([
-      run(supabase.from("chapter_progress").select("*, chapters(id,title_hi,subject_id)").eq("user_id", uid!).order("last_studied_at", { ascending: false })),
-      run(supabase.from("practice_answers").select("is_correct, chapter_id, subject_id, created_at").eq("user_id", uid!).order("created_at", { ascending: false }).limit(1000)),
+      run(supabase.from("chapter_progress").select("*, chapters(id,title_hi,subject_id)").eq("user_id", uid).order("last_studied_at", { ascending: false })),
+      run(supabase.from("practice_answers").select("is_correct, chapter_id, subject_id, created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(1000)),
     ]);
     return { chapters: cp, answers: pa };
   },

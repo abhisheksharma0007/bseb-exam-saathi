@@ -37,11 +37,12 @@ function Dashboard() {
   });
   const tasks = useQuery({
     queryKey: ["tasks-today", user?.id],
-    queryFn: async () => (await supabase.from("study_tasks").select("*").eq("user_id", user!.id).eq("due_date", new Date().toISOString().slice(0, 10)).order("created_at")).data ?? [],
+    enabled: !!user?.id,
+    queryFn: async () => { if (!user) return []; return (await supabase.from("study_tasks").select("*").eq("user_id", user.id).eq("due_date", new Date().toISOString().slice(0, 10)).order("created_at")).data ?? []; },
   });
   const tests = useQuery({
     queryKey: ["dash-tests", profile?.class_level],
-    queryFn: async () => (await supabase.from("tests").select("id,title,duration_minutes,starts_at").eq("class_level", profile!.class_level!).eq("status", "published").order("created_at", { ascending: false }).limit(3)).data ?? [],
+    queryFn: async () => { if (!profile?.class_level) return []; return (await supabase.from("tests").select("id,title,duration_minutes,starts_at").eq("class_level", profile.class_level).eq("status", "published").order("created_at", { ascending: false }).limit(3)).data ?? []; },
     enabled: !!profile?.class_level,
   });
   const ann = useQuery({
@@ -65,33 +66,31 @@ function Dashboard() {
   const todayCount = answers.filter((a) => a.created_at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
 
   return (
-    <div className="space-y-6">
+    <div className="student-dashboard space-y-6">
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div><p className="text-sm text-muted-foreground">नमस्ते, {profile?.full_name || "छात्र"}</p><h1 className="mt-1 text-2xl font-bold text-navy md:text-3xl">आज की तैयारी शुरू करें</h1><p className="mt-1 text-sm text-muted-foreground">{classLabel(profile?.class_level, profile?.stream)} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम · {profile?.session_label ?? "—"}</p></div>
-        <Button asChild variant="outline"><Link to="/study-planner"><CalendarCheck /> मेरा स्टडी प्लान</Link></Button>
+        <Button asChild variant="ghost" className="hidden sm:inline-flex"><Link to="/study-planner"><CalendarCheck /> मेरा स्टडी प्लान</Link></Button>
       </section>
       <section className="grid grid-cols-3 gap-2 sm:gap-4">
         <Stat icon={<Target className="h-5 w-5 text-primary" />} label="अध्याय पूरे" value={`${pct}%`} />
         <Stat icon={<Flame className="h-5 w-5 text-saffron" />} label="स्टडी स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />
         <Stat icon={<Zap className="h-5 w-5 text-leaf" />} label="कुल XP" value={String(profile?.xp ?? 0)} />
       </section>
-      <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-        <section className="border-l-4 border-primary bg-primary-soft px-5 py-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-primary"><BookOpen className="h-4 w-4" /> अगला अध्याय</div>
-          <h2 className="mt-2 font-bold text-navy">{next?.title_hi ?? "अपनी पढ़ाई शुरू करें"}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{done.size} / {totalCh} अध्याय पूरे</p>
-          <Progress value={pct} className="mt-3 h-1.5" />
-          {next ? <Button asChild className="mt-4"><Link to="/chapters/$id" params={{ id: next.id }}>पढ़ाई जारी रखें <ArrowRight /></Link></Button> : <Button asChild className="mt-4"><Link to="/study">अध्ययन सामग्री <ArrowRight /></Link></Button>}
+      <div className="dashboard-next grid gap-4 md:grid-cols-[1.4fr_1fr]">
+        <section className="dashboard-continue px-5 py-5">
+          <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="h-4 w-4" /> पढ़ाई जारी रखें</div><span className="text-xs opacity-80">{done.size}/{totalCh} अध्याय</span></div>
+          <h2 className="mt-3 font-bold">{next?.title_hi ?? "अपनी पढ़ाई शुरू करें"}</h2>
+          <Progress value={pct} className="mt-3 h-1.5 bg-navy-foreground/20" />
+          {next ? <Button asChild variant="hero" className="mt-4"><Link to="/chapters/$id" params={{ id: next.id }}>अध्याय खोलें <ArrowRight /></Link></Button> : <Button asChild variant="hero" className="mt-4"><Link to="/study">अध्ययन सामग्री <ArrowRight /></Link></Button>}
         </section>
-        <section className="border-l-4 border-saffron bg-saffron-soft px-5 py-5">
+        <section className="dashboard-challenge px-5 py-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-saffron-foreground"><Zap className="h-4 w-4" /> डेली चैलेंज</div>
-          <h2 className="mt-2 font-bold">आज के 10 मिक्स प्रश्न</h2><p className="mt-1 text-sm text-muted-foreground">अभ्यास करें और XP कमाएँ।</p>
-          <Button asChild variant="saffron" className="mt-4"><Link to="/practice" search={{ mode: "daily" }}>चैलेंज शुरू करें <ArrowRight /></Link></Button>
+          <div className="mt-2 flex items-center justify-between gap-3"><div><h2 className="font-bold">आज के 10 मिक्स प्रश्न</h2><p className="mt-1 text-xs text-muted-foreground">अभ्यास करें और XP कमाएँ।</p></div><Button asChild variant="saffron" size="icon" aria-label="डेली चैलेंज शुरू करें"><Link to="/practice" search={{ mode: "daily" }}><ArrowRight /></Link></Button></div>
         </section>
       </div>
       <section>
         <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">पढ़ाई के लिए सब कुछ</h2><span className="text-xs text-muted-foreground">आपकी कक्षा के अनुसार</span></div>
-        <div className="grid grid-cols-4 gap-2 md:grid-cols-8">{QUICK.map((q) => <Link key={q.l} to={q.to} className="group flex min-h-24 min-w-0 flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-center text-xs font-semibold transition-colors hover:border-primary/40 hover:bg-primary-soft/40"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${q.c}`}><q.i className="h-5 w-5" /></span><span className="leading-tight">{q.l}</span></Link>)}</div>
+        <div className="dashboard-quick grid grid-cols-4 gap-x-2 gap-y-4 md:grid-cols-8">{QUICK.map((q) => <Link key={q.l} to={q.to} className="group flex min-h-20 min-w-0 flex-col items-center justify-center gap-2 p-1 text-center text-xs font-semibold"><span className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg transition-colors ${q.c}`}><q.i className="h-6 w-6" /></span><span className="leading-tight">{q.l}</span></Link>)}</div>
       </section>
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
         <section className="dashboard-section">

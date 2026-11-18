@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Clock, Flag } from "lucide-react";
 import { toast } from "sonner";
@@ -19,6 +19,7 @@ type Q = { id: string; question_text: string; options: string[] };
 function TestRunner() {
   const { id } = Route.useParams();
   const nav = useNavigate();
+  const qc = useQueryClient();
   const test = useQuery({ queryKey: ["test", id], queryFn: async () => (await supabase.from("tests").select("*").eq("id", id).single()).data });
   const qs = useQuery({
     queryKey: ["test-qs", id],
@@ -58,9 +59,10 @@ function TestRunner() {
       return toast.error("सबमिट नहीं हुआ: " + error.message);
     }
     localStorage.removeItem(KEY);
+    for (const key of ["progress", "readiness", "mastery", "my-attempts"]) void qc.invalidateQueries({ queryKey: [key] });
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     nav({ to: "/results/$id", params: { id: attempt } });
-  }, [attempt, ans, nav, KEY]);
+  }, [attempt, ans, nav, KEY, qc]);
   submitRef.current = submit;
 
   useEffect(() => { if (!attempt) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [attempt]);

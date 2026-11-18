@@ -4,7 +4,7 @@ import { SOURCE_LABEL } from "@/lib/labels";
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-5">
+    <div className="app-page-header mb-5 flex flex-wrap items-center justify-between gap-3 pb-3">
       <div className="min-w-0">
         <h1 className="text-2xl font-bold text-navy md:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl break-words text-sm text-muted-foreground">{subtitle}</p>}
@@ -16,7 +16,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function Empty({ title, hint }: { title: string; hint?: string }) {
   return (
-    <div className="flex min-h-48 flex-col items-center justify-center border-y bg-card/50 px-5 py-8 text-center">
+    <div className="app-empty flex min-h-48 flex-col items-center justify-center px-5 py-8 text-center">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-muted"><Inbox className="h-6 w-6 text-muted-foreground" /></span>
       <p className="mt-2 font-semibold">{title}</p>
       {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
@@ -38,5 +38,5 @@ export function SourceBadge({ type, year, reference }: { type: string; year?: nu
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`min-w-0 rounded-lg border bg-card p-4 sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`app-card min-w-0 rounded-lg border bg-card p-4 sm:p-5 ${className}`}>{children}</div>;
 }

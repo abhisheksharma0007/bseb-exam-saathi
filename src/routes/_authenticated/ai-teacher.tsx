@@ -37,7 +37,8 @@ function Teacher() {
   const convos = useQuery({ queryKey: ["convos", user?.id], queryFn: async () => (await supabase.from("ai_conversations").select("id,title,updated_at").eq("user_id", user!.id).order("updated_at", { ascending: false }).limit(20)).data ?? [] });
   const chapterQ = useQuery({ queryKey: ["chapter", chapter], enabled: !!chapter, queryFn: async () => (await supabase.from("chapters").select("title_hi").eq("id", chapter!).single()).data });
 
-  useEffect(() => { if (msgs.length) end.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }, [msgs]);
+  useEffect(() => { if (msgs.length) end.current?.scrollIntoView({ behavior: "auto", block: "nearest" }); }, [msgs]);
+  useEffect(() => () => abort.current?.abort(), []);
 
   async function open(id: string) {
     const { data } = await supabase.from("ai_messages").select("role,content").eq("conversation_id", id).order("created_at");
@@ -81,7 +82,7 @@ function Teacher() {
         <Button className="w-full" variant="outline" onClick={() => { setConv(null); setMsgs([]); }}><Plus /> नई बातचीत</Button>
         <div className="mt-3 space-y-1">{convos.data?.map((c) => <Button variant="ghost" key={c.id} onClick={() => open(c.id)} className={`block w-full truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-muted ${conv === c.id ? "bg-primary-soft font-semibold" : ""}`}>{c.title}</Button>)}</div>
       </aside>
-      <section className="teacher-workspace flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
+      <section className="teacher-workspace flex min-w-0 flex-col overflow-hidden bg-card">
         <header className="flex items-center gap-2 border-b p-3 sm:gap-3 sm:p-4">
           <span className="grid h-10 w-10 place-items-center shrink-0 rounded-lg bg-primary-soft text-primary"><GraduationCap className="h-5 w-5" /></span>
           <div className="min-w-0 flex-1"><p className="font-bold">AI Teacher</p><p className="text-xs text-muted-foreground">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
@@ -95,11 +96,10 @@ function Teacher() {
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
           {msgs.length === 0 && (
-            <div className="mx-auto max-w-lg py-5 sm:py-10">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-primary-soft text-primary"><GraduationCap className="h-7 w-7" /></span>
-              <h1 className="mt-4 text-center text-2xl font-bold text-navy">आज क्या पढ़ें?</h1>
+            <div className="teacher-intro mx-auto max-w-lg">
+              <h1 className="text-center text-2xl font-bold text-navy">आज क्या पढ़ें?</h1>
               <p className="mt-1 text-center text-sm text-muted-foreground">आपका Bihar Board AI Teacher</p>
-              <div className="mt-6 grid gap-2 sm:grid-cols-2">{STARTERS.map((s, index) => { const Icon = [BookOpen, Calculator, FileText, ListChecks][index] ?? BookOpen; return <Button key={s} variant="outline" onClick={() => send(s)} className="h-auto min-h-16 justify-start gap-3 whitespace-normal px-3 py-3 text-left font-normal"><Icon className="text-primary" /><span className="flex-1 leading-snug">{s}</span><ArrowUpRight className="text-muted-foreground" /></Button>; })}</div>
+              <div className="mt-4 grid grid-cols-2 gap-2">{STARTERS.map((s, index) => { const Icon = [BookOpen, Calculator, FileText, ListChecks][index] ?? BookOpen; return <Button key={s} variant="outline" onClick={() => send(s)} className="h-auto min-h-24 flex-col items-start gap-2 whitespace-normal px-3 py-3 text-left text-xs font-normal"><Icon className="text-primary" /><span className="leading-snug">{s}</span></Button>; })}</div>
             </div>
           )}
           {msgs.map((m, i) => m.role === "user" ? (

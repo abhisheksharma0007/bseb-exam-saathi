@@ -15,11 +15,11 @@ export function SubjectsGrid({ title = "अध्ययन सामग्री
       <PageHeader title={title} subtitle={`${classLabel(profile?.class_level, profile?.stream)} के विषय`} />
       {q.isPending ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
         : q.error ? <ErrorBox error={q.error} />
-        : q.data!.length === 0 ? <Empty title="कोई विषय नहीं" />
+        : !q.data?.length ? <Empty title="कोई विषय नहीं" />
         : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {q.data!.map((s, i) => (
-              <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="flex items-center gap-3 rounded-2xl border bg-card p-4 shadow-card hover:shadow-lift">
+            {q.data?.map((s, i) => (
+              <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="subject-row flex items-center gap-4 rounded-lg border bg-card p-5 transition-colors hover:border-primary">
                 <span className={`grid h-12 w-12 place-items-center rounded-xl font-display text-lg font-bold ${["bg-primary-soft text-primary", "bg-saffron-soft text-saffron-foreground", "bg-leaf-soft text-leaf"][i % 3]}`}>{s.name_hi.slice(0, 1)}</span>
                 <div className="flex-1"><p className="font-bold">{s.name_hi}</p><p className="text-xs text-muted-foreground">{s.name_en}</p></div>
                 <ChevronRight className="h-4 w-4 text-muted-foreground" />

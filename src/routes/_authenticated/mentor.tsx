@@ -25,11 +25,11 @@ function Bar({ v }: { v: number | null | undefined }) {
 }
 
 function Mentor() {
-  const { profile } = useAuth();
-  const rd = useQuery({ queryKey: ["readiness"], queryFn: async () => { const { data, error } = await supabase.rpc("readiness", {}); if (error) throw error; return data as unknown as Readiness; } });
-  const mast = useQuery({ queryKey: ["mastery"], queryFn: async () => (await supabase.rpc("chapter_mastery", {})).data ?? [] });
+  const { profile, user } = useAuth();
+  const rd = useQuery({ queryKey: ["readiness", user?.id], queryFn: async () => { const { data, error } = await supabase.rpc("readiness", {}); if (error) throw error; return data as unknown as Readiness; } });
+  const mast = useQuery({ queryKey: ["mastery", user?.id], queryFn: async () => (await supabase.rpc("chapter_mastery", {})).data ?? [] });
   const subjects = useQuery(subjectsQuery(profile));
-  const chapters = useQuery({ queryKey: ["mentor-ch", (mast.data ?? []).length], enabled: !!mast.data?.length, queryFn: async () => (await supabase.from("chapters").select("id,title_hi").in("id", mast.data!.map((m) => m.chapter_id))).data ?? [] });
+  const chapters = useQuery({ queryKey: ["mentor-ch", (mast.data ?? []).map((m) => m.chapter_id).join()], enabled: !!mast.data?.length, queryFn: async () => (await supabase.from("chapters").select("id,title_hi").in("id", (mast.data ?? []).map((m) => m.chapter_id))).data ?? [] });
   const [plan, setPlan] = useState("");
   const [busy, setBusy] = useState(false);
   const ab = useRef<AbortController | null>(null);
@@ -51,28 +51,28 @@ function Mentor() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="मेरा Exam Mentor" subtitle="आपके असली अभ्यास पर आधारित — कोई अनुमानित आँकड़ा नहीं" />
+      <PageHeader title="मेरा Exam Mentor" subtitle="आपकी तैयारी, आपकी अगली प्राथमिकता" />
       <div className="grid gap-4 md:grid-cols-[1.1fr_1fr]">
-        <Card>
+        <section className="mentor-readiness border-y py-5">
           <p className="text-sm font-semibold text-muted-foreground">सांकेतिक तैयारी स्कोर</p>
           {rd.isPending ? <Skeleton className="mt-3 h-24" /> : r?.overall == null ? (
             <div className="mt-2"><p className="font-display text-3xl font-bold text-navy">—</p><p className="mt-1 text-sm text-muted-foreground">स्कोर बनाने के लिए अभी पर्याप्त डेटा नहीं। कम से कम एक अध्याय में 5+ MCQ हल करें या एक मॉक टेस्ट दें।</p></div>
           ) : (
             <div className="mt-2 flex items-end gap-3"><p className="font-display text-5xl font-bold text-navy">{r.overall}<span className="text-xl">/100</span></p><p className="pb-2 text-xs text-muted-foreground">डेटा कवरेज {r.coverage_weight}%</p></div>
           )}
-          <div className="mt-4 space-y-3">
+          <details className="mt-4 border-t pt-3"><summary className="cursor-pointer text-sm font-semibold text-primary">स्कोर की पूरी जानकारी</summary><div className="mt-4 space-y-3">
             {PARTS.map(([k, l, w]) => <div key={k}><div className="mb-1 flex justify-between text-xs"><span>{l} <span className="text-muted-foreground">· भार {w}%</span></span><span className="font-semibold">{r?.[k] == null ? "डेटा नहीं" : `${r[k]}%`}</span></div><Bar v={r?.[k] as number | null} /></div>)}
-          </div>
+          </div></details>
           <p className="mt-4 text-[11px] text-muted-foreground">यह केवल आपकी तैयारी का संकेत है, आधिकारिक परिणाम या बोर्ड अंकों की गारंटी नहीं। जिन हिस्सों का डेटा नहीं है उन्हें गिनती से बाहर रखा गया है।</p>
-        </Card>
-        <Card className="flex flex-col border-leaf/25 bg-leaf-soft/40">
+        </section>
+        <section className="flex flex-col border-y border-leaf/25 bg-leaf-soft/40 p-5">
           <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-leaf-soft text-leaf"><Compass className="h-5 w-5" /></span><p className="font-bold">आज क्या पढ़ूँ?</p></div>
           {!plan && !busy && <p className="mt-2 text-sm text-muted-foreground">Mentor आपकी महारत, गलतियों, टेस्ट और रिवीजन को देखकर आज का ठोस प्लान बनाएगा।</p>}
           {plan ? <div className="prose-note mt-3 max-h-[28rem] overflow-y-auto text-sm"><ReactMarkdown>{plan}</ReactMarkdown></div> : busy && <p className="mt-3 animate-pulse text-sm text-muted-foreground">आपका डेटा देख रहा हूँ…</p>}
           <div className="mt-auto flex gap-2 pt-4">
             {busy ? <Button variant="outline" onClick={() => ab.current?.abort()}><Square /> रोकें</Button> : <Button variant="saffron" onClick={ask}>{plan ? "नया प्लान बनाएँ" : "आज का प्लान बनाएँ"}</Button>}
           </div>
-        </Card>
+        </section>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         <Link to="/revision"><Card className="h-full hover:border-primary"><RotateCcw className="h-5 w-5 text-primary" /><p className="mt-2 font-bold">आज का रिवीजन</p><p className="text-sm text-muted-foreground">{r ? `${r.revision_due} प्रश्न बाकी` : "…"}</p></Card></Link>
