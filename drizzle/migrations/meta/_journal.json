@@ -43,6 +43,13 @@
       "when": 1794965366013,
       "tag": "0005_fix_readiness_ambiguity",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794977372090,
+      "tag": "0006_restrict_content_object_reads",
+      "breakpoints": true
     }
   ]
 }

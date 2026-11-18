@@ -35,6 +35,7 @@ use the editor.
 - AI Teacher and answer evaluation stream from the server route `/api/ai-teacher` through Lovable AI Gateway; model and prompt come from `app_settings.ai`. Why: admins switch models without code changes and keys stay server-side.
 - Plan prices/limits live only in the `plans` table. Why: no hardcoded prices.
 - Uploaded files go to the private `content` bucket with long-lived signed URLs (public buckets are blocked by workspace policy).
+- Direct content-object reads and signed-link creation are restricted to the uploader (`owner_id = auth.uid()::text`) or `is_staff`; students consume authorized note links instead of browsing the entire private bucket.
 - tsconfig relaxes noPropertyAccessFromIndexSignature/exactOptionalPropertyTypes/noUncheckedIndexedAccess/noImplicitReturns to keep form-heavy admin code readable.
 - Mistakes, spaced revision, chapter mastery, adaptive selection and readiness are computed in SQL (check_answer writes mistakes/revision_items; chapter_mastery/adaptive_questions/readiness/admin_insights RPCs). Why: students cannot forge progress and every number shown comes from real answers.
 - The Exam Mentor is `mode: "mentor"` on `/api/ai-teacher`; it only receives the student's real RPC data as context. Why: one AI route, no invented performance data.
