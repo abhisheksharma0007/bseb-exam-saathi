@@ -50,6 +50,13 @@
       "when": 1794977372090,
       "tag": "0006_restrict_content_object_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795022665139,
+      "tag": "0007_restrict_test_questions_read",
+      "breakpoints": true
     }
   ]
 }
