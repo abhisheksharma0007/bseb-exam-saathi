@@ -8,7 +8,7 @@ import { subjectsQuery, myProgressQuery } from "@/lib/queries";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ICONS3D } from "@/lib/icons3d";
+import { ICONS3D, subjectIcon } from "@/lib/icons3d";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{"title": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:title", "content": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -96,7 +96,7 @@ function Dashboard() {
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
         <section className="dashboard-section">
           <div className="flex items-center justify-between"><h2 className="font-bold">विषय-वार सटीकता</h2><Link to="/mentor" aria-label="विषय-वार तैयारी देखें" className="text-primary"><ArrowUpRight className="h-5 w-5" /></Link></div>
-          {subjects.isPending ? <Skeleton className="h-24" /> : <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">{subjects.data?.map((s) => { const v = bySubject.get(s.id); const p = v ? Math.round(v.c / v.t * 100) : 0; return <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="rounded-md py-1"><div className="flex justify-between gap-2 text-sm"><span className="font-medium">{s.name_hi}</span><span className="text-xs text-muted-foreground">{v ? `${p}% · ${v.t} प्रश्न` : "शुरू नहीं"}</span></div><Progress value={p} className="mt-2 h-1.5" /></Link>; })}</div>}
+          {subjects.isPending ? <Skeleton className="h-24" /> : <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">{subjects.data?.map((s) => { const v = bySubject.get(s.id); const p = v ? Math.round(v.c / v.t * 100) : 0; return <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="rounded-md py-1"><div className="flex justify-between gap-2 text-sm"><span className="flex items-center gap-2 font-medium"><img src={subjectIcon(s.name_en, s.name_hi).src} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 object-contain" />{s.name_hi}</span><span className="text-xs text-muted-foreground">{v ? `${p}% · ${v.t} प्रश्न` : "शुरू नहीं"}</span></div><Progress value={p} className="mt-2 h-1.5" /></Link>; })}</div>}
         </section>
         <section className="dashboard-section">
           <h2 className="flex items-center gap-2 font-bold"><Target className="h-4 w-4 text-leaf" /> आज का लक्ष्य</h2>
