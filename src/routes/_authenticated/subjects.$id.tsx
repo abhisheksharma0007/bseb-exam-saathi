@@ -22,7 +22,7 @@ function Subject() {
   return (
     <div>
       <PageHeader title={subject.data?.name_hi ?? "…"} subtitle={subject.data?.name_en} action={<Button asChild variant="outline" size="sm"><Link to="/practice" search={{ subject: id }}>विषय अभ्यास</Link></Button>} />
-      {chapters.isLoading ? <Skeleton className="h-40 rounded-2xl" /> : chapters.error ? <ErrorBox error={chapters.error} />
+      {chapters.isPending ? <Skeleton className="h-40 rounded-2xl" /> : chapters.error ? <ErrorBox error={chapters.error} />
         : chapters.data!.length === 0 ? <Empty title="अभी अध्याय नहीं जोड़े गए" hint="सत्यापित BSEB पाठ्यक्रम के अनुसार अध्याय जल्द जोड़े जाएँगे।" />
         : (
           <ol className="space-y-2">

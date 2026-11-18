@@ -28,7 +28,7 @@ function MockTests() {
   return (
     <div className="space-y-6">
       <PageHeader title="मॉक टेस्ट" subtitle="परीक्षा जैसा अनुभव — टाइमर, नेविगेशन और विस्तृत रिज़ल्ट" />
-      {tests.isLoading ? <Skeleton className="h-32" /> : tests.error ? <ErrorBox error={tests.error} /> : tests.data!.length === 0 ? <Empty title="अभी कोई टेस्ट नहीं" /> : (
+      {tests.isPending ? <Skeleton className="h-32" /> : tests.error ? <ErrorBox error={tests.error} /> : tests.data!.length === 0 ? <Empty title="अभी कोई टेस्ट नहीं" /> : (
         <div className="grid gap-3 md:grid-cols-2">
           {tests.data!.map((t) => (
             <Link key={t.id} to="/mock-tests/$id" params={{ id: t.id }} className="rounded-2xl border bg-card p-4 shadow-card hover:shadow-lift">

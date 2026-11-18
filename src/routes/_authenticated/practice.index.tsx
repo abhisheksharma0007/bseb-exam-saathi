@@ -71,7 +71,7 @@ function Practice() {
             <span className="rounded-full bg-leaf-soft px-3 py-1 text-sm font-bold text-leaf">{score.c}/{score.t} सही</span>
           </div>
           <div className="mt-3 space-y-3">
-            {q.isLoading ? <Skeleton className="h-48 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} /> : q.data!.length === 0 ? <Empty title="कोई प्रश्न नहीं" /> :
+            {q.isPending ? <Skeleton className="h-48 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} /> : q.data!.length === 0 ? <Empty title="कोई प्रश्न नहीं" /> :
               q.data!.map((x, i) => <McqCard key={x.id} q={x} index={i} onAnswered={(c) => setScore((s) => ({ c: s.c + (c ? 1 : 0), t: s.t + 1 }))} />)}
           </div>
           {q.data && q.data.length > 0 && <Button variant="outline" className="mt-4" onClick={() => { setScore({ c: 0, t: 0 }); q.refetch(); }}>नए प्रश्न</Button>}

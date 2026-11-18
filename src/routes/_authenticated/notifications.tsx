@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/notifications")({
     return (
       <div className="space-y-3">
         <PageHeader title="सूचनाएँ" action={<Button size="sm" variant="outline" onClick={markAll}>सभी पढ़े हुए</Button>} />
-        {q.isLoading ? <Skeleton className="h-40" /> : q.data!.length === 0 ? <Empty title="कोई सूचना नहीं" /> : q.data!.map((a) => (
+        {q.isPending ? <Skeleton className="h-40" /> : q.data!.length === 0 ? <Empty title="कोई सूचना नहीं" /> : q.data!.map((a) => (
           <Card key={a.id} className={a.read ? "opacity-70" : "border-primary/40"}>
             <div className="flex items-center gap-2 text-xs">{!a.read && <span className="h-2 w-2 rounded-full bg-saffron" />}<span className="text-muted-foreground">{new Date(a.publish_at).toLocaleDateString("hi-IN")}</span>{a.is_official && <span className="flex items-center gap-1 font-semibold text-leaf"><BadgeCheck className="h-3 w-3" /> आधिकारिक स्रोत</span>}</div>
             <h2 className="mt-1 font-bold">{a.title}</h2>

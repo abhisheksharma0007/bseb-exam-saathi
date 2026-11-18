@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/leaderboard")({
         <PageHeader title="लीडरबोर्ड" subtitle="XP सर्वर पर सही उत्तरों से गिने जाते हैं। प्रोफ़ाइल से आप अपना नाम छुपा सकते हैं।" />
         <div className="flex gap-2">{[[profile?.class_level ?? 10, "मेरी कक्षा"], [null, "सभी"]].map(([v, l]) => <button key={String(l)} onClick={() => setCls(v as number | null)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${cls === v ? "bg-primary text-primary-foreground" : "bg-card"}`}>{l}</button>)}</div>
         <Card className="flex flex-wrap gap-3 text-sm"><span>मेरे XP: <strong>{profile?.xp}</strong></span><span>बैज: {badges.filter(([x]) => (profile?.xp ?? 0) >= x).map(([, b]) => b).join(" ") || "अभी नहीं — अभ्यास करें!"}</span></Card>
-        {q.isLoading ? <Skeleton className="h-60" /> : q.data!.length === 0 ? <Empty title="अभी कोई नहीं" /> : (
+        {q.isPending ? <Skeleton className="h-60" /> : q.data!.length === 0 ? <Empty title="अभी कोई नहीं" /> : (
           <Card className="divide-y p-0">
             {q.data!.map((r) => (
               <div key={r.rank} className="flex items-center gap-3 px-4 py-3">

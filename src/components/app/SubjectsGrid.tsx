@@ -13,7 +13,7 @@ export function SubjectsGrid({ title = "अध्ययन सामग्री
   return (
     <div>
       <PageHeader title={title} subtitle={`${classLabel(profile?.class_level, profile?.stream)} के विषय`} />
-      {q.isLoading ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
+      {q.isPending ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
         : q.error ? <ErrorBox error={q.error} />
         : q.data!.length === 0 ? <Empty title="कोई विषय नहीं" />
         : (

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/practice/$id")({
     return (
       <div>
         <PageHeader title={`अभ्यास: ${ch.data?.title_hi ?? ""}`} />
-        {qs.isLoading ? <Skeleton className="h-40" /> : qs.data!.length === 0 ? <Empty title="कोई MCQ नहीं" /> : <div className="space-y-3">{qs.data!.map((q, i) => <McqCard key={q.id} q={q} index={i} />)}</div>}
+        {qs.isPending ? <Skeleton className="h-40" /> : qs.data!.length === 0 ? <Empty title="कोई MCQ नहीं" /> : <div className="space-y-3">{qs.data!.map((q, i) => <McqCard key={q.id} q={q} index={i} />)}</div>}
       </div>
     );
   },

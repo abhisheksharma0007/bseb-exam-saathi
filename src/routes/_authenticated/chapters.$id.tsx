@@ -37,7 +37,7 @@ function Chapter() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user, prog.isFetched]);
 
-  if (ch.isLoading) return <Skeleton className="h-60 rounded-2xl" />;
+  if (ch.isPending) return <Skeleton className="h-60 rounded-2xl" />;
   if (!ch.data) return <Empty title="अध्याय नहीं मिला" />;
   const mcqs = (qs.data ?? []).filter((q) => q.qtype === "mcq");
   const subj = (qs.data ?? []).filter((q) => q.qtype !== "mcq");

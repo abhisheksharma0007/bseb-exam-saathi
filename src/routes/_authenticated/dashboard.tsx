@@ -94,7 +94,7 @@ function Dashboard() {
           <p className="mt-1 text-sm text-muted-foreground">रोज़ {profile?.daily_goal_minutes ?? 60} मिनट · आज {todayCount}/20 MCQ</p>
           <Progress value={Math.min(100, (todayCount / 20) * 100)} className="mt-3 h-2" />
           <div className="mt-4 space-y-2">
-            {tasks.isLoading ? <Skeleton className="h-10" /> : tasks.data!.length === 0 ? <p className="text-sm text-muted-foreground">आज कोई टास्क नहीं। <Link to="/study-planner" className="text-primary">टास्क जोड़ें</Link></p>
+            {tasks.isPending ? <Skeleton className="h-10" /> : tasks.data!.length === 0 ? <p className="text-sm text-muted-foreground">आज कोई टास्क नहीं। <Link to="/study-planner" className="text-primary">टास्क जोड़ें</Link></p>
               : tasks.data!.map((t) => <p key={t.id} className={`text-sm ${t.done ? "line-through opacity-60" : ""}`}>• {t.title}</p>)}
           </div>
         </Card>
@@ -107,7 +107,7 @@ function Dashboard() {
 
       <Card>
         <h2 className="font-bold">विषय-वार प्रगति (सटीकता)</h2>
-        {subjects.isLoading ? <Skeleton className="mt-3 h-24" /> : (
+        {subjects.isPending ? <Skeleton className="mt-3 h-24" /> : (
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {subjects.data?.map((s) => { const v = bySubject.get(s.id); const p = v ? Math.round((v.c / v.t) * 100) : 0; return (
               <Link key={s.id} to="/subjects/$id" params={{ id: s.id }} className="block">

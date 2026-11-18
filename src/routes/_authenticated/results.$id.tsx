@@ -19,7 +19,7 @@ function Results() {
     queryKey: ["rev-ch", id, rev.data?.length], enabled: !!rev.data?.length,
     queryFn: async () => { const ids = [...new Set(rev.data!.map((r) => r.chapter_id).filter(Boolean))] as string[]; return (await supabase.from("chapters").select("id,title_hi").in("id", ids)).data ?? []; },
   });
-  if (a.isLoading) return <Skeleton className="h-60" />;
+  if (a.isPending) return <Skeleton className="h-60" />;
   if (!a.data || !a.data.submitted_at) return <Empty title="रिज़ल्ट उपलब्ध नहीं" />;
   const d = a.data;
   const attempted = (d.correct ?? 0) + (d.incorrect ?? 0);

@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Answer checking, test scoring, XP and streaks run in SECURITY DEFINER SQL functions (check_answer, start_test, submit_test, attempt_review); `questions.correct_index`/`explanation` have no column grant, so never select `*` on questions — use `Q_COLS`. Why: students must not read answers or forge scores.
+- Admin access = rows in `user_roles` (super_admin, content_admin, question_editor, support_admin) checked by `is_staff`/`is_content_staff`/`has_role` in RLS; the first signed-up user becomes super_admin via the signup trigger. Why: no frontend-only permission checks.
+- AI Teacher and answer evaluation stream from the server route `/api/ai-teacher` through Lovable AI Gateway; model and prompt come from `app_settings.ai`. Why: admins switch models without code changes and keys stay server-side.
+- Plan prices/limits live only in the `plans` table. Why: no hardcoded prices.
+- Uploaded files go to the private `content` bucket with long-lived signed URLs (public buckets are blocked by workspace policy).
+- tsconfig relaxes noPropertyAccessFromIndexSignature/exactOptionalPropertyTypes/noUncheckedIndexedAccess/noImplicitReturns to keep form-heavy admin code readable.

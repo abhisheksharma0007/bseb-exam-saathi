@@ -26,7 +26,7 @@ function Overview() {
       return { students, c10, c12, sci, arts, com, newReg, active, questions, chapters, notes, tests, ai, aiErr, openTickets, tokens, recent: recent ?? [] };
     },
   });
-  if (q.isLoading) return <Skeleton className="h-60" />;
+  if (q.isPending) return <Skeleton className="h-60" />;
   const d = q.data!;
   const stats = [["कुल छात्र", d.students], ["सक्रिय (7 दिन)", d.active], ["नए (7 दिन)", d.newReg], ["कक्षा 10", d.c10], ["कक्षा 12", d.c12], ["Science / Arts / Commerce", `${d.sci} / ${d.arts} / ${d.com}`], ["कुल प्रश्न", d.questions], ["कुल अध्याय", d.chapters], ["प्रकाशित नोट्स", d.notes], ["मॉक टेस्ट", d.tests], ["AI अनुरोध", d.ai], ["AI त्रुटियाँ", d.aiErr], ["AI टोकन (7 दिन)", d.tokens.toLocaleString("en-IN")], ["खुले टिकट", d.openTickets], ["सब्सक्रिप्शन आय", "₹0 (गेटवे जुड़ा नहीं)"]];
   return (

@@ -44,7 +44,7 @@ function TestRunner() {
   useEffect(() => { if (!attempt) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [attempt]);
   useEffect(() => { if (attempt && ends && now >= ends) { toast.info("समय समाप्त — टेस्ट सबमिट हो रहा है"); submit(); } }, [now, ends, attempt, submit]);
 
-  if (test.isLoading || qs.isLoading) return <Skeleton className="h-60" />;
+  if (test.isPending || qs.isPending) return <Skeleton className="h-60" />;
   if (!test.data) return <Empty title="टेस्ट नहीं मिला" />;
   const list = qs.data ?? [];
 

@@ -46,7 +46,7 @@ export function QuestionBrowser({ filter }: { filter: Filter }) {
         <select className={sel} value={qtype} onChange={(e) => { setQtype(e.target.value); setPage(0); }} aria-label="प्रकार"><option value="">सभी प्रकार</option><option value="mcq">वस्तुनिष्ठ</option><option value="short">लघु उत्तरीय</option><option value="long">दीर्घ उत्तरीय</option></select>
         <select className={sel} value={marks} onChange={(e) => { setMarks(e.target.value); setPage(0); }} aria-label="अंक"><option value="">सभी अंक</option>{[1, 2, 3, 5].map((m) => <option key={m} value={m}>{m} अंक</option>)}</select>
       </div>
-      {q.isLoading || subjects.isLoading ? <Skeleton className="h-40 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} />
+      {q.isPending || subjects.isPending ? <Skeleton className="h-40 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} />
         : q.data!.rows.length === 0 ? <Empty title="कोई प्रश्न नहीं मिला" hint="सत्यापित प्रश्न जुड़ते ही यहाँ दिखेंगे।" />
         : <div className="space-y-3">{q.data!.rows.map((r, i) => r.qtype === "mcq" ? <McqCard key={r.id} q={r} index={page * PAGE + i} /> : <SubjectiveCard key={r.id} q={r} />)}</div>}
       {q.data && q.data.count > PAGE && (
