@@ -44,3 +44,4 @@ use the editor.
 - All shared brand placements use the Logo component with a bundled raster symbol and live typeset name; derive favicon and install icons from that same symbol so branding stays consistent and lettering stays readable.
 - Query freshness is controlled by the shared query policy; retain cached screens for one minute, invalidate affected keys after writes, and clear all cached data on identity changes to avoid both redundant reads and cross-account data.
 - Defer authenticated work outside auth callbacks, deduplicate profile reads and discard stale identity responses; callbacks hold the auth lock and must not trigger competing reads synchronously.
+- Authenticated route guard uses getSession (local) instead of getUser per navigation. Why: avoids a network round-trip on every page change; RLS enforces access server-side.

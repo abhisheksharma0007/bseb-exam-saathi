@@ -1,8 +1,8 @@
 import { useRouterState } from "@tanstack/react-router";
-import { LoaderCircle } from "lucide-react";
 
+/** Slim top progress bar; appears only if a navigation takes longer than ~250ms. */
 export function NavigationStatus() {
   const pending = useRouterState({ select: (state) => state.isLoading });
   if (!pending) return null;
-  return <div role="status" aria-live="polite" className="navigation-status"><LoaderCircle className="h-4 w-4 animate-spin" /><span>पेज खुल रहा है…</span></div>;
+  return <div role="progressbar" aria-label="लोड हो रहा है" className="navigation-status" />;
 }

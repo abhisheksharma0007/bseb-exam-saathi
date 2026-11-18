@@ -14,7 +14,8 @@ export const getRouter = () => {
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
     defaultPreload: "intent",
-    defaultPendingMs: 100,
+    defaultPendingMs: 400,
+    defaultPreloadDelay: 30,
     defaultPendingMinMs: 0,
   });
 
