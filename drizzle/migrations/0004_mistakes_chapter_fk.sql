@@ -1,0 +1,2 @@
+alter table public.mistakes add constraint mistakes_chapter_fk foreign key (chapter_id) references public.chapters(id) on delete set null;
+alter table public.revision_items add constraint revision_chapter_fk foreign key (chapter_id) references public.chapters(id) on delete set null;

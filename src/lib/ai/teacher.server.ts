@@ -4,7 +4,8 @@ import type { Database } from "@/integrations/supabase/types";
 import { createLovableAiGatewayProvider } from "./gateway.server";
 
 type Body = {
-  mode?: "chat" | "evaluate";
+  mode?: "chat" | "evaluate" | "mentor";
+  explain?: "simple" | "board" | "deep";
   conversationId?: string | null;
   chapterId?: string | null;
   messages: { role: "user" | "assistant"; content: string }[];
@@ -66,8 +67,36 @@ export async function handleTeacher(request: Request) {
   const base = settings.system_prompt || "आप Bihar Board AI Teacher हैं। सरल हिंदी में चरण-दर-चरण समझाएँ। अनिश्चित हों तो साफ़ बताएँ।";
   const studentCtx = `\nछात्र: कक्षा ${profile?.class_level ?? "?"}${profile?.stream ? " " + profile.stream : ""}, माध्यम ${profile?.medium === "english" ? "English" : "हिंदी"}। गणित के लिए चरण-दर-चरण हल दें। Markdown में उत्तर दें।`;
   const evalCtx = body.mode === "evaluate"
-    ? `\n\nकार्य: छात्र के हस्तलिखित/टाइप किए उत्तर का मूल्यांकन करें। पहले फ़ोटो से उत्तर का पाठ निकालें (यदि पढ़ने योग्य न हो तो बताएँ)। फिर इन शीर्षकों में फ़ीडबैक दें: **निकाला गया उत्तर**, **अवधारणा की शुद्धता**, **छूटे मुख्य बिंदु**, **उत्तर की संरचना**, **भाषा की स्पष्टता**, **सूत्र/चित्र**, **सुधार के सुझाव**, **सांकेतिक अंक (x/कुल)**। अंत में लिखें: "यह AI द्वारा दिया गया सांकेतिक अंक है, आधिकारिक बोर्ड अंक नहीं।"\nप्रश्न: ${body.question ?? "(छात्र ने नहीं बताया)"}`
+    ? `\n\nकार्य: छात्र के हस्तलिखित/टाइप किए उत्तर का मूल्यांकन करें। यदि फ़ोटो/PDF है तो पहले उसका पाठ निकालें (यदि पढ़ने योग्य न हो तो '⚠️ फ़ोटो साफ़ नहीं है' लिखें); यदि टाइप किया उत्तर है तो वही उपयोग करें। फिर इन शीर्षकों में फ़ीडबैक दें: **निकाला गया उत्तर**, **अवधारणा की शुद्धता**, **छूटे मुख्य बिंदु**, **उत्तर की संरचना**, **भाषा की स्पष्टता**, **सूत्र/चित्र**, **सुधार के सुझाव**, **सुझाई गई उत्तर संरचना**, **ज़रूरी मुख्य बिंदु**, **आदर्श उदाहरण उत्तर** (अंकों के अनुसार छोटा/लंबा), **सांकेतिक अंक (x/कुल)**। अंत में लिखें: "यह AI द्वारा दिया गया सांकेतिक अंक है, आधिकारिक बोर्ड अंक नहीं।"\nप्रश्न: ${body.question ?? "(छात्र ने नहीं बताया)"}`
     : "";
+
+  const explainCtx = body.explain === "board" ? "\n\nशैली: बोर्ड परीक्षा जैसा उत्तर — शीर्षक, बिंदुवार, अंक के अनुसार लंबाई, जहाँ ज़रूरी हो सूत्र/चित्र का उल्लेख।"
+    : body.explain === "deep" ? "\n\nशैली: गहरी अवधारणा — मूल सिद्धांत, क्यों और कैसे, उदाहरण, आम गलतियाँ।"
+    : body.explain === "simple" ? "\n\nशैली: बहुत सरल हिंदी, रोज़मर्रा का उदाहरण, छोटे वाक्य।" : "";
+  const imageCtx = body.image && body.mode !== "evaluate" ? "\n\nफ़ोटो वाला प्रश्न: पहले **पहचाना गया प्रश्न** लिखें। यदि फ़ोटो धुंधली/अधूरी है या आप पाठ पर आश्वस्त नहीं हैं, तो सबसे ऊपर '⚠️ फ़ोटो साफ़ नहीं है' लिखें और बताएँ कौन सा भाग अस्पष्ट है। फिर: **विषय/टॉपिक (अनुमान)**, **सरल व्याख्या**, **चरण-दर-चरण हल**, **यह उत्तर सही क्यों है**, **मिलता-जुलता अभ्यास प्रश्न** (उत्तर छुपाकर अंत में), **छोटा रिवीजन नोट**।" : "";
+  let mentorCtx = "";
+  if (body.mode === "mentor") {
+    const [rd, mast, mis, tests, chs] = await Promise.all([
+      sb.rpc("readiness", {}),
+      sb.rpc("chapter_mastery", {}),
+      sb.from("mistakes").select("error_type, wrong_count, chapter_id").eq("user_id", uid).eq("resolved", false).limit(200),
+      sb.from("test_attempts").select("score,total,correct,incorrect,submitted_at,tests(title)").eq("user_id", uid).not("submitted_at", "is", null).order("submitted_at", { ascending: false }).limit(5),
+      sb.from("chapters").select("id,title_hi,subjects(name_hi)").eq("status", "published").limit(500),
+    ]);
+    const name = new Map((chs.data ?? []).map((c) => [c.id, `${c.title_hi} (${(c.subjects as { name_hi: string } | null)?.name_hi ?? ""})`]));
+    const types: Record<string, number> = {}; const misCh: Record<string, number> = {};
+    for (const m of mis.data ?? []) { types[m.error_type ?? "unlabelled"] = (types[m.error_type ?? "unlabelled"] ?? 0) + 1; if (m.chapter_id) misCh[m.chapter_id] = (misCh[m.chapter_id] ?? 0) + m.wrong_count; }
+    const data = {
+      readiness: rd.data,
+      chapter_mastery: (mast.data ?? []).map((m) => ({ chapter: name.get(m.chapter_id) ?? m.chapter_id, answered: m.answered, correct: m.correct, mastery: m.mastery })),
+      open_mistakes_by_type: types,
+      mistakes_by_chapter: Object.entries(misCh).map(([k, v]) => ({ chapter: name.get(k) ?? k, wrong: v })).sort((a, b) => b.wrong - a.wrong).slice(0, 8),
+      recent_tests: (tests.data ?? []).map((t) => ({ test: (t.tests as { title: string } | null)?.title, score: t.score, total: t.total, correct: t.correct, incorrect: t.incorrect, date: t.submitted_at })),
+      unstudied_chapters: (chs.data ?? []).filter((c) => !(mast.data ?? []).some((m) => m.chapter_id === c.id)).slice(0, 10).map((c) => name.get(c.id)),
+      today: new Date().toISOString().slice(0, 10),
+    };
+    mentorCtx = `\n\nआप छात्र के व्यक्तिगत Exam Mentor हैं। नीचे केवल असली डेटा है (JSON)। इसके बाहर कोई प्रदर्शन आँकड़ा मत बनाइए; जहाँ डेटा कम है वहाँ साफ़ कहें "अभी पर्याप्त डेटा नहीं"। mastery null का मतलब 5 से कम प्रश्न हल हुए।\nउत्तर इन शीर्षकों में दें: **आज की स्थिति** (2-3 पंक्ति), **कमज़ोर अवधारणाएँ**, **आज का प्लान** (समय के साथ 3-5 ठोस कार्य, जैसे "X अध्याय के 15 MCQ"), **अगला अध्याय**, **रिवीजन**, **प्रेरणा** (यथार्थवादी, कोई अंक गारंटी नहीं)।\nDATA: ${JSON.stringify(data).slice(0, 8000)}`;
+  }
 
   const history: ModelMessage[] = body.messages.slice(-12, -1).map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }) as ModelMessage);
   const lastMsg: ModelMessage = body.image
@@ -76,7 +105,7 @@ export async function handleTeacher(request: Request) {
 
   // conversation
   let convId = body.conversationId ?? null;
-  if (body.mode !== "evaluate") {
+  if (body.mode !== "evaluate" && body.mode !== "mentor") {
     if (!convId) {
       const { data: c, error } = await sb.from("ai_conversations").insert({ user_id: uid, title: last.content.slice(0, 60), chapter_id: body.chapterId ?? null }).select("id").single();
       if (error) return json(500, "बातचीत शुरू नहीं हुई");
@@ -87,11 +116,11 @@ export async function handleTeacher(request: Request) {
 
   const model = settings.model || "google/gemini-3-flash-preview";
   const provider = createLovableAiGatewayProvider(process.env["LOVABLE_API_KEY"]!, undefined, { baseURL: "https://ai.gateway.lovable.dev/v1" });
-  const feature = body.mode === "evaluate" ? "answer_evaluation" : body.image ? "ai_teacher_image" : "ai_teacher";
+  const feature = body.mode === "mentor" ? "mentor" : body.mode === "evaluate" ? "answer_evaluation" : body.image ? "ai_teacher_image" : "ai_teacher";
 
   const result = streamText({
     model: provider(model),
-    system: base + studentCtx + chapterCtx + evalCtx,
+    system: base + studentCtx + chapterCtx + evalCtx + explainCtx + imageCtx + mentorCtx,
     messages: [...history, lastMsg],
     abortSignal: request.signal,
     onFinish: async ({ text, usage }) => {

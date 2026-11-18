@@ -371,6 +371,33 @@ export type Database = {
           },
         ]
       }
+      content_versions: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          entity: string
+          entity_id: string
+          id: string
+          snapshot: Json
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          entity: string
+          entity_id: string
+          id?: string
+          snapshot: Json
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          id?: string
+          snapshot?: Json
+        }
+        Relationships: []
+      }
       flashcards: {
         Row: {
           back: string
@@ -409,6 +436,66 @@ export type Database = {
           },
         ]
       }
+      mistakes: {
+        Row: {
+          chapter_id: string | null
+          created_at: string
+          error_type: string | null
+          id: string
+          last_wrong_at: string
+          note: string | null
+          question_id: string
+          resolved: boolean
+          resolved_at: string | null
+          subject_id: string | null
+          user_id: string
+          wrong_count: number
+        }
+        Insert: {
+          chapter_id?: string | null
+          created_at?: string
+          error_type?: string | null
+          id?: string
+          last_wrong_at?: string
+          note?: string | null
+          question_id: string
+          resolved?: boolean
+          resolved_at?: string | null
+          subject_id?: string | null
+          user_id: string
+          wrong_count?: number
+        }
+        Update: {
+          chapter_id?: string | null
+          created_at?: string
+          error_type?: string | null
+          id?: string
+          last_wrong_at?: string
+          note?: string | null
+          question_id?: string
+          resolved?: boolean
+          resolved_at?: string | null
+          subject_id?: string | null
+          user_id?: string
+          wrong_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mistakes_chapter_fk"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mistakes_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notes: {
         Row: {
           body: string
@@ -421,6 +508,8 @@ export type Database = {
           medium: string
           pdf_url: string | null
           publish_at: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           source_reference: string | null
           status: Database["public"]["Enums"]["content_status"]
           title: string
@@ -437,6 +526,8 @@ export type Database = {
           medium?: string
           pdf_url?: string | null
           publish_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_reference?: string | null
           status?: Database["public"]["Enums"]["content_status"]
           title: string
@@ -453,6 +544,8 @@ export type Database = {
           medium?: string
           pdf_url?: string | null
           publish_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_reference?: string | null
           status?: Database["public"]["Enums"]["content_status"]
           title?: string
@@ -667,6 +760,8 @@ export type Database = {
           options: Json
           qtype: string
           question_text: string
+          reviewed_at: string | null
+          reviewed_by: string | null
           source_reference: string | null
           source_type: Database["public"]["Enums"]["question_source_type"]
           status: Database["public"]["Enums"]["content_status"]
@@ -692,6 +787,8 @@ export type Database = {
           options?: Json
           qtype?: string
           question_text: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_reference?: string | null
           source_type?: Database["public"]["Enums"]["question_source_type"]
           status?: Database["public"]["Enums"]["content_status"]
@@ -717,6 +814,8 @@ export type Database = {
           options?: Json
           qtype?: string
           question_text?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           source_reference?: string | null
           source_type?: Database["public"]["Enums"]["question_source_type"]
           status?: Database["public"]["Enums"]["content_status"]
@@ -745,6 +844,51 @@ export type Database = {
             columns: ["topic_id"]
             isOneToOne: false
             referencedRelation: "topics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      revision_items: {
+        Row: {
+          chapter_id: string | null
+          created_at: string
+          due_at: string
+          last_reviewed_at: string | null
+          question_id: string
+          stage: number
+          user_id: string
+        }
+        Insert: {
+          chapter_id?: string | null
+          created_at?: string
+          due_at?: string
+          last_reviewed_at?: string | null
+          question_id: string
+          stage?: number
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string | null
+          created_at?: string
+          due_at?: string
+          last_reviewed_at?: string | null
+          question_id?: string
+          stage?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "revision_chapter_fk"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "revision_items_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
             referencedColumns: ["id"]
           },
         ]
@@ -1145,6 +1289,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      adaptive_questions: {
+        Args: { _chapter_id?: string; _n?: number; _subject_ids: string[] }
+        Returns: {
+          id: string
+          reason: string
+        }[]
+      }
+      admin_insights: {
+        Args: { _class?: number; _days?: number }
+        Returns: Json
+      }
       admin_question_answers: {
         Args: { _ids: string[] }
         Returns: {
@@ -1166,6 +1321,16 @@ export type Database = {
         }[]
       }
       bump_activity: { Args: { _uid: string; _xp: number }; Returns: undefined }
+      chapter_mastery: {
+        Args: { _uid?: string }
+        Returns: {
+          answered: number
+          chapter_id: string
+          correct: number
+          mastery: number
+          subject_id: string
+        }[]
+      }
       check_answer: {
         Args: { _question_id: string; _selected: number }
         Returns: Json
@@ -1188,6 +1353,7 @@ export type Database = {
           xp: number
         }[]
       }
+      readiness: { Args: { _uid?: string }; Returns: Json }
       start_test: { Args: { _test_id: string }; Returns: string }
       submit_test: {
         Args: { _answers: Json; _attempt_id: string }

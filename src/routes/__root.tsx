@@ -43,7 +43,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Bihar Board Master — BSEB कक्षा 10 और 12 की तैयारी" },
+      { title: "Bihar Board Exam Saathi — BSEB कक्षा 10 और 12 की तैयारी" },
       { name: "description", content: "बिहार बोर्ड मैट्रिक और इंटर के छात्रों के लिए नोट्स, MCQ, मॉक टेस्ट और AI Teacher।" },
       { name: "theme-color", content: "#1e2a5e" },
       { property: "og:type", content: "website" },

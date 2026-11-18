@@ -7,9 +7,9 @@ import hero from "@/assets/hero-student.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bihar Board Master — मैट्रिक और इंटर की स्मार्ट तैयारी" },
+      { title: "Bihar Board Exam Saathi — मैट्रिक और इंटर की स्मार्ट तैयारी" },
       { name: "description", content: "BSEB कक्षा 10 और 12 (Science, Arts, Commerce) के लिए अध्याय-वार नोट्स, MCQ, PYQ, मॉक टेस्ट और हिंदी में AI Teacher।" },
-      { property: "og:title", content: "Bihar Board Master — पढ़ो स्मार्ट, बोर्ड में स्कोर करो" },
+      { property: "og:title", content: "Bihar Board Exam Saathi — पढ़ो स्मार्ट, बोर्ड में स्कोर करो" },
       { property: "og:description", content: "बिहार बोर्ड छात्रों के लिए हिंदी-प्रथम परीक्षा तैयारी मंच।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

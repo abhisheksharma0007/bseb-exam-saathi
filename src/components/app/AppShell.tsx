@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Home, LayoutDashboard, ListChecks, LogOut, PenLine, Shield, Star, Trophy, User, LifeBuoy, Crown } from "lucide-react";
+import { Bell, BookOpen, Bot, CalendarCheck, ClipboardList, FileText, Home, LayoutDashboard, ListChecks, LogOut, PenLine, Shield, Star, Trophy, User, LifeBuoy, Crown, Compass, NotebookPen, RotateCcw, Zap, AudioLines, Search } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,13 +13,19 @@ import { DISCLAIMER } from "@/lib/labels";
 
 export const NAV = [
   { to: "/dashboard", label: "डैशबोर्ड", icon: LayoutDashboard },
+  { to: "/mentor", label: "मेरा Exam Mentor", icon: Compass },
+  { to: "/revision", label: "आज का रिवीजन", icon: RotateCcw },
+  { to: "/practice/smart", label: "स्मार्ट अभ्यास", icon: Zap },
+  { to: "/mistakes", label: "गलती नोटबुक", icon: NotebookPen },
+  { to: "/search", label: "खोजें", icon: Search },
   { to: "/study", label: "अध्ययन सामग्री", icon: BookOpen },
   { to: "/practice", label: "MCQ अभ्यास", icon: ListChecks },
   { to: "/pyq", label: "पिछले वर्ष के प्रश्न", icon: FileText },
   { to: "/vvi", label: "VVI प्रश्न", icon: Star },
   { to: "/mock-tests", label: "मॉक टेस्ट", icon: ClipboardList },
   { to: "/ai-teacher", label: "AI Teacher", icon: Bot },
-  { to: "/answer-evaluation", label: "उत्तर जाँच", icon: PenLine },
+  { to: "/voice-teacher", label: "Voice Teacher", icon: AudioLines },
+  { to: "/answer-evaluation", label: "उत्तर लेखन लैब", icon: PenLine },
   { to: "/study-planner", label: "स्टडी प्लानर", icon: CalendarCheck },
   { to: "/leaderboard", label: "लीडरबोर्ड", icon: Trophy },
   { to: "/subscription", label: "प्लान", icon: Crown },
@@ -29,7 +35,7 @@ export const NAV = [
 const MOBILE = [
   { to: "/dashboard", label: "होम", icon: Home },
   { to: "/study", label: "पढ़ाई", icon: BookOpen },
-  { to: "/practice", label: "अभ्यास", icon: ListChecks },
+  { to: "/mentor", label: "Mentor", icon: Compass },
   { to: "/ai-teacher", label: "AI", icon: Bot },
   { to: "/profile", label: "प्रोफ़ाइल", icon: User },
 ] as const;
@@ -47,6 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="hidden text-sm text-muted-foreground lg:block">पढ़ो स्मार्ट. प्रैक्टिस डेली. बोर्ड में स्कोर करो.</div>
           <div className="flex items-center gap-1">
             {isStaff && <Button asChild size="sm" variant="ghost"><Link to="/admin"><Shield /> <span className="hidden sm:inline">एडमिन</span></Link></Button>}
+            <Button asChild size="icon" variant="ghost" aria-label="खोजें"><Link to="/search"><Search /></Link></Button>
             <Button asChild size="icon" variant="ghost" aria-label="सूचनाएँ"><Link to="/notifications"><Bell /></Link></Button>
             <Button asChild size="icon" variant="ghost" aria-label="प्रोफ़ाइल" className="hidden lg:inline-flex"><Link to="/profile"><User /></Link></Button>
           </div>

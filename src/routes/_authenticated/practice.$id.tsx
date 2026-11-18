@@ -7,7 +7,7 @@ import { Empty, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/practice/$id")({
-  head: () => ({ meta: [{ title: "अध्याय अभ्यास — Bihar Board Master" }, { name: "description", content: "अध्याय-वार MCQ अभ्यास" }] }),
+  head: () => ({ meta: [{ title: "अध्याय अभ्यास — Bihar Board Exam Saathi" }, { name: "description", content: "अध्याय-वार MCQ अभ्यास" }] }),
   component: () => {
     const { id } = Route.useParams();
     const ch = useQuery({ queryKey: ["chapter", id], queryFn: async () => (await supabase.from("chapters").select("title_hi").eq("id", id).single()).data });

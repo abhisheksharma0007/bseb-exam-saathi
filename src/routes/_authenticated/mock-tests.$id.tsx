@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/mock-tests/$id")({
-  head: () => ({ meta: [{ title: "टेस्ट — Bihar Board Master" }, { name: "description", content: "मॉक टेस्ट दें" }] }),
+  head: () => ({ meta: [{ title: "टेस्ट — Bihar Board Exam Saathi" }, { name: "description", content: "मॉक टेस्ट दें" }] }),
   component: TestRunner,
 });
 
@@ -32,14 +32,36 @@ function TestRunner() {
   const [review, setReview] = useState<Set<string>>(new Set());
   const [confirm, setConfirm] = useState(false);
   const submitting = useRef(false);
+  const KEY = `exam:${id}`;
+  const submitRef = useRef<() => void>(() => {});
+  // restore in-progress attempt after reload / network loss
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as { attempt: string; ends: number; ans: Record<string, number>; review: string[] } | null;
+      if (saved?.attempt) { setAttempt(saved.attempt); setEnds(saved.ends); setAns(saved.ans ?? {}); setReview(new Set(saved.review ?? [])); toast.info("आपका पिछला टेस्ट वहीं से जारी है"); }
+    } catch { /* ignore */ }
+  }, [KEY]);
+  useEffect(() => { if (attempt) localStorage.setItem(KEY, JSON.stringify({ attempt, ends, ans, review: [...review] })); }, [KEY, attempt, ends, ans, review]);
 
   const submit = useCallback(async () => {
     if (!attempt || submitting.current) return;
     submitting.current = true;
     const { error } = await supabase.rpc("submit_test", { _attempt_id: attempt, _answers: ans });
-    if (error) { submitting.current = false; return toast.error("सबमिट नहीं हुआ: " + error.message); }
+    if (error) {
+      submitting.current = false;
+      if (error.message.includes("already submitted")) { localStorage.removeItem(KEY); return nav({ to: "/results/$id", params: { id: attempt } }); }
+      if (!navigator.onLine || /fetch|network/i.test(error.message)) {
+        toast.error("इंटरनेट नहीं है — आपके उत्तर इस फ़ोन पर सुरक्षित हैं। नेटवर्क आते ही अपने आप सबमिट होगा।");
+        window.addEventListener("online", () => submitRef.current(), { once: true });
+        return;
+      }
+      return toast.error("सबमिट नहीं हुआ: " + error.message);
+    }
+    localStorage.removeItem(KEY);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     nav({ to: "/results/$id", params: { id: attempt } });
-  }, [attempt, ans, nav]);
+  }, [attempt, ans, nav, KEY]);
+  submitRef.current = submit;
 
   useEffect(() => { if (!attempt) return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [attempt]);
   useEffect(() => { if (attempt && ends && now >= ends) { toast.info("समय समाप्त — टेस्ट सबमिट हो रहा है"); submit(); } }, [now, ends, attempt, submit]);
@@ -61,6 +83,7 @@ function TestRunner() {
         <Button size="lg" variant="saffron" className="mt-4 w-full" disabled={list.length === 0} onClick={async () => {
           const { data, error } = await supabase.rpc("start_test", { _test_id: id });
           if (error) return toast.error(error.message.includes("limit") ? "प्रयास सीमा पूरी हो गई" : error.message);
+          document.documentElement.requestFullscreen?.().catch(() => {});
           setAttempt(data as string); setEnds(Date.now() + test.data!.duration_minutes * 60000);
         }}>टेस्ट शुरू करें</Button>
       </Card>

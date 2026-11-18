@@ -10,8 +10,8 @@ import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [
-    { title: "लॉगिन — Bihar Board Master" }, { name: "description", content: "अपने Bihar Board Master अकाउंट में लॉगिन करें।" },
-    { property: "og:title", content: "लॉगिन — Bihar Board Master" }, { property: "og:description", content: "अपनी तैयारी जारी रखें।" },
+    { title: "लॉगिन — Bihar Board Exam Saathi" }, { name: "description", content: "अपने Bihar Board Exam Saathi अकाउंट में लॉगिन करें।" },
+    { property: "og:title", content: "लॉगिन — Bihar Board Exam Saathi" }, { property: "og:description", content: "अपनी तैयारी जारी रखें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: Login,

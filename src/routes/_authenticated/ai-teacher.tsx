@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -29,6 +29,7 @@ function Teacher() {
   const [input, setInput] = useState("");
   const [image, setImage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [explain, setExplain] = useState<"simple" | "board" | "deep">("simple");
   const abort = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -51,7 +52,7 @@ function Teacher() {
     const img = image; setImage(null);
     abort.current = new AbortController();
     try {
-      const r = await streamTeacher({ conversationId: conv, chapterId: chapter ?? null, messages: next, image: img }, (full) => setMsgs([...next, { role: "assistant", content: full }]), abort.current.signal);
+      const r = await streamTeacher({ conversationId: conv, chapterId: chapter ?? null, messages: next, image: img, explain }, (full) => setMsgs([...next, { role: "assistant", content: full }]), abort.current.signal);
       if (r.convId) setConv(r.convId);
       qc.invalidateQueries({ queryKey: ["convos"] });
     } catch (e) {
@@ -84,13 +85,19 @@ function Teacher() {
         <header className="flex items-center gap-3 border-b p-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-saffron-gradient text-saffron-foreground"><GraduationCap className="h-5 w-5" /></span>
           <div className="flex-1"><p className="font-bold">Bihar Board AI Teacher</p><p className="text-xs text-muted-foreground">{chapterQ.data ? `अध्याय: ${chapterQ.data.title_hi}` : "हिंदी · English · Hinglish"}</p></div>
+          <Button asChild size="sm" variant="outline"><Link to="/voice-teacher"><Mic /> बोलकर पढ़ें</Link></Button>
           <Button size="sm" variant="ghost" className="lg:hidden" onClick={() => { setConv(null); setMsgs([]); }}><Plus /></Button>
         </header>
+        <div className="flex gap-1 overflow-x-auto border-b px-3 py-2" role="radiogroup" aria-label="व्याख्या का तरीका">
+          {([["simple", "सरल व्याख्या"], ["board", "बोर्ड परीक्षा उत्तर"], ["deep", "गहरी अवधारणा"]] as const).map(([k, l]) => (
+            <button key={k} role="radio" aria-checked={explain === k} onClick={() => setExplain(k)} className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${explain === k ? "border-primary bg-primary text-primary-foreground" : "bg-background"}`}>{l}</button>
+          ))}
+        </div>
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
           {msgs.length === 0 && (
             <div className="py-6 text-center">
               <p className="font-display text-xl font-bold text-navy">नमस्ते! आज क्या पढ़ें?</p>
-              <p className="mt-1 text-sm text-muted-foreground">सवाल टाइप करें, बोलें, या सवाल की फ़ोटो भेजें।</p>
+              <p className="mt-1 text-sm text-muted-foreground">सवाल टाइप करें, बोलें, या किताब के सवाल की फ़ोटो खींचें — AI पढ़कर हल समझाएगा।</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">{STARTERS.map((s) => <button key={s} onClick={() => send(s)} className="rounded-full border bg-background px-3 py-1.5 text-sm hover:border-primary">{s}</button>)}</div>
             </div>
           )}

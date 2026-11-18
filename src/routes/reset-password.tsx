@@ -9,8 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({ meta: [
-    { title: "नया पासवर्ड — Bihar Board Master" }, { name: "description", content: "अपना नया पासवर्ड सेट करें।" },
-    { property: "og:title", content: "नया पासवर्ड — Bihar Board Master" }, { property: "og:description", content: "नया पासवर्ड सेट करें।" },
+    { title: "नया पासवर्ड — Bihar Board Exam Saathi" }, { name: "description", content: "अपना नया पासवर्ड सेट करें।" },
+    { property: "og:title", content: "नया पासवर्ड — Bihar Board Exam Saathi" }, { property: "og:description", content: "नया पासवर्ड सेट करें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: () => {

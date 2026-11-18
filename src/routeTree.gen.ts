@@ -27,13 +27,18 @@ import { Route as AuthenticatedAiTeacherRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAnswerEvaluationRouteImport } from './routes/_authenticated/answer-evaluation'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
+import { Route as AuthenticatedMentorRouteImport } from './routes/_authenticated/mentor'
+import { Route as AuthenticatedMistakesRouteImport } from './routes/_authenticated/mistakes'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedPyqRouteImport } from './routes/_authenticated/pyq'
+import { Route as AuthenticatedRevisionRouteImport } from './routes/_authenticated/revision'
+import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/study'
 import { Route as AuthenticatedStudyPlannerRouteImport } from './routes/_authenticated/study-planner'
 import { Route as AuthenticatedSubscriptionRouteImport } from './routes/_authenticated/subscription'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
+import { Route as AuthenticatedVoiceTeacherRouteImport } from './routes/_authenticated/voice-teacher'
 import { Route as AuthenticatedVviRouteImport } from './routes/_authenticated/vvi'
 import { Route as ApiAiTeacherRouteImport } from './routes/api/ai-teacher'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
@@ -41,6 +46,7 @@ import { Route as AuthenticatedAdminAcademicRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminAiRouteImport } from './routes/_authenticated/admin/ai'
 import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin/announcements'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin/audit'
+import { Route as AuthenticatedAdminInsightsRouteImport } from './routes/_authenticated/admin/insights'
 import { Route as AuthenticatedAdminPlansRouteImport } from './routes/_authenticated/admin/plans'
 import { Route as AuthenticatedAdminQuestionsRouteImport } from './routes/_authenticated/admin/questions'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
@@ -52,6 +58,7 @@ import { Route as AuthenticatedMockTestsIndexRouteImport } from './routes/_authe
 import { Route as AuthenticatedMockTestsIdRouteImport } from './routes/_authenticated/mock-tests.$id'
 import { Route as AuthenticatedPracticeIndexRouteImport } from './routes/_authenticated/practice.index'
 import { Route as AuthenticatedPracticeIdRouteImport } from './routes/_authenticated/practice.$id'
+import { Route as AuthenticatedPracticeSmartRouteImport } from './routes/_authenticated/practice.smart'
 import { Route as AuthenticatedResultsIdRouteImport } from './routes/_authenticated/results.$id'
 import { Route as AuthenticatedSubjectsIndexRouteImport } from './routes/_authenticated/subjects.index'
 import { Route as AuthenticatedSubjectsIdRouteImport } from './routes/_authenticated/subjects.$id'
@@ -147,6 +154,16 @@ const AuthenticatedLeaderboardRoute =
     path: '/leaderboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedMentorRoute = AuthenticatedMentorRouteImport.update({
+  id: '/mentor',
+  path: '/mentor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMistakesRoute = AuthenticatedMistakesRouteImport.update({
+  id: '/mistakes',
+  path: '/mistakes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedNotificationsRoute =
   AuthenticatedNotificationsRouteImport.update({
     id: '/notifications',
@@ -161,6 +178,16 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
 const AuthenticatedPyqRoute = AuthenticatedPyqRouteImport.update({
   id: '/pyq',
   path: '/pyq',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRevisionRoute = AuthenticatedRevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedStudyRoute = AuthenticatedStudyRouteImport.update({
@@ -185,6 +212,12 @@ const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVoiceTeacherRoute =
+  AuthenticatedVoiceTeacherRouteImport.update({
+    id: '/voice-teacher',
+    path: '/voice-teacher',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedVviRoute = AuthenticatedVviRouteImport.update({
   id: '/vvi',
   path: '/vvi',
@@ -222,6 +255,12 @@ const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminInsightsRoute =
+  AuthenticatedAdminInsightsRouteImport.update({
+    id: '/insights',
+    path: '/insights',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminPlansRoute = AuthenticatedAdminPlansRouteImport.update({
   id: '/plans',
   path: '/plans',
@@ -284,6 +323,12 @@ const AuthenticatedPracticeIdRoute = AuthenticatedPracticeIdRouteImport.update({
   path: '/practice/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPracticeSmartRoute =
+  AuthenticatedPracticeSmartRouteImport.update({
+    id: '/practice/smart',
+    path: '/practice/smart',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedResultsIdRoute = AuthenticatedResultsIdRouteImport.update({
   id: '/results/$id',
   path: '/results/$id',
@@ -319,19 +364,25 @@ export interface FileRoutesByFullPath {
   '/answer-evaluation': typeof AuthenticatedAnswerEvaluationRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/mentor': typeof AuthenticatedMentorRoute
+  '/mistakes': typeof AuthenticatedMistakesRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/pyq': typeof AuthenticatedPyqRoute
+  '/revision': typeof AuthenticatedRevisionRoute
+  '/search': typeof AuthenticatedSearchRoute
   '/study': typeof AuthenticatedStudyRoute
   '/study-planner': typeof AuthenticatedStudyPlannerRoute
   '/subscription': typeof AuthenticatedSubscriptionRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/voice-teacher': typeof AuthenticatedVoiceTeacherRoute
   '/vvi': typeof AuthenticatedVviRoute
   '/api/ai-teacher': typeof ApiAiTeacherRoute
   '/admin/academic': typeof AuthenticatedAdminAcademicRoute
   '/admin/ai': typeof AuthenticatedAdminAiRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/admin/questions': typeof AuthenticatedAdminQuestionsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -341,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/chapters/$id': typeof AuthenticatedChaptersIdRoute
   '/mock-tests/$id': typeof AuthenticatedMockTestsIdRoute
   '/practice/$id': typeof AuthenticatedPracticeIdRoute
+  '/practice/smart': typeof AuthenticatedPracticeSmartRoute
   '/results/$id': typeof AuthenticatedResultsIdRoute
   '/subjects/$id': typeof AuthenticatedSubjectsIdRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -365,19 +417,25 @@ export interface FileRoutesByTo {
   '/answer-evaluation': typeof AuthenticatedAnswerEvaluationRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/mentor': typeof AuthenticatedMentorRoute
+  '/mistakes': typeof AuthenticatedMistakesRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/pyq': typeof AuthenticatedPyqRoute
+  '/revision': typeof AuthenticatedRevisionRoute
+  '/search': typeof AuthenticatedSearchRoute
   '/study': typeof AuthenticatedStudyRoute
   '/study-planner': typeof AuthenticatedStudyPlannerRoute
   '/subscription': typeof AuthenticatedSubscriptionRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/voice-teacher': typeof AuthenticatedVoiceTeacherRoute
   '/vvi': typeof AuthenticatedVviRoute
   '/api/ai-teacher': typeof ApiAiTeacherRoute
   '/admin/academic': typeof AuthenticatedAdminAcademicRoute
   '/admin/ai': typeof AuthenticatedAdminAiRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/admin/questions': typeof AuthenticatedAdminQuestionsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -387,6 +445,7 @@ export interface FileRoutesByTo {
   '/chapters/$id': typeof AuthenticatedChaptersIdRoute
   '/mock-tests/$id': typeof AuthenticatedMockTestsIdRoute
   '/practice/$id': typeof AuthenticatedPracticeIdRoute
+  '/practice/smart': typeof AuthenticatedPracticeSmartRoute
   '/results/$id': typeof AuthenticatedResultsIdRoute
   '/subjects/$id': typeof AuthenticatedSubjectsIdRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -414,19 +473,25 @@ export interface FileRoutesById {
   '/_authenticated/answer-evaluation': typeof AuthenticatedAnswerEvaluationRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
+  '/_authenticated/mentor': typeof AuthenticatedMentorRoute
+  '/_authenticated/mistakes': typeof AuthenticatedMistakesRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/pyq': typeof AuthenticatedPyqRoute
+  '/_authenticated/revision': typeof AuthenticatedRevisionRoute
+  '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/study': typeof AuthenticatedStudyRoute
   '/_authenticated/study-planner': typeof AuthenticatedStudyPlannerRoute
   '/_authenticated/subscription': typeof AuthenticatedSubscriptionRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
+  '/_authenticated/voice-teacher': typeof AuthenticatedVoiceTeacherRoute
   '/_authenticated/vvi': typeof AuthenticatedVviRoute
   '/api/ai-teacher': typeof ApiAiTeacherRoute
   '/_authenticated/admin/academic': typeof AuthenticatedAdminAcademicRoute
   '/_authenticated/admin/ai': typeof AuthenticatedAdminAiRoute
   '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/_authenticated/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/_authenticated/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/_authenticated/admin/questions': typeof AuthenticatedAdminQuestionsRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
@@ -436,6 +501,7 @@ export interface FileRoutesById {
   '/_authenticated/chapters/$id': typeof AuthenticatedChaptersIdRoute
   '/_authenticated/mock-tests/$id': typeof AuthenticatedMockTestsIdRoute
   '/_authenticated/practice/$id': typeof AuthenticatedPracticeIdRoute
+  '/_authenticated/practice/smart': typeof AuthenticatedPracticeSmartRoute
   '/_authenticated/results/$id': typeof AuthenticatedResultsIdRoute
   '/_authenticated/subjects/$id': typeof AuthenticatedSubjectsIdRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -463,19 +529,25 @@ export interface FileRouteTypes {
     | '/answer-evaluation'
     | '/dashboard'
     | '/leaderboard'
+    | '/mentor'
+    | '/mistakes'
     | '/notifications'
     | '/profile'
     | '/pyq'
+    | '/revision'
+    | '/search'
     | '/study'
     | '/study-planner'
     | '/subscription'
     | '/support'
+    | '/voice-teacher'
     | '/vvi'
     | '/api/ai-teacher'
     | '/admin/academic'
     | '/admin/ai'
     | '/admin/announcements'
     | '/admin/audit'
+    | '/admin/insights'
     | '/admin/plans'
     | '/admin/questions'
     | '/admin/settings'
@@ -485,6 +557,7 @@ export interface FileRouteTypes {
     | '/chapters/$id'
     | '/mock-tests/$id'
     | '/practice/$id'
+    | '/practice/smart'
     | '/results/$id'
     | '/subjects/$id'
     | '/admin/'
@@ -509,19 +582,25 @@ export interface FileRouteTypes {
     | '/answer-evaluation'
     | '/dashboard'
     | '/leaderboard'
+    | '/mentor'
+    | '/mistakes'
     | '/notifications'
     | '/profile'
     | '/pyq'
+    | '/revision'
+    | '/search'
     | '/study'
     | '/study-planner'
     | '/subscription'
     | '/support'
+    | '/voice-teacher'
     | '/vvi'
     | '/api/ai-teacher'
     | '/admin/academic'
     | '/admin/ai'
     | '/admin/announcements'
     | '/admin/audit'
+    | '/admin/insights'
     | '/admin/plans'
     | '/admin/questions'
     | '/admin/settings'
@@ -531,6 +610,7 @@ export interface FileRouteTypes {
     | '/chapters/$id'
     | '/mock-tests/$id'
     | '/practice/$id'
+    | '/practice/smart'
     | '/results/$id'
     | '/subjects/$id'
     | '/admin'
@@ -557,19 +637,25 @@ export interface FileRouteTypes {
     | '/_authenticated/answer-evaluation'
     | '/_authenticated/dashboard'
     | '/_authenticated/leaderboard'
+    | '/_authenticated/mentor'
+    | '/_authenticated/mistakes'
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
     | '/_authenticated/pyq'
+    | '/_authenticated/revision'
+    | '/_authenticated/search'
     | '/_authenticated/study'
     | '/_authenticated/study-planner'
     | '/_authenticated/subscription'
     | '/_authenticated/support'
+    | '/_authenticated/voice-teacher'
     | '/_authenticated/vvi'
     | '/api/ai-teacher'
     | '/_authenticated/admin/academic'
     | '/_authenticated/admin/ai'
     | '/_authenticated/admin/announcements'
     | '/_authenticated/admin/audit'
+    | '/_authenticated/admin/insights'
     | '/_authenticated/admin/plans'
     | '/_authenticated/admin/questions'
     | '/_authenticated/admin/settings'
@@ -579,6 +665,7 @@ export interface FileRouteTypes {
     | '/_authenticated/chapters/$id'
     | '/_authenticated/mock-tests/$id'
     | '/_authenticated/practice/$id'
+    | '/_authenticated/practice/smart'
     | '/_authenticated/results/$id'
     | '/_authenticated/subjects/$id'
     | '/_authenticated/admin/'
@@ -732,6 +819,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLeaderboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mentor': {
+      id: '/_authenticated/mentor'
+      path: '/mentor'
+      fullPath: '/mentor'
+      preLoaderRoute: typeof AuthenticatedMentorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mistakes': {
+      id: '/_authenticated/mistakes'
+      path: '/mistakes'
+      fullPath: '/mistakes'
+      preLoaderRoute: typeof AuthenticatedMistakesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/notifications': {
       id: '/_authenticated/notifications'
       path: '/notifications'
@@ -751,6 +852,20 @@ declare module '@tanstack/react-router' {
       path: '/pyq'
       fullPath: '/pyq'
       preLoaderRoute: typeof AuthenticatedPyqRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/revision': {
+      id: '/_authenticated/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof AuthenticatedRevisionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/search': {
+      id: '/_authenticated/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof AuthenticatedSearchRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/study': {
@@ -779,6 +894,13 @@ declare module '@tanstack/react-router' {
       path: '/support'
       fullPath: '/support'
       preLoaderRoute: typeof AuthenticatedSupportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/voice-teacher': {
+      id: '/_authenticated/voice-teacher'
+      path: '/voice-teacher'
+      fullPath: '/voice-teacher'
+      preLoaderRoute: typeof AuthenticatedVoiceTeacherRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/vvi': {
@@ -828,6 +950,13 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/admin/audit'
       preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/insights': {
+      id: '/_authenticated/admin/insights'
+      path: '/insights'
+      fullPath: '/admin/insights'
+      preLoaderRoute: typeof AuthenticatedAdminInsightsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
     '/_authenticated/admin/plans': {
@@ -907,6 +1036,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPracticeIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/practice/smart': {
+      id: '/_authenticated/practice/smart'
+      path: '/practice/smart'
+      fullPath: '/practice/smart'
+      preLoaderRoute: typeof AuthenticatedPracticeSmartRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/results/$id': {
       id: '/_authenticated/results/$id'
       path: '/results/$id'
@@ -936,6 +1072,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminAiRoute: typeof AuthenticatedAdminAiRoute
   AuthenticatedAdminAnnouncementsRoute: typeof AuthenticatedAdminAnnouncementsRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
+  AuthenticatedAdminInsightsRoute: typeof AuthenticatedAdminInsightsRoute
   AuthenticatedAdminPlansRoute: typeof AuthenticatedAdminPlansRoute
   AuthenticatedAdminQuestionsRoute: typeof AuthenticatedAdminQuestionsRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
@@ -951,6 +1088,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminAiRoute: AuthenticatedAdminAiRoute,
     AuthenticatedAdminAnnouncementsRoute: AuthenticatedAdminAnnouncementsRoute,
     AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
+    AuthenticatedAdminInsightsRoute: AuthenticatedAdminInsightsRoute,
     AuthenticatedAdminPlansRoute: AuthenticatedAdminPlansRoute,
     AuthenticatedAdminQuestionsRoute: AuthenticatedAdminQuestionsRoute,
     AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
@@ -971,17 +1109,23 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAnswerEvaluationRoute: typeof AuthenticatedAnswerEvaluationRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
+  AuthenticatedMentorRoute: typeof AuthenticatedMentorRoute
+  AuthenticatedMistakesRoute: typeof AuthenticatedMistakesRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedPyqRoute: typeof AuthenticatedPyqRoute
+  AuthenticatedRevisionRoute: typeof AuthenticatedRevisionRoute
+  AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
   AuthenticatedStudyRoute: typeof AuthenticatedStudyRoute
   AuthenticatedStudyPlannerRoute: typeof AuthenticatedStudyPlannerRoute
   AuthenticatedSubscriptionRoute: typeof AuthenticatedSubscriptionRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
+  AuthenticatedVoiceTeacherRoute: typeof AuthenticatedVoiceTeacherRoute
   AuthenticatedVviRoute: typeof AuthenticatedVviRoute
   AuthenticatedChaptersIdRoute: typeof AuthenticatedChaptersIdRoute
   AuthenticatedMockTestsIdRoute: typeof AuthenticatedMockTestsIdRoute
   AuthenticatedPracticeIdRoute: typeof AuthenticatedPracticeIdRoute
+  AuthenticatedPracticeSmartRoute: typeof AuthenticatedPracticeSmartRoute
   AuthenticatedResultsIdRoute: typeof AuthenticatedResultsIdRoute
   AuthenticatedSubjectsIdRoute: typeof AuthenticatedSubjectsIdRoute
   AuthenticatedMockTestsIndexRoute: typeof AuthenticatedMockTestsIndexRoute
@@ -995,17 +1139,23 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAnswerEvaluationRoute: AuthenticatedAnswerEvaluationRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
+  AuthenticatedMentorRoute: AuthenticatedMentorRoute,
+  AuthenticatedMistakesRoute: AuthenticatedMistakesRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedPyqRoute: AuthenticatedPyqRoute,
+  AuthenticatedRevisionRoute: AuthenticatedRevisionRoute,
+  AuthenticatedSearchRoute: AuthenticatedSearchRoute,
   AuthenticatedStudyRoute: AuthenticatedStudyRoute,
   AuthenticatedStudyPlannerRoute: AuthenticatedStudyPlannerRoute,
   AuthenticatedSubscriptionRoute: AuthenticatedSubscriptionRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
+  AuthenticatedVoiceTeacherRoute: AuthenticatedVoiceTeacherRoute,
   AuthenticatedVviRoute: AuthenticatedVviRoute,
   AuthenticatedChaptersIdRoute: AuthenticatedChaptersIdRoute,
   AuthenticatedMockTestsIdRoute: AuthenticatedMockTestsIdRoute,
   AuthenticatedPracticeIdRoute: AuthenticatedPracticeIdRoute,
+  AuthenticatedPracticeSmartRoute: AuthenticatedPracticeSmartRoute,
   AuthenticatedResultsIdRoute: AuthenticatedResultsIdRoute,
   AuthenticatedSubjectsIdRoute: AuthenticatedSubjectsIdRoute,
   AuthenticatedMockTestsIndexRoute: AuthenticatedMockTestsIndexRoute,

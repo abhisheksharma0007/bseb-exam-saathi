@@ -12,8 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/register")({
   head: () => ({ meta: [
-    { title: "रजिस्टर करें — Bihar Board Master" }, { name: "description", content: "BSEB कक्षा 10 या 12 के लिए मुफ़्त अकाउंट बनाएँ।" },
-    { property: "og:title", content: "रजिस्टर करें — Bihar Board Master" }, { property: "og:description", content: "मुफ़्त में तैयारी शुरू करें।" },
+    { title: "रजिस्टर करें — Bihar Board Exam Saathi" }, { name: "description", content: "BSEB कक्षा 10 या 12 के लिए मुफ़्त अकाउंट बनाएँ।" },
+    { property: "og:title", content: "रजिस्टर करें — Bihar Board Exam Saathi" }, { property: "og:description", content: "मुफ़्त में तैयारी शुरू करें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: Register,

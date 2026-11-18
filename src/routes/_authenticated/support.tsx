@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/_authenticated/support")({
-  head: () => ({ meta: [{ title: "सहायता — Bihar Board Master" }, { name: "description", content: "शिकायत, सामग्री सुधार और सपोर्ट टिकट" }] }),
+  head: () => ({ meta: [{ title: "सहायता — Bihar Board Exam Saathi" }, { name: "description", content: "शिकायत, सामग्री सुधार और सपोर्ट टिकट" }] }),
   component: Support,
 });
 

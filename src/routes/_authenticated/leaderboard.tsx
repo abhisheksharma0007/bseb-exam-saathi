@@ -8,7 +8,7 @@ import { Card, Empty, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
-  head: () => ({ meta: [{ title: "लीडरबोर्ड — Bihar Board Master" }, { name: "description", content: "कक्षा-वार XP लीडरबोर्ड" }] }),
+  head: () => ({ meta: [{ title: "लीडरबोर्ड — Bihar Board Exam Saathi" }, { name: "description", content: "कक्षा-वार XP लीडरबोर्ड" }] }),
   component: () => {
     const { profile } = useAuth();
     const [cls, setCls] = useState<number | null>(profile?.class_level ?? null);

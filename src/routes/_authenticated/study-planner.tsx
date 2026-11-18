@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/_authenticated/study-planner")({
-  head: () => ({ meta: [{ title: "स्टडी प्लानर — Bihar Board Master" }, { name: "description", content: "रोज़ के लक्ष्य, टास्क और पोमोडोरो" }] }),
+  head: () => ({ meta: [{ title: "स्टडी प्लानर — Bihar Board Exam Saathi" }, { name: "description", content: "रोज़ के लक्ष्य, टास्क और पोमोडोरो" }] }),
   component: Planner,
 });
 

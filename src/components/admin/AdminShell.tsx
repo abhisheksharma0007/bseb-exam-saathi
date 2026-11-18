@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowLeft, Bot, BookOpen, ClipboardList, Crown, FileQuestion, LayoutDashboard, LifeBuoy, Megaphone, ScrollText, Settings, Users } from "lucide-react";
+import { ArrowLeft, Bot, BookOpen, ClipboardList, Crown, FileQuestion, LayoutDashboard, LifeBuoy, Megaphone, ScrollText, Lightbulb, Settings, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Logo } from "@/components/site/Logo";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const NAV = [
   { to: "/admin", l: "ओवरव्यू", i: LayoutDashboard, exact: true },
+  { to: "/admin/insights", l: "इनसाइट्स", i: Lightbulb },
   { to: "/admin/students", l: "छात्र", i: Users },
   { to: "/admin/academic", l: "कक्षा व विषय", i: BookOpen },
   { to: "/admin/questions", l: "प्रश्न बैंक", i: FileQuestion },

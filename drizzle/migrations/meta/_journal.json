@@ -22,6 +22,27 @@
       "when": 1794963505752,
       "tag": "0002_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794964836876,
+      "tag": "0003_mentor_mistakes_revision",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794965161247,
+      "tag": "0004_mistakes_chapter_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794965366013,
+      "tag": "0005_fix_readiness_ambiguity",
+      "breakpoints": true
     }
   ]
 }

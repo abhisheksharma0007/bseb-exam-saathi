@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{ title: "प्रोफ़ाइल और प्रगति — Bihar Board Master" }, { name: "description", content: "आपकी जानकारी और प्रगति" }] }),
+  head: () => ({ meta: [{ title: "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi" }, { name: "description", content: "आपकी जानकारी और प्रगति" }] }),
   component: Profile,
 });
 

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/practice/")({
   validateSearch: z.object({ mode: z.enum(["daily", "random", "bookmarks", "wrong"]).optional(), subject: z.string().optional() }),
-  head: () => ({ meta: [{ title: "MCQ अभ्यास — Bihar Board Master" }, { name: "description", content: "अध्याय, विषय और मिक्स MCQ अभ्यास" }] }),
+  head: () => ({ meta: [{ title: "MCQ अभ्यास — Bihar Board Exam Saathi" }, { name: "description", content: "अध्याय, विषय और मिक्स MCQ अभ्यास" }] }),
   component: Practice,
 });
 

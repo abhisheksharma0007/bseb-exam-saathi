@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/chapters/$id")({
-  head: () => ({ meta: [{ title: "अध्याय — Bihar Board Master" }, { name: "description", content: "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट" }] }),
+  head: () => ({ meta: [{ title: "अध्याय — Bihar Board Exam Saathi" }, { name: "description", content: "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट" }] }),
   component: Chapter,
 });
 

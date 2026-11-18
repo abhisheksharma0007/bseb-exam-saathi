@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/subjects/$id")({
-  head: () => ({ meta: [{ title: "विषय के अध्याय — Bihar Board Master" }, { name: "description", content: "अध्याय-वार पढ़ाई" }] }),
+  head: () => ({ meta: [{ title: "विषय के अध्याय — Bihar Board Exam Saathi" }, { name: "description", content: "अध्याय-वार पढ़ाई" }] }),
   component: Subject,
 });
 

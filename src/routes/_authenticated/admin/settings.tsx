@@ -27,11 +27,33 @@ function Settings() {
         <Button onClick={async () => { const { error } = await supabase.from("app_settings").upsert({ key: "platform", value: f as never }); if (error) return toast.error(error.message); await audit("update_platform_settings", "app_settings", "platform"); qc.invalidateQueries({ queryKey: ["platform"] }); toast.success("सेव हुआ"); }}>सेव करें</Button>
         <p className="text-xs text-muted-foreground">Privacy, Terms, About और Disclaimer पेज ऐप में हैं; बदलाव के लिए टीम से कहें।</p>
       </Card>
+      <RevisionIntervals />
       <Card className="text-sm">
         <h2 className="font-bold">एडमिन टीम</h2>
         <p className="text-xs text-muted-foreground">रोल देने/हटाने के लिए “छात्र” पेज पर व्यक्ति को खोलें। रोल: super_admin (सब कुछ), content_admin (सामग्री), question_editor (प्रश्न), support_admin (सपोर्ट)।</p>
         <div className="mt-2 divide-y">{admins.data?.map((a) => <p key={a.id} className="flex justify-between py-2"><span>{a.name}</span><span className="text-xs">{a.roles.join(", ")}</span></p>)}</div>
       </Card>
     </div>
+  );
+}
+
+function RevisionIntervals() {
+  const r = useQuery({ queryKey: ["rev-settings"], queryFn: async () => (await supabase.from("app_settings").select("value").eq("key", "revision").maybeSingle()).data?.value as { intervals?: number[] } | undefined });
+  const [v, setV] = useState("");
+  useEffect(() => { setV((r.data?.intervals ?? [1, 3, 7, 14, 30]).join(", ")); }, [r.data]);
+  async function save() {
+    const arr = v.split(",").map((x) => Number(x.trim()));
+    if (arr.length < 1 || arr.length > 10 || arr.some((n) => !Number.isInteger(n) || n < 1 || n > 365)) return toast.error("1 से 365 के बीच पूर्ण संख्याएँ, कॉमा से अलग (अधिकतम 10)");
+    const { error } = await supabase.from("app_settings").upsert({ key: "revision", value: { intervals: arr } as never });
+    if (error) return toast.error(error.message);
+    await audit("update_revision_intervals", "app_settings", "revision"); toast.success("रिवीजन अंतराल सेव हुए");
+  }
+  return (
+    <Card className="space-y-2 text-sm">
+      <h2 className="font-bold">स्पेस्ड रिवीजन अंतराल (दिन)</h2>
+      <p className="text-xs text-muted-foreground">गलत उत्तर पहले अंतराल पर लौटता है; हर सही उत्तर पर अगले अंतराल पर जाता है; आख़िरी के बाद सूची से हट जाता है।</p>
+      <Input value={v} onChange={(e) => setV(e.target.value)} aria-label="अंतराल" />
+      <Button onClick={save}>सेव करें</Button>
+    </Card>
   );
 }

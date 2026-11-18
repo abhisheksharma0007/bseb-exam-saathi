@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/notifications")({
-  head: () => ({ meta: [{ title: "सूचनाएँ — Bihar Board Master" }, { name: "description", content: "नई सामग्री, टेस्ट और घोषणाएँ" }] }),
+  head: () => ({ meta: [{ title: "सूचनाएँ — Bihar Board Exam Saathi" }, { name: "description", content: "नई सामग्री, टेस्ट और घोषणाएँ" }] }),
   component: () => {
     const { user, profile } = useAuth();
     const qc = useQueryClient();

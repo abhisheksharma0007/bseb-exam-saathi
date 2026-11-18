@@ -4,8 +4,8 @@ import { DISCLAIMER, DISCLAIMER_HI } from "@/lib/labels";
 
 export const Route = createFileRoute("/disclaimer")({
   head: () => ({ meta: [
-    { title: "अस्वीकरण (Disclaimer) — Bihar Board Master" }, { name: "description", content: "Bihar Board Master BSEB या बिहार सरकार से संबद्ध नहीं है।" },
-    { property: "og:title", content: "अस्वीकरण (Disclaimer) — Bihar Board Master" }, { property: "og:description", content: "Bihar Board Master BSEB या बिहार सरकार से संबद्ध नहीं है।" },
+    { title: "अस्वीकरण (Disclaimer) — Bihar Board Exam Saathi" }, { name: "description", content: "Bihar Board Exam Saathi BSEB या बिहार सरकार से संबद्ध नहीं है।" },
+    { property: "og:title", content: "अस्वीकरण (Disclaimer) — Bihar Board Exam Saathi" }, { property: "og:description", content: "Bihar Board Exam Saathi BSEB या बिहार सरकार से संबद्ध नहीं है।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: () => (
