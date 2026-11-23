@@ -44,6 +44,7 @@ export function PublicFooter() {
           <Link to="/pricing">Pricing</Link><Link to="/contact">Contact</Link>
           <Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms">Terms</Link>
           <Link to="/disclaimer">Disclaimer</Link>
+          <Link to="/delete-account">Delete Account</Link>
         </div>
         <p className="text-xs leading-relaxed opacity-70">{DISCLAIMER}</p>
       </div>

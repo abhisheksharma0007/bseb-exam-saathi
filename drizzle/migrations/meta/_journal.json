@@ -57,6 +57,27 @@
       "when": 1795022665139,
       "tag": "0007_restrict_test_questions_read",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795458460748,
+      "tag": "0008_student_safety_and_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795458643969,
+      "tag": "0009_block_writes_during_account_deletion",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795458753312,
+      "tag": "0010_deletion_guard_scoring_writes",
+      "breakpoints": true
     }
   ]
 }

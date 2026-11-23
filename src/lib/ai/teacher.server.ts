@@ -2,16 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { streamText, type ModelMessage } from "ai";
 import type { Database } from "@/integrations/supabase/types";
 import { createLovableAiGatewayProvider } from "./gateway.server";
-
-type Body = {
-  mode?: "chat" | "evaluate" | "mentor";
-  explain?: "simple" | "board" | "deep";
-  conversationId?: string | null;
-  chapterId?: string | null;
-  messages: { role: "user" | "assistant"; content: string }[];
-  image?: string | null;
-  question?: string | null;
-};
+import { teacherBodySchema, STUDENT_AI_SAFETY, aiLimitMessage } from "@/lib/content-safety";
 
 const json = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers: { "content-type": "application/json" } });
 
@@ -26,7 +17,7 @@ function userClient(token: string) {
   });
 }
 
-export async function handleTeacher(request: Request) {
+export async function handleTeacher(request: Request, options: { mobile?: boolean } = {}) {
   const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token) return json(401, "लॉगिन ज़रूरी है");
   const sb = userClient(token);
@@ -34,11 +25,16 @@ export async function handleTeacher(request: Request) {
   if (!u.user) return json(401, "लॉगिन ज़रूरी है");
   const uid = u.user.id;
 
-  let body: Body;
-  try { body = await request.json(); } catch { return json(400, "गलत अनुरोध"); }
-  if (!Array.isArray(body.messages) || body.messages.length === 0) return json(400, "संदेश खाली है");
-  const last = body.messages[body.messages.length - 1];
-  if (last.role !== "user" || typeof last.content !== "string" || last.content.length > 4000) return json(400, "संदेश बहुत लंबा है");
+  const raw = await request.json().catch(() => null);
+  const parsed = teacherBodySchema.safeParse(raw);
+  if (!parsed.success) return json(400, "गलत अनुरोध या संदेश बहुत लंबा है");
+  const body = parsed.data;
+  const last = body.messages.at(-1);
+  if (!last) return json(400, "संदेश खाली है");
+  if (body.conversationId) {
+    const { data: conversation, error: conversationError } = await sb.from("ai_conversations").select("id").eq("id", body.conversationId).eq("user_id", uid).maybeSingle();
+    if (conversationError || !conversation) return json(404, "बातचीत नहीं मिली");
+  }
 
   const [{ data: settingsRow }, { data: profile }] = await Promise.all([
     sb.from("app_settings").select("value").eq("key", "ai").maybeSingle(),
@@ -55,7 +51,7 @@ export async function handleTeacher(request: Request) {
   const limit = (sub?.plans as { daily_ai_limit: number } | null)?.daily_ai_limit ?? free?.daily_ai_limit ?? 10;
   const since = new Date(); since.setUTCHours(0, 0, 0, 0);
   const { count } = await sb.from("ai_usage_logs").select("id", { count: "exact", head: true }).eq("user_id", uid).eq("status", "ok").gte("created_at", since.toISOString());
-  if ((count ?? 0) >= limit) return json(429, `आज की AI सीमा (${limit}) पूरी हो गई। कल फिर आएँ या प्रीमियम लें।`);
+  if ((count ?? 0) >= limit) return json(429, aiLimitMessage(limit, !!options.mobile));
 
   let chapterCtx = "";
   if (body.chapterId) {
@@ -120,7 +116,7 @@ export async function handleTeacher(request: Request) {
 
   const result = streamText({
     model: provider(model),
-    system: base + studentCtx + chapterCtx + evalCtx + explainCtx + imageCtx + mentorCtx,
+    system: base + studentCtx + chapterCtx + evalCtx + explainCtx + imageCtx + mentorCtx + "\n\n" + STUDENT_AI_SAFETY,
     messages: [...history, lastMsg],
     abortSignal: request.signal,
     onFinish: async ({ text, usage }) => {

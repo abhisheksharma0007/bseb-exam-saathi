@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { LogOut, UserRound, Save, ShieldCheck, LoaderCircle } from "lucide-react";
@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { DeleteAccountPanel } from "@/components/app/DeleteAccountPanel";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{"title": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:title", "content": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -47,13 +48,6 @@ function Profile() {
     } catch (error) { toast.error((error as Error).message); }
     finally { setSaving(false); }
   }
-  async function requestDeletion() {
-    if (!confirm("क्या आप सच में अपना अकाउंट और डेटा हटाने का अनुरोध करना चाहते हैं?")) return;
-    await supabase.from("profiles").update({ deletion_requested_at: new Date().toISOString() }).eq("id", user!.id);
-    await supabase.from("support_tickets").insert({ user_id: user!.id, category: "deletion_request", subject: "अकाउंट हटाने का अनुरोध", message: `User ${user!.email} ने अकाउंट और डेटा हटाने का अनुरोध किया।` });
-    toast.success("अनुरोध भेजा गया। 30 दिनों में पूरा होगा।"); refresh();
-  }
-
   const ans = prog.data?.answers ?? [];
   const correct = ans.filter((a) => a.is_correct).length;
   return (
@@ -79,8 +73,13 @@ function Profile() {
       <section className="profile-panel space-y-3">
         <h2 className="profile-panel-title"><span data-c={1} className="nav-chip"><ShieldCheck className="h-5 w-5" /></span>अकाउंट और सुरक्षा</h2>
         <Button variant="outline" className="w-full justify-start sm:w-auto" onClick={async () => { await supabase.auth.signOut(); nav({ to: "/login" }); }}><LogOut /> लॉगआउट</Button>
-        <div>{profile?.deletion_requested_at ? <p className="text-sm text-destructive">हटाने का अनुरोध {new Date(profile.deletion_requested_at).toLocaleDateString("hi-IN")} को भेजा गया।</p>
-          : <Button variant="ghost" className="w-full justify-start text-destructive hover:bg-destructive/10 sm:w-auto" onClick={requestDeletion}>अकाउंट हटाने का अनुरोध</Button>}</div>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm" variant="ghost"><Link to="/support">Support</Link></Button>
+          <Button asChild size="sm" variant="ghost"><Link to="/privacy-policy">Privacy Policy</Link></Button>
+          <Button asChild size="sm" variant="ghost"><Link to="/terms">Terms</Link></Button>
+          <Button asChild size="sm" variant="ghost"><Link to="/delete-account">Delete Account</Link></Button>
+        </div>
+        <DeleteAccountPanel />
       </section>
     </div>
   );

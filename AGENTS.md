@@ -45,3 +45,6 @@ use the editor.
 - Query freshness is controlled by the shared query policy; retain cached screens for one minute, invalidate affected keys after writes, and clear all cached data on identity changes to avoid both redundant reads and cross-account data.
 - Defer authenticated work outside auth callbacks, deduplicate profile reads and discard stale identity responses; callbacks hold the auth lock and must not trigger competing reads synchronously.
 - Authenticated route guard uses getSession (local) instead of getUser per navigation. Why: avoids a network round-trip on every page change; RLS enforces access server-side.
+- AI/notes reports use owner-scoped content_reports; MCQs retain question_reports. Why: streamed answers need moderation without changing quiz scoring.
+- Account deletion is an idempotent owner-request RPC followed by authorized server-side staff processing, storage removal, student-data purge and Auth deletion in that order. Why: failures retain a retryable request rather than silently leaving orphaned private data.
+- Native clients use the bearer-verified /api/public/mobile/ai-teacher endpoint, sharing the website teacher handler without purchase CTAs. Why: external native requests cannot rely on website viewer cookies.

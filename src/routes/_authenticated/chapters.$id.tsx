@@ -12,6 +12,7 @@ import { McqCard } from "@/components/app/McqCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/chapters/$id")({
   head: () => ({ meta: [{"title": "अध्याय — Bihar Board Exam Saathi"}, {"name": "description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:title", "content": "अध्याय — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -71,6 +72,7 @@ function Chapter() {
               <div className="flex items-center gap-2"><span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary">{NOTE_KIND[n.kind]}</span><h2 className="font-bold">{n.title}</h2></div>
               <div className="prose-note mt-2"><ReactMarkdown>{n.body}</ReactMarkdown></div>
               {n.pdf_url && <a href={n.pdf_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm text-primary underline">PDF डाउनलोड करें</a>}
+              <div className="mt-3"><ContentReportButton contentType="note" contentId={n.id} /></div>
             </Card>
           ))}
         </TabsContent>

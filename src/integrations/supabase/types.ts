@@ -35,6 +35,30 @@ export type Database = {
         }
         Relationships: []
       }
+      account_deletion_requests: {
+        Row: {
+          created_at: string
+          id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       admin_audit_logs: {
         Row: {
           action: string
@@ -370,6 +394,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      content_reports: {
+        Row: {
+          content_id: string | null
+          content_type: string
+          created_at: string
+          excerpt: string
+          id: string
+          reason: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          content_id?: string | null
+          content_type: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          reason: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          content_id?: string | null
+          content_type?: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          reason?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       content_versions: {
         Row: {
@@ -1321,6 +1378,7 @@ export type Database = {
         }[]
       }
       bump_activity: { Args: { _uid: string; _xp: number }; Returns: undefined }
+      can_write_student_data: { Args: never; Returns: boolean }
       chapter_mastery: {
         Args: { _uid?: string }
         Returns: {
@@ -1334,6 +1392,13 @@ export type Database = {
       check_answer: {
         Args: { _question_id: string; _selected: number }
         Returns: Json
+      }
+      deletion_owned_files: {
+        Args: { _user_id: string }
+        Returns: {
+          bucket_id: string
+          name: string
+        }[]
       }
       has_role: {
         Args: {
@@ -1353,7 +1418,9 @@ export type Database = {
           xp: number
         }[]
       }
+      purge_student_data: { Args: { _user_id: string }; Returns: undefined }
       readiness: { Args: { _uid?: string }; Returns: Json }
+      request_account_deletion: { Args: never; Returns: string }
       start_test: { Args: { _test_id: string }; Returns: string }
       submit_test: {
         Args: { _answers: Json; _attempt_id: string }

@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/auth";
 import { fileToDataUrl, streamTeacher } from "@/lib/ai/client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/ai-teacher")({
   validateSearch: z.object({ chapter: z.string().optional() }),
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/ai-teacher")({
   component: Teacher,
 });
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { id?: string; role: "user" | "assistant"; content: string };
 const STARTERS = ["प्रकाश संश्लेषण आसान हिंदी में समझाओ", "द्विघात समीकरण का सूत्र और एक उदाहरण", "इस अध्याय का 5 बिंदुओं में सारांश दो", "मुझे 5 MCQ बनाकर दो"];
 
 function Teacher() {
@@ -42,7 +43,7 @@ function Teacher() {
   useEffect(() => () => abort.current?.abort(), []);
 
   async function open(id: string) {
-    const { data } = await supabase.from("ai_messages").select("role,content").eq("conversation_id", id).order("created_at");
+    const { data } = await supabase.from("ai_messages").select("id,role,content").eq("conversation_id", id).order("created_at");
     setConv(id); setMsgs((data ?? []) as Msg[]);
   }
 
@@ -109,7 +110,7 @@ function Teacher() {
           ) : (
             <div key={i} className="max-w-[95%]">
               {m.content ? <div className="prose-note text-sm"><ReactMarkdown>{m.content}</ReactMarkdown></div> : <p className="animate-pulse text-sm text-muted-foreground">सोच रहा हूँ…</p>}
-              {m.content && !busy && <Button variant="ghost" size="sm" onClick={() => speak(m.content)} className="mt-1 flex items-center gap-1 text-xs text-muted-foreground hover:text-primary"><Volume2 className="h-3 w-3" /> सुनें</Button>}
+              {m.content && !busy && <div className="mt-1 flex flex-wrap items-center gap-1"><Button variant="ghost" size="sm" onClick={() => speak(m.content)} className="text-xs text-muted-foreground hover:text-primary"><Volume2 className="h-3 w-3" /> सुनें</Button><ContentReportButton contentType="ai" contentId={m.id ?? null} excerpt={m.content} label="Report answer" /></div>}
             </div>
           ))}
           <div ref={end} />

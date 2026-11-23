@@ -13,6 +13,7 @@ import { tone, type Readiness } from "@/lib/learning";
 import { Card, PageHeader } from "@/components/app/ui";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/mentor")({
   head: () => ({ meta: [{"title": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:title", "content": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -72,6 +73,7 @@ function Mentor() {
           {plan ? <div className="prose-note mt-3 max-h-[28rem] overflow-y-auto text-sm"><ReactMarkdown>{plan}</ReactMarkdown></div> : busy && <p className="mt-3 animate-pulse text-sm text-muted-foreground">आपका डेटा देख रहा हूँ…</p>}
           <div className="mt-auto flex gap-2 pt-4">
             {busy ? <Button variant="outline" onClick={() => ab.current?.abort()}><Square /> रोकें</Button> : <Button variant="saffron" onClick={ask}>{plan ? "नया प्लान बनाएँ" : "आज का प्लान बनाएँ"}</Button>}
+            {plan && !busy && <ContentReportButton contentType="ai" excerpt={plan} label="Report answer" />}
           </div>
         </section>
       </div>

@@ -5,6 +5,7 @@ import { ArrowLeft, Mic, Repeat, Square, Turtle } from "lucide-react";
 import { toast } from "sonner";
 import { streamTeacher } from "@/lib/ai/client";
 import { Button } from "@/components/ui/button";
+import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/voice-teacher")({
   head: () => ({ meta: [{"title": "Voice Teacher — बोलकर पढ़ें — Bihar Board Exam Saathi"}, {"name": "description", "content": "हिंदी, English या Hinglish में बोलकर सवाल पूछें और जवाब सुनें"}, {"property": "og:title", "content": "Voice Teacher — बोलकर पढ़ें — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हिंदी, English या Hinglish में बोलकर सवाल पूछें और जवाब सुनें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
@@ -85,7 +86,7 @@ function Voice() {
           <div className="flex-1 overflow-y-auto px-5 pb-4">
             {msgs.length === 0 && <p className="mt-10 text-center text-sm opacity-80">उदाहरण: "न्यूटन का दूसरा नियम आसान भाषा में समझाओ"</p>}
             {msgs.filter((m) => m.role === "user").slice(-1).map((m, i) => <p key={i} className="mt-4 text-sm opacity-70">आपने पूछा: {m.content}</p>)}
-            {lastA && <div className="prose-note mt-3 rounded-2xl bg-card p-4 text-sm text-card-foreground"><ReactMarkdown>{lastA.content}</ReactMarkdown></div>}
+            {lastA && <div className="prose-note mt-3 rounded-2xl bg-card p-4 text-sm text-card-foreground"><ReactMarkdown>{lastA.content}</ReactMarkdown>{state !== "thinking" && <ContentReportButton contentType="ai" excerpt={lastA.content} label="Report answer" />}</div>}
             {heard && <p className="mt-4 text-center text-lg font-semibold">"{heard}"</p>}
           </div>
           <div className="flex flex-col items-center gap-4 pb-10 pt-4" style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}>

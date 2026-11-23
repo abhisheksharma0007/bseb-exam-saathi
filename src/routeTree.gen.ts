@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -62,6 +63,7 @@ import { Route as AuthenticatedPracticeSmartRouteImport } from './routes/_authen
 import { Route as AuthenticatedResultsIdRouteImport } from './routes/_authenticated/results.$id'
 import { Route as AuthenticatedSubjectsIndexRouteImport } from './routes/_authenticated/subjects.index'
 import { Route as AuthenticatedSubjectsIdRouteImport } from './routes/_authenticated/subjects.$id'
+import { Route as ApiPublicMobileAiTeacherRouteImport } from './routes/api/public/mobile/ai-teacher'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -80,6 +82,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
@@ -345,11 +352,18 @@ const AuthenticatedSubjectsIdRoute = AuthenticatedSubjectsIdRouteImport.update({
   path: '/subjects/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicMobileAiTeacherRoute =
+  ApiPublicMobileAiTeacherRouteImport.update({
+    id: '/api/public/mobile/ai-teacher',
+    path: '/api/public/mobile/ai-teacher',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/disclaimer': typeof DisclaimerRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -399,11 +413,13 @@ export interface FileRoutesByFullPath {
   '/mock-tests/': typeof AuthenticatedMockTestsIndexRoute
   '/practice/': typeof AuthenticatedPracticeIndexRoute
   '/subjects/': typeof AuthenticatedSubjectsIndexRoute
+  '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/disclaimer': typeof DisclaimerRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -452,6 +468,7 @@ export interface FileRoutesByTo {
   '/mock-tests': typeof AuthenticatedMockTestsIndexRoute
   '/practice': typeof AuthenticatedPracticeIndexRoute
   '/subjects': typeof AuthenticatedSubjectsIndexRoute
+  '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -459,6 +476,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/disclaimer': typeof DisclaimerRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -508,6 +526,7 @@ export interface FileRoutesById {
   '/_authenticated/mock-tests/': typeof AuthenticatedMockTestsIndexRoute
   '/_authenticated/practice/': typeof AuthenticatedPracticeIndexRoute
   '/_authenticated/subjects/': typeof AuthenticatedSubjectsIndexRoute
+  '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -515,6 +534,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/delete-account'
     | '/disclaimer'
     | '/features'
     | '/forgot-password'
@@ -564,11 +584,13 @@ export interface FileRouteTypes {
     | '/mock-tests/'
     | '/practice/'
     | '/subjects/'
+    | '/api/public/mobile/ai-teacher'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
+    | '/delete-account'
     | '/disclaimer'
     | '/features'
     | '/forgot-password'
@@ -617,12 +639,14 @@ export interface FileRouteTypes {
     | '/mock-tests'
     | '/practice'
     | '/subjects'
+    | '/api/public/mobile/ai-teacher'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/about'
     | '/contact'
+    | '/delete-account'
     | '/disclaimer'
     | '/features'
     | '/forgot-password'
@@ -672,6 +696,7 @@ export interface FileRouteTypes {
     | '/_authenticated/mock-tests/'
     | '/_authenticated/practice/'
     | '/_authenticated/subjects/'
+    | '/api/public/mobile/ai-teacher'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -679,6 +704,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FeaturesRoute: typeof FeaturesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -689,6 +715,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
   ApiAiTeacherRoute: typeof ApiAiTeacherRoute
+  ApiPublicMobileAiTeacherRoute: typeof ApiPublicMobileAiTeacherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -719,6 +746,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/disclaimer': {
@@ -1064,6 +1098,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSubjectsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/mobile/ai-teacher': {
+      id: '/api/public/mobile/ai-teacher'
+      path: '/api/public/mobile/ai-teacher'
+      fullPath: '/api/public/mobile/ai-teacher'
+      preLoaderRoute: typeof ApiPublicMobileAiTeacherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1171,6 +1212,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   DisclaimerRoute: DisclaimerRoute,
   FeaturesRoute: FeaturesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
@@ -1181,6 +1223,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
   ApiAiTeacherRoute: ApiAiTeacherRoute,
+  ApiPublicMobileAiTeacherRoute: ApiPublicMobileAiTeacherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

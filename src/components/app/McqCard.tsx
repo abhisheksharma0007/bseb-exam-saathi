@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { SourceBadge } from "./ui";
 import type { QuestionRow } from "@/lib/queries";
+import { ContentReportButton } from "./ContentReportButton";
 
 export function McqCard({ q, index, bookmarked, onAnswered }: { q: QuestionRow; index?: number; bookmarked?: boolean; onAnswered?: (correct: boolean) => void }) {
   const { user, refresh } = useAuth();
@@ -33,13 +34,6 @@ export function McqCard({ q, index, bookmarked, onAnswered }: { q: QuestionRow; 
     else await supabase.from("bookmarks").insert({ user_id: user!.id, question_id: q.id });
     setBm(!bm);
   }
-  async function report() {
-    const reason = window.prompt("इस प्रश्न में क्या गलत है?");
-    if (!reason?.trim()) return;
-    const { error } = await supabase.from("question_reports").insert({ user_id: user!.id, question_id: q.id, reason: reason.trim() });
-    error ? toast.error(error.message) : toast.success("रिपोर्ट भेज दी गई, धन्यवाद!");
-  }
-
   return (
     <div className="rounded-2xl border bg-card p-4 shadow-card md:p-5">
       <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -48,7 +42,7 @@ export function McqCard({ q, index, bookmarked, onAnswered }: { q: QuestionRow; 
         <span className="text-[11px] text-muted-foreground">{q.difficulty === "easy" ? "आसान" : q.difficulty === "hard" ? "कठिन" : "मध्यम"}</span>
         <div className="ml-auto flex gap-1">
           <Button variant="ghost" size="icon" onClick={toggleBm} aria-label="बुकमार्क">{bm ? <BookmarkCheck className="h-4 w-4 text-saffron" /> : <Bookmark className="h-4 w-4" />}</Button>
-          <Button variant="ghost" size="icon" onClick={report} aria-label="रिपोर्ट करें"><Flag className="h-4 w-4" /></Button>
+          <ContentReportButton contentType="question" contentId={q.id} />
         </div>
       </div>
       <p className="font-semibold leading-relaxed">{q.question_text}</p>
