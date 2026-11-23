@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Android launch brief: inspect existing website and prepare architecture, compliance and release plan without changing app behavior.
+- [ ] Execute website-side Android launch preparation after plan approval (legal/deletion/reporting flows and tests).
+- [ ] Build native Expo app and verify signed APK/AAB outside Lovable (blocked: native framework unsupported here; external Expo/EAS environment and owner-controlled release credentials required).
+- [ ] Finalize store support contact (blocked: owner's verified working email).
 - [x] Reduce repeated reads/auth refreshes and refresh internal student/admin screens; signed-in screen changes measured at 0.397–0.461s locally, AI reply/profile save/practice answer verified, 320/375/424px and desktop checked. Reported ten-minute stall not reproduced; published vitals too sparse to establish visitor performance.
 - [x] Logo and branding refresh: approved book/sun logo, Hindi-first name, favicon and install icons; verified light/dark placements, 320/375/424px and desktop headers, logo home link and icon loading.
 - [x] Professional UI refresh: shared styling, student/admin navigation, dashboard, AI Teacher, filters and profile; verified at 375px, 424px and desktop, including saved AI conversation.
