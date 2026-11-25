@@ -80,9 +80,9 @@ function Dashboard() {
       <Button asChild variant="outline" size="sm"><Link to="/profile">{profile?.board_code ?? "BSEB"} · बोर्ड / कक्षा बदलें <ArrowRight /></Link></Button>
       {!subjects.isPending && subjects.data?.length === 0 && <p className="border-l-4 border-saffron bg-saffron-soft px-4 py-3 text-sm text-saffron-foreground">{profile?.board_code} के इस चयन के लिए विषय और सत्यापित सामग्री अभी प्रकाशित नहीं हैं। AI Teacher से सामान्य पढ़ाई के सवाल पूछ सकते हैं।</p>}
       <section className="grid grid-cols-3 gap-2 sm:gap-4">
-        <Stat icon={<Target className="h-5 w-5 text-primary" />} label="अध्याय पूरे" value={`${pct}%`} />
-        <Stat icon={<Flame className="h-5 w-5 text-saffron" />} label="स्टडी स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />
-        <Stat icon={<Zap className="h-5 w-5 text-leaf" />} label="कुल XP" value={String(profile?.xp ?? 0)} />
+        <Stat tone="stat-blue" icon={<Target className="h-5 w-5" />} label="अध्याय पूरे" value={`${pct}%`} />
+        <Stat tone="stat-rose" icon={<Flame className="h-5 w-5" />} label="स्टडी स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />
+        <Stat tone="stat-green" icon={<Zap className="h-5 w-5" />} label="कुल XP" value={String(profile?.xp ?? 0)} />
       </section>
       <div className="dashboard-next grid gap-4 md:grid-cols-[1.4fr_1fr]">
         <section className="dashboard-continue px-5 py-5">
@@ -122,6 +122,6 @@ function Dashboard() {
   );
 }
 
-function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
-  return <div className="stat-tile min-w-0 rounded-lg px-3 py-4 sm:px-5"><div className="mb-2 flex items-center gap-2">{icon}<span className="text-xs text-muted-foreground">{label}</span></div><p className="text-2xl font-bold">{value}</p></div>;
+function Stat({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: string; tone: string }) {
+  return <div className={`stat-tile ${tone} min-w-0 rounded-lg px-3 py-4 sm:px-5`}><div className="mb-2 flex items-center gap-2">{icon}<span className="text-xs">{label}</span></div><p className="text-2xl font-bold">{value}</p></div>;
 }

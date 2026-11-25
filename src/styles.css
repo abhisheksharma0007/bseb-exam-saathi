@@ -209,9 +209,9 @@
 .stat-tile { color: var(--primary-foreground); box-shadow: var(--shadow-card); }
 .stat-tile svg { color: var(--primary-foreground) !important; }
 .stat-tile span { color: var(--primary-foreground) !important; opacity: .9; }
-.student-dashboard > section:nth-child(2) > div:nth-child(1) { background: linear-gradient(135deg, var(--sky), var(--primary)); }
-.student-dashboard > section:nth-child(2) > div:nth-child(2) { background: linear-gradient(135deg, oklch(0.74 0.17 58), var(--rose)); }
-.student-dashboard > section:nth-child(2) > div:nth-child(3) { background: linear-gradient(135deg, var(--teal), var(--leaf)); }
+.stat-tile.stat-blue { background: linear-gradient(135deg, var(--sky), var(--primary)); }
+.stat-tile.stat-rose { background: linear-gradient(135deg, oklch(0.74 0.17 58), var(--rose)); }
+.stat-tile.stat-green { background: linear-gradient(135deg, var(--teal), var(--leaf)); }
 .quick-tile { color: var(--primary-foreground) !important; box-shadow: 0 8px 18px -8px var(--tile-shadow, oklch(0.4 0.15 260 / .55)); transition: transform 160ms ease; }
 .dashboard-quick a:hover .quick-tile, .dashboard-quick a:active .quick-tile { transform: translateY(-2px) scale(1.04); outline: none !important; }
 .tile-blue { background: linear-gradient(135deg, var(--sky), var(--primary)); }
