@@ -405,3 +405,18 @@
 .lp-feature-big, .lp-final { background: var(--navy); }
 .lp-steps { background: var(--navy); }
 .lp-final { box-shadow: 6px 6px 0 var(--saffron); }
+
+/* Academic choice tiles */
+.pick-group { --t: var(--primary); border: 1px solid color-mix(in oklab, var(--t) 18%, var(--border)); background: linear-gradient(135deg, color-mix(in oklab, var(--t) 7%, var(--card)), var(--card) 70%); border-radius: 1.1rem; padding: .85rem; border-left: 4px solid var(--t); }
+[data-tone="saffron"] { --t: oklch(0.72 0.17 55); }
+[data-tone="green"] { --t: oklch(0.62 0.15 150); }
+[data-tone="pink"] { --t: oklch(0.62 0.2 350); }
+[data-tone="blue"] { --t: oklch(0.52 0.2 262); }
+.pick-num { display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:999px; background: var(--t); color: var(--primary-foreground); font-size:.72rem; }
+.pick-tile { display:flex; align-items:center; gap:.6rem; min-height:3.25rem; padding:.55rem .75rem; border-radius:.9rem; border:1.5px solid var(--border); background: var(--card); color: var(--foreground); font-size:.9rem; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s; }
+.pick-tile:hover { border-color: color-mix(in oklab, var(--t) 55%, transparent); transform: translateY(-1px); }
+.pick-tile:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
+.pick-dot { flex:none; display:grid; place-items:center; width:1.15rem; height:1.15rem; border-radius:999px; border:2px solid color-mix(in oklab, var(--t) 45%, var(--border)); }
+.pick-tile-on { border-color: var(--t); background: color-mix(in oklab, var(--t) 12%, var(--card)); color: color-mix(in oklab, var(--t) 70%, var(--foreground)); box-shadow: 0 10px 20px -14px var(--t), inset 0 0 0 1px var(--t); }
+.pick-tile-on .pick-dot { background: var(--t); border-color: var(--t); color: var(--primary-foreground); }
+@media (prefers-reduced-motion: reduce) { .pick-tile { transition: none; } .pick-tile:hover { transform: none; } }
