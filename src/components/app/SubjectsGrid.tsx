@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { subjectsQuery } from "@/lib/queries";
 import { classLabel } from "@/lib/labels";
 import { Empty, ErrorBox, PageHeader } from "./ui";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { subjectIcon } from "@/lib/icons3d";
 
@@ -13,10 +14,12 @@ export function SubjectsGrid({ title = "अध्ययन सामग्री
   const q = useQuery(subjectsQuery(profile));
   return (
     <div>
-      <PageHeader title={title} subtitle={`${classLabel(profile?.class_level, profile?.stream)} के विषय`} />
+      <PageHeader title={title} subtitle={`${profile?.board_code ?? "BSEB"} · ${classLabel(profile?.class_level, profile?.stream)} के विषय`} />
+      <Button asChild variant="outline" size="sm" className="mb-4"><Link to="/profile">बोर्ड / कक्षा बदलें</Link></Button>
+      {profile?.board_code === "CBSE" && <div className="mb-5 border-l-4 border-saffron bg-saffron-soft px-4 py-3 text-sm"><p>विषय आपके स्कूल और चुने हुए कॉम्बिनेशन पर निर्भर हैं; ये सभी अनिवार्य विषय नहीं हैं। अध्याय और नोट्स उपलब्ध होने पर ही दिखेंगे।</p><a className="mt-2 inline-flex font-semibold text-primary underline" href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noreferrer">CBSE का आधिकारिक पाठ्यक्रम · 2026–27 ↗</a></div>}
       {q.isPending ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-20 rounded-2xl" />)}</div>
         : q.error ? <ErrorBox error={q.error} />
-        : !q.data?.length ? <Empty title="कोई विषय नहीं" />
+        : !q.data?.length ? <Empty title="इस चयन के लिए विषय अभी उपलब्ध नहीं हैं" hint="चुने हुए बोर्ड और कक्षा की सत्यापित सामग्री अभी प्रकाशित नहीं है।" />
         : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {q.data?.map((s) => (

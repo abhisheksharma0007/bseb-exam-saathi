@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Multi-board upgrade: 30 active board/region choices, CBSE 10/12 subject catalog linked to official 2026–27 directory, saved board/class/stream/medium selections, isolated subjects/tests/readiness/AI context, admin/CSV controls; student and temporary-admin checks passed, 27 tests passed. CBSE chapters/notes/PYQs remain unpublished until verified content is supplied.
+- [x] CBSE professional subject illustrations: 16 distinct lightweight colorful 3D icons for science, humanities and commerce; verified loaded and distinct on mobile subject screen.
 - [x] Android launch brief: inspect existing website and prepare architecture, compliance and release plan without changing app behavior.
 - [x] Website-side Android preparation: privacy/terms/public deletion, owner-scoped reporting, admin deletion and mobile AI endpoint; 16 tests passed, student report/admin readback and disposable-account deletion verified end to end.
 - [ ] Build native Expo app and verify signed APK/AAB outside Lovable (blocked: native framework unsupported here; external Expo/EAS environment and owner-controlled release credentials required).

@@ -22,13 +22,13 @@ export type ImportRow = Record<(typeof IMPORT_HEADERS)[number], string>;
 export type Resolved = { row: ImportRow; errors: string[]; subject_id?: string; chapter_id?: string | null; duplicate?: boolean };
 
 const SOURCES = ["official_pyq", "official_model", "practice", "ai_generated", "demo"];
-export function validateRow(r: ImportRow, subjects: { id: string; class_level: number; stream: string | null; name_en: string }[], chapters: { id: string; subject_id: string; title_hi: string }[]): Resolved {
+export function validateRow(r: ImportRow, subjects: { id: string; class_level: number; stream: string | null; name_en: string; board_code?: string }[], chapters: { id: string; subject_id: string; title_hi: string }[], board = "BSEB"): Resolved {
   const errors: string[] = [];
   const cls = Number(r.class_level);
   if (cls !== 10 && cls !== 12) errors.push("class_level 10 या 12 हो");
   const stream = (r.stream || "").trim().toLowerCase() || null;
   if (cls === 12 && !["science", "arts", "commerce"].includes(stream ?? "")) errors.push("stream गलत");
-  const subj = subjects.find((s) => s.class_level === cls && (cls === 10 ? s.stream === null : s.stream === stream) && s.name_en.toLowerCase() === (r.subject_en || "").trim().toLowerCase());
+  const subj = subjects.find((s) => (s.board_code ?? "BSEB") === board && s.class_level === cls && (cls === 10 ? s.stream === null : s.stream === stream) && s.name_en.toLowerCase() === (r.subject_en || "").trim().toLowerCase());
   if (!subj) errors.push(`विषय "${r.subject_en}" नहीं मिला`);
   let chapter_id: string | null = null;
   if (r.chapter_title_hi?.trim() && subj) {

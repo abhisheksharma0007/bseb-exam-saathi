@@ -38,7 +38,7 @@ export async function handleTeacher(request: Request, options: { mobile?: boolea
 
   const [{ data: settingsRow }, { data: profile }] = await Promise.all([
     sb.from("app_settings").select("value").eq("key", "ai").maybeSingle(),
-    sb.from("profiles").select("class_level, stream, medium, is_suspended").eq("id", uid).single(),
+    sb.from("profiles").select("board_code, class_level, stream, medium, is_suspended").eq("id", uid).single(),
   ]);
   const settings = (settingsRow?.value ?? {}) as { enabled?: boolean; model?: string; system_prompt?: string; max_image_mb?: number };
   if (settings.enabled === false) return json(503, "AI Teacher अभी बंद है");
@@ -55,13 +55,14 @@ export async function handleTeacher(request: Request, options: { mobile?: boolea
 
   let chapterCtx = "";
   if (body.chapterId) {
-    const { data: ch } = await sb.from("chapters").select("title_hi, overview, subjects(name_hi)").eq("id", body.chapterId).maybeSingle();
-    const { data: notes } = await sb.from("notes").select("title, body").eq("chapter_id", body.chapterId).limit(3);
+    const { data: ch } = await sb.from("chapters").select("title_hi, overview, subjects!inner(name_hi,board_code)").eq("subjects.board_code", profile?.board_code ?? "BSEB").eq("id", body.chapterId).maybeSingle();
+    if (!ch) return json(400, "यह अध्याय आपके चुने हुए बोर्ड का नहीं है");
+    const { data: notes } = await sb.from("notes").select("title, body").eq("chapter_id", body.chapterId).eq("status", "published").limit(3);
     if (ch) chapterCtx = `\n\nवर्तमान अध्याय: ${ch.title_hi} (${(ch.subjects as { name_hi: string } | null)?.name_hi ?? ""}).\nसत्यापित सामग्री:\n${ch.overview ?? ""}\n${(notes ?? []).map((n) => `${n.title}: ${n.body}`).join("\n").slice(0, 6000)}`;
   }
 
-  const base = settings.system_prompt || "आप Bihar Board AI Teacher हैं। सरल हिंदी में चरण-दर-चरण समझाएँ। अनिश्चित हों तो साफ़ बताएँ।";
-  const studentCtx = `\nछात्र: कक्षा ${profile?.class_level ?? "?"}${profile?.stream ? " " + profile.stream : ""}, माध्यम ${profile?.medium === "english" ? "English" : "हिंदी"}। गणित के लिए चरण-दर-चरण हल दें। Markdown में उत्तर दें।`;
+  const base = settings.system_prompt || "आप बोर्ड परीक्षा की तैयारी के AI Teacher हैं। सरल हिंदी में चरण-दर-चरण समझाएँ। अनिश्चित हों तो साफ़ बताएँ।";
+  const studentCtx = `\nछात्र: बोर्ड ${profile?.board_code ?? "BSEB"}, कक्षा ${profile?.class_level ?? "?"}${profile?.stream ? " " + profile.stream : ""}, माध्यम ${profile?.medium === "english" ? "English" : "हिंदी"}। गणित के लिए चरण-दर-चरण हल दें। Markdown में उत्तर दें। चुने गए बोर्ड को ही संदर्भ मानें; किसी दूसरे बोर्ड का पाठ्यक्रम, अंक-विभाजन या PYQ इस बोर्ड का न बताएं। सत्यापित स्रोत न हो तो बोर्ड-विशिष्ट दावे न करें।`;
   const evalCtx = body.mode === "evaluate"
     ? `\n\nकार्य: छात्र के हस्तलिखित/टाइप किए उत्तर का मूल्यांकन करें। यदि फ़ोटो/PDF है तो पहले उसका पाठ निकालें (यदि पढ़ने योग्य न हो तो '⚠️ फ़ोटो साफ़ नहीं है' लिखें); यदि टाइप किया उत्तर है तो वही उपयोग करें। फिर इन शीर्षकों में फ़ीडबैक दें: **निकाला गया उत्तर**, **अवधारणा की शुद्धता**, **छूटे मुख्य बिंदु**, **उत्तर की संरचना**, **भाषा की स्पष्टता**, **सूत्र/चित्र**, **सुधार के सुझाव**, **सुझाई गई उत्तर संरचना**, **ज़रूरी मुख्य बिंदु**, **आदर्श उदाहरण उत्तर** (अंकों के अनुसार छोटा/लंबा), **सांकेतिक अंक (x/कुल)**। अंत में लिखें: "यह AI द्वारा दिया गया सांकेतिक अंक है, आधिकारिक बोर्ड अंक नहीं।"\nप्रश्न: ${body.question ?? "(छात्र ने नहीं बताया)"}`
     : "";
@@ -72,12 +73,16 @@ export async function handleTeacher(request: Request, options: { mobile?: boolea
   const imageCtx = body.image && body.mode !== "evaluate" ? "\n\nफ़ोटो वाला प्रश्न: पहले **पहचाना गया प्रश्न** लिखें। यदि फ़ोटो धुंधली/अधूरी है या आप पाठ पर आश्वस्त नहीं हैं, तो सबसे ऊपर '⚠️ फ़ोटो साफ़ नहीं है' लिखें और बताएँ कौन सा भाग अस्पष्ट है। फिर: **विषय/टॉपिक (अनुमान)**, **सरल व्याख्या**, **चरण-दर-चरण हल**, **यह उत्तर सही क्यों है**, **मिलता-जुलता अभ्यास प्रश्न** (उत्तर छुपाकर अंत में), **छोटा रिवीजन नोट**।" : "";
   let mentorCtx = "";
   if (body.mode === "mentor") {
+    let subjects = sb.from("subjects").select("id").eq("board_code", profile?.board_code ?? "BSEB").eq("class_level", profile?.class_level ?? 10).eq("is_active", true);
+    subjects = profile?.class_level === 12 ? subjects.eq("stream", profile.stream ?? "science") : subjects.is("stream", null);
+    const { data: boardSubjects } = await subjects;
+    const ids = boardSubjects?.length ? boardSubjects.map((s) => s.id) : ["00000000-0000-0000-0000-000000000000"];
     const [rd, mast, mis, tests, chs] = await Promise.all([
       sb.rpc("readiness", {}),
       sb.rpc("chapter_mastery", {}),
-      sb.from("mistakes").select("error_type, wrong_count, chapter_id").eq("user_id", uid).eq("resolved", false).limit(200),
-      sb.from("test_attempts").select("score,total,correct,incorrect,submitted_at,tests(title)").eq("user_id", uid).not("submitted_at", "is", null).order("submitted_at", { ascending: false }).limit(5),
-      sb.from("chapters").select("id,title_hi,subjects(name_hi)").eq("status", "published").limit(500),
+      sb.from("mistakes").select("error_type, wrong_count, chapter_id").eq("user_id", uid).eq("resolved", false).in("subject_id", ids).limit(200),
+      sb.from("test_attempts").select("score,total,correct,incorrect,submitted_at,tests!inner(title,board_code)").eq("tests.board_code", profile?.board_code ?? "BSEB").eq("user_id", uid).not("submitted_at", "is", null).order("submitted_at", { ascending: false }).limit(5),
+      sb.from("chapters").select("id,title_hi,subjects(name_hi)").in("subject_id", ids).eq("status", "published").limit(500),
     ]);
     const name = new Map((chs.data ?? []).map((c) => [c.id, `${c.title_hi} (${(c.subjects as { name_hi: string } | null)?.name_hi ?? ""})`]));
     const types: Record<string, number> = {}; const misCh: Record<string, number> = {};

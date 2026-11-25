@@ -25,14 +25,17 @@ function Mistakes() {
   const [retry, setRetry] = useState(false);
   const subjects = useQuery(subjectsQuery(profile));
   const list = useQuery({
-    queryKey: ["mistakes", user?.id, showResolved],
-    queryFn: async () => (await supabase.from("mistakes").select("*, chapters(title_hi)").eq("user_id", user!.id).eq("resolved", showResolved).order("last_wrong_at", { ascending: false }).limit(300)).data ?? [],
+    queryKey: ["mistakes", user?.id, profile?.board_code, profile?.class_level, profile?.stream, showResolved],
+    queryFn: async () => {
+      if (!user || !subjects.data?.length) return [];
+      return (await supabase.from("mistakes").select("*, chapters(title_hi)").eq("user_id", user.id).in("subject_id", subjects.data.map((s) => s.id)).eq("resolved", showResolved).order("last_wrong_at", { ascending: false }).limit(300)).data ?? [];
+    }, enabled: !!subjects.data,
   });
   const rows = useMemo(() => (list.data ?? []).filter((m) => (!subject || m.subject_id === subject) && (!etype || (etype === "none" ? !m.error_type : m.error_type === etype))), [list.data, subject, etype]);
   const qs = useQuery({ queryKey: ["mistake-qs", rows.map((r) => r.question_id).join()], enabled: rows.length > 0, queryFn: () => questionsByIds(rows.map((r) => r.question_id)) });
   const qMap = new Map((qs.data ?? []).map((q) => [q.id, q]));
   const stats = useMemo(() => { const s: Record<string, number> = {}; for (const m of list.data ?? []) s[m.error_type ?? "none"] = (s[m.error_type ?? "none"] ?? 0) + 1; return s; }, [list.data]);
-  const resolvedCount = useQuery({ queryKey: ["mistakes-resolved", user?.id], queryFn: async () => (await supabase.from("mistakes").select("id", { count: "exact", head: true }).eq("user_id", user!.id).eq("resolved", true)).count ?? 0 });
+  const resolvedCount = useQuery({ queryKey: ["mistakes-resolved", user?.id, profile?.board_code, profile?.class_level, profile?.stream], enabled: !!subjects.data, queryFn: async () => { if (!user || !subjects.data?.length) return 0; return (await supabase.from("mistakes").select("id", { count: "exact", head: true }).eq("user_id", user.id).in("subject_id", subjects.data.map((s) => s.id)).eq("resolved", true)).count ?? 0; } });
 
   async function setType(id: string, t: string) {
     const { error } = await supabase.from("mistakes").update({ error_type: t || null }).eq("id", id);

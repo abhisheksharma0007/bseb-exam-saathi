@@ -28,8 +28,8 @@ function Bar({ v }: { v: number | null | undefined }) {
 
 function Mentor() {
   const { profile, user } = useAuth();
-  const rd = useQuery({ queryKey: ["readiness", user?.id], queryFn: async () => { const { data, error } = await supabase.rpc("readiness", {}); if (error) throw error; return data as unknown as Readiness; } });
-  const mast = useQuery({ queryKey: ["mastery", user?.id], queryFn: async () => (await supabase.rpc("chapter_mastery", {})).data ?? [] });
+  const rd = useQuery({ queryKey: ["readiness", user?.id, profile?.board_code, profile?.class_level, profile?.stream], queryFn: async () => { const { data, error } = await supabase.rpc("readiness", {}); if (error) throw error; return data as unknown as Readiness; } });
+  const mast = useQuery({ queryKey: ["mastery", user?.id, profile?.board_code, profile?.class_level, profile?.stream], queryFn: async () => (await supabase.rpc("chapter_mastery", {})).data ?? [] });
   const subjects = useQuery(subjectsQuery(profile));
   const chapters = useQuery({ queryKey: ["mentor-ch", (mast.data ?? []).map((m) => m.chapter_id).join()], enabled: !!mast.data?.length, queryFn: async () => (await supabase.from("chapters").select("id,title_hi").in("id", (mast.data ?? []).map((m) => m.chapter_id))).data ?? [] });
   const [plan, setPlan] = useState("");
@@ -53,7 +53,7 @@ function Mentor() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="मेरा Exam Mentor" subtitle="आपकी तैयारी, आपकी अगली प्राथमिकता" />
+      <PageHeader title="मेरा Exam Mentor" subtitle={`${profile?.board_code ?? "BSEB"} · आपकी तैयारी, आपकी अगली प्राथमिकता`} />
       <div className="grid gap-4 md:grid-cols-[1.1fr_1fr]">
         <section className="mentor-readiness border-y py-5">
           <p className="text-sm font-semibold text-muted-foreground">सांकेतिक तैयारी स्कोर</p>

@@ -78,6 +78,34 @@
       "when": 1795458753312,
       "tag": "0010_deletion_guard_scoring_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795564680120,
+      "tag": "0011_education_board_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795564721153,
+      "tag": "0012_board_scoped_academics",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795564807036,
+      "tag": "0013_board_scoped_readiness",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795565053722,
+      "tag": "0014_subject_curriculum_reference",
+      "breakpoints": true
     }
   ]
 }

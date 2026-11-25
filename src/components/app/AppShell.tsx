@@ -103,8 +103,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-function classLabelForShell(profile: { class_level?: number | null; session_label?: string | null } | null) {
-  return `BSEB · कक्षा ${profile?.class_level ?? "—"} · सत्र ${profile?.session_label ?? "—"}`;
+function classLabelForShell(profile: { board_code?: string; class_level?: number | null; session_label?: string | null } | null) {
+  return `${profile?.board_code ?? "BSEB"} · कक्षा ${profile?.class_level ?? "—"} · सत्र ${profile?.session_label ?? "—"}`;
 }
 
 function Suspended() {
@@ -114,7 +114,7 @@ function Suspended() {
 function Onboarding() {
   const { user, profile, refresh } = useAuth();
   const [name, setName] = useState(profile?.full_name ?? "");
-  const [p, setP] = useState<StudentPrefs>({ class_level: "", stream: "", medium: "hindi", session_label: "2026-27" });
+  const [p, setP] = useState<StudentPrefs>({ board_code: profile?.board_code ?? "", class_level: "", stream: "", medium: "hindi", session_label: "2026-27" });
   const [busy, setBusy] = useState(false);
   return (
     <div className="mx-auto max-w-md rounded-3xl border bg-card p-6 shadow-card">
@@ -128,7 +128,7 @@ function Onboarding() {
           const e = prefsError(p); if (e) return toast.error(e);
           if (name.trim().length < 2) return toast.error("नाम लिखें");
           setBusy(true);
-          const { error } = await supabase.from("profiles").update({ full_name: name.trim(), class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label, onboarded: true }).eq("id", user.id);
+          const { error } = await supabase.from("profiles").update({ board_code: p.board_code, full_name: name.trim(), class_level: Number(p.class_level), stream: p.class_level === "12" ? p.stream : null, medium: p.medium, session_label: p.session_label, onboarded: true }).eq("id", user.id);
           setBusy(false);
           if (error) return toast.error(error.message);
           await refresh();

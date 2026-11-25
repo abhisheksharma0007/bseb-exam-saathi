@@ -70,11 +70,11 @@ function SearchPage() {
         {q && <button className="absolute right-3 top-3" onClick={() => setQ("")} aria-label="साफ़ करें"><X className="h-5 w-5" /></button>}
       </div>
       {!debounced.trim() && recent.length > 0 && <div className="flex flex-wrap gap-2">{recent.map((r) => <button key={r} onClick={() => setQ(r)} className="rounded-full border bg-card px-3 py-1 text-sm">{r}</button>)}</div>}
-      {ts.length > 0 && (res.isPending ? <Skeleton className="h-40" /> : total === 0 ? <Empty title="कुछ नहीं मिला" hint="दूसरे शब्द या दूसरी भाषा में खोजें।" /> : (
+      {ts.length > 0 && (res.isFetching || subjects.isPending ? <Skeleton className="h-40" /> : total === 0 ? <Empty title="कुछ नहीं मिला" hint="दूसरे शब्द या दूसरी भाषा में खोजें।" /> : (
         <div className="space-y-5">
           <Section title="विषय" n={subjHits.length}>{subjHits.map((s) => <Link key={s.id} to="/subjects/$id" params={{ id: s.id }}><Card className="p-3 text-sm font-semibold hover:border-primary">{s.name_hi} · {s.name_en}</Card></Link>)}</Section>
-          <Section title="अध्याय" n={res.data!.ch.length}>{res.data!.ch.map((c) => <Link key={c.id} to="/chapters/$id" params={{ id: c.id }}><Card className="p-3 text-sm font-semibold hover:border-primary">{c.title_hi}{c.title_en ? ` · ${c.title_en}` : ""}</Card></Link>)}</Section>
-          <Section title="नोट्स व सूत्र" n={res.data!.notes.length}>{res.data!.notes.map((n) => <Link key={n.id} to="/chapters/$id" params={{ id: n.chapter_id }}><Card className="p-3 text-sm hover:border-primary"><span className="font-semibold">{n.title}</span> <span className="text-xs text-muted-foreground">· {(n.chapters as { title_hi: string }).title_hi}</span></Card></Link>)}</Section>
+          <Section title="अध्याय" n={(res.data?.ch ?? []).length}>{(res.data?.ch ?? []).map((c) => <Link key={c.id} to="/chapters/$id" params={{ id: c.id }}><Card className="p-3 text-sm font-semibold hover:border-primary">{c.title_hi}{c.title_en ? ` · ${c.title_en}` : ""}</Card></Link>)}</Section>
+          <Section title="नोट्स व सूत्र" n={(res.data?.notes ?? []).length}>{(res.data?.notes ?? []).map((n) => <Link key={n.id} to="/chapters/$id" params={{ id: n.chapter_id }}><Card className="p-3 text-sm hover:border-primary"><span className="font-semibold">{n.title}</span> <span className="text-xs text-muted-foreground">· {(n.chapters as { title_hi: string }).title_hi}</span></Card></Link>)}</Section>
           <Section title="पिछले वर्ष के प्रश्न (PYQ)" n={pyq.length}>{pyq.map((x) => <QItem key={x.id} x={x} />)}</Section>
           <Section title="VVI प्रश्न" n={vvi.length}>{vvi.map((x) => <QItem key={x.id} x={x} />)}</Section>
           <Section title="अन्य प्रश्न" n={other.length}>{other.map((x) => <QItem key={x.id} x={x} />)}</Section>

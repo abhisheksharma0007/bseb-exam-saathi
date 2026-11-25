@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { BoardSelect } from "@/components/app/BoardSelect";
 import { Download, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,19 +18,20 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 export const Route = createFileRoute("/_authenticated/admin/questions")({ head: () => ({ meta: [{"title": "प्रश्न बैंक प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:title", "content": "प्रश्न बैंक प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Questions });
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 const PAGE = 30;
-const COLS = "id, chapter_id, subject_id, qtype, question_text, options, difficulty, medium, marks, source_type, source_reference, year, is_vvi, status, model_answer, subjects(name_hi, class_level, stream)";
+const COLS = "id, chapter_id, subject_id, qtype, question_text, options, difficulty, medium, marks, source_type, source_reference, year, is_vvi, status, model_answer, subjects!inner(name_hi, class_level, stream, board_code)";
 
 function Questions() {
   const qc = useQueryClient();
+  const [board, setBoard] = useState("BSEB");
   const [search, setSearch] = useState(""); const [status, setStatus] = useState(""); const [subject, setSubject] = useState(""); const [src, setSrc] = useState(""); const [page, setPage] = useState(0);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [edit, setEdit] = useState<Record<string, unknown> | null>(null);
   const [importing, setImporting] = useState(false);
-  const subjects = useQuery({ queryKey: ["all-subj"], queryFn: async () => (await supabase.from("subjects").select("id,name_hi,name_en,class_level,stream").order("class_level").order("sort_order")).data ?? [] });
+  const subjects = useQuery({ queryKey: ["all-subj"], queryFn: async () => (await supabase.from("subjects").select("id,name_hi,name_en,class_level,stream,board_code").order("class_level").order("sort_order")).data ?? [] });
   const q = useQuery({
-    queryKey: ["adm-q", search, status, subject, src, page],
+    queryKey: ["adm-q", board, search, status, subject, src, page],
     queryFn: async () => {
-      let r = supabase.from("questions").select(COLS, { count: "exact" }).is("deleted_at", null);
+      let r = supabase.from("questions").select(COLS, { count: "exact" }).eq("subjects.board_code", board).is("deleted_at", null);
       if (search.trim()) r = r.ilike("question_text", `%${search.trim()}%`);
       if (status) r = r.eq("status", status as never); if (subject) r = r.eq("subject_id", subject); if (src) r = r.eq("source_type", src as never);
       const { data, count, error } = await r.order("created_at", { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
@@ -51,8 +53,9 @@ function Questions() {
     <div>
       <PageHeader title="प्रश्न बैंक" action={<div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setImporting(true)}><Upload /> CSV/Excel इंपोर्ट</Button><Button size="sm" onClick={() => setEdit({ qtype: "mcq", options: ["", "", "", ""], correct_index: 0, difficulty: "medium", medium: "hindi", marks: 1, source_type: "practice", status: "draft", is_vvi: false })}><Plus /> प्रश्न</Button></div>} />
       <div className="mb-3 flex flex-wrap gap-2">
+        <BoardSelect value={board} onChange={(b) => { setBoard(b); setSubject(""); setPage(0); setPicked(new Set()); }} />
         <Input placeholder="खोजें" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} className="h-9 w-52" />
-        <select className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}><option value="">सभी विषय</option>{subjects.data?.map((s) => <option key={s.id} value={s.id}>{s.class_level} {s.stream ?? ""} · {s.name_hi}</option>)}</select>
+        <select className={sel} value={subject} onChange={(e) => setSubject(e.target.value)}><option value="">सभी विषय</option>{subjects.data?.filter((s) => s.board_code === board).map((s) => <option key={s.id} value={s.id}>{s.board_code} · {s.class_level} {s.stream ?? ""} · {s.name_hi}</option>)}</select>
         <select className={sel} value={status} onChange={(e) => setStatus(e.target.value)}><option value="">सभी स्थिति</option>{STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}</select>
         <select className={sel} value={src} onChange={(e) => setSrc(e.target.value)}><option value="">सभी स्रोत</option>{["official_pyq", "official_model", "practice", "ai_generated", "demo"].map((s) => <option key={s} value={s}>{s}</option>)}</select>
       </div>
@@ -77,7 +80,7 @@ function Questions() {
   );
 }
 
-function QuestionForm({ v, subjects, onDone }: { v: Record<string, unknown>; subjects: { id: string; name_hi: string; class_level: number; stream: string | null }[]; onDone: () => void }) {
+function QuestionForm({ v, subjects, onDone }: { v: Record<string, unknown>; subjects: { id: string; name_hi: string; class_level: number; stream: string | null; board_code: string }[]; onDone: () => void }) {
   const [f, setF] = useState<Record<string, unknown>>(v);
   const opts = (f.options as string[]) ?? ["", "", "", ""];
   const chapters = useQuery({ queryKey: ["qf-ch", f.subject_id], enabled: !!f.subject_id, queryFn: async () => (await supabase.from("chapters").select("id,title_hi").eq("subject_id", f.subject_id as string).order("sort_order")).data ?? [] });
@@ -95,7 +98,7 @@ function QuestionForm({ v, subjects, onDone }: { v: Record<string, unknown>; sub
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap gap-2">
-        <select className={sel} value={String(f.subject_id ?? "")} onChange={s("subject_id")}><option value="">विषय</option>{subjects.map((x) => <option key={x.id} value={x.id}>{x.class_level} {x.stream ?? ""} · {x.name_hi}</option>)}</select>
+        <select className={sel} value={String(f.subject_id ?? "")} onChange={s("subject_id")}><option value="">विषय</option>{subjects.map((x) => <option key={x.id} value={x.id}>{x.board_code} · {x.class_level} {x.stream ?? ""} · {x.name_hi}</option>)}</select>
         <select className={sel} value={String(f.chapter_id ?? "")} onChange={s("chapter_id")}><option value="">अध्याय (वैकल्पिक)</option>{chapters.data?.map((c) => <option key={c.id} value={c.id}>{c.title_hi}</option>)}</select>
         <select className={sel} value={String(f.qtype)} onChange={s("qtype")}><option value="mcq">MCQ</option><option value="short">लघु</option><option value="long">दीर्घ</option></select>
       </div>
@@ -121,6 +124,7 @@ function QuestionForm({ v, subjects, onDone }: { v: Record<string, unknown>; sub
 }
 
 function Importer({ onDone }: { onDone: () => void }) {
+  const [board, setBoard] = useState("BSEB");
   const [rows, setRows] = useState<Resolved[]>([]);
   const [skip, setSkip] = useState<Set<number>>(new Set());
   const [status, setStatus] = useState("draft");
@@ -140,8 +144,8 @@ function Importer({ onDone }: { onDone: () => void }) {
     if (idx.some((i) => i < 0)) return toast.error("हेडर गलत हैं — टेम्पलेट डाउनलोड करें");
     if (body.length > 5000) return toast.error("एक बार में अधिकतम 5000 पंक्तियाँ");
     const parsed = body.map((r) => Object.fromEntries(IMPORT_HEADERS.map((h, i) => [h, String(r[idx[i]] ?? "").trim()])) as ImportRow);
-    const [{ data: subjects }, { data: chapters }] = await Promise.all([supabase.from("subjects").select("id,class_level,stream,name_en"), supabase.from("chapters").select("id,subject_id,title_hi")]);
-    const res = parsed.map((r) => validateRow(r, subjects ?? [], chapters ?? []));
+    const [{ data: subjects }, { data: chapters }] = await Promise.all([supabase.from("subjects").select("id,class_level,stream,name_en,board_code").eq("board_code", board), supabase.from("chapters").select("id,subject_id,title_hi")]);
+    const res = parsed.map((r) => validateRow(r, subjects ?? [], chapters ?? [], board));
     const sids = [...new Set(res.map((r) => r.subject_id).filter(Boolean))] as string[];
     const existing = new Set<string>();
     for (const sid of sids) { const { data } = await supabase.from("questions").select("question_text").eq("subject_id", sid).is("deleted_at", null).limit(20000); (data ?? []).forEach((d) => existing.add(sid + normalizeQ(d.question_text))); }
@@ -167,6 +171,7 @@ function Importer({ onDone }: { onDone: () => void }) {
   return (
     <div className="space-y-3 text-sm">
       <div className="flex flex-wrap gap-2">
+        <BoardSelect value={board} onChange={(b) => { setBoard(b); setRows([]); setSkip(new Set()); }} />
         <Button size="sm" variant="outline" onClick={template}><Download /> टेम्पलेट</Button>
         <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-3 py-1.5 font-semibold text-primary-foreground"><Upload className="h-4 w-4" /> फ़ाइल चुनें (.csv / .xlsx)<input type="file" hidden accept=".csv,.xlsx,.xls" onChange={(e) => e.target.files?.[0] && load(e.target.files[0])} /></label>
       </div>

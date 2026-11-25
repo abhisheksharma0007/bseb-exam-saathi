@@ -34,6 +34,7 @@ function Practice() {
       let qids: string[] | null = null;
       if (mode === "bookmarks") qids = ((await supabase.from("bookmarks").select("question_id").eq("user_id", user!.id)).data ?? []).map((b) => b.question_id);
       if (mode === "wrong") qids = [...new Set(((await supabase.from("practice_answers").select("question_id").eq("user_id", user!.id).eq("is_correct", false).limit(200)).data ?? []).map((b) => b.question_id))];
+      if (subject && !ids.includes(subject)) return [];
       let r = supabase.from("questions").select(Q_COLS).eq("qtype", "mcq").in("subject_id", subject ? [subject] : ids);
       if (qids) r = r.in("id", qids.length ? qids : ["00000000-0000-0000-0000-000000000000"]);
       if (difficulty) r = r.eq("difficulty", difficulty);
@@ -71,8 +72,8 @@ function Practice() {
             <span className="rounded-full bg-leaf-soft px-3 py-1 text-sm font-bold text-leaf">{score.c}/{score.t} सही</span>
           </div>
           <div className="mt-3 space-y-3">
-            {q.isPending ? <Skeleton className="h-48 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} /> : q.data!.length === 0 ? <Empty title="कोई प्रश्न नहीं" /> :
-              q.data!.map((x, i) => <McqCard key={x.id} q={x} index={i} onAnswered={(c) => setScore((s) => ({ c: s.c + (c ? 1 : 0), t: s.t + 1 }))} />)}
+            {subjects.isPending || q.isFetching ? <Skeleton className="h-48 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} /> : !q.data?.length ? <Empty title="कोई प्रश्न नहीं" hint="इस बोर्ड और चयन के प्रश्न अभी प्रकाशित नहीं हैं।" /> :
+              q.data.map((x, i) => <McqCard key={x.id} q={x} index={i} onAnswered={(c) => setScore((s) => ({ c: s.c + (c ? 1 : 0), t: s.t + 1 }))} />)}
           </div>
           {q.data && q.data.length > 0 && <Button variant="outline" className="mt-4" onClick={() => { setScore({ c: 0, t: 0 }); q.refetch(); }}>नए प्रश्न</Button>}
         </>

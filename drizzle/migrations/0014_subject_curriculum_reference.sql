@@ -1,0 +1,2 @@
+ALTER TABLE public.subjects ADD COLUMN curriculum_url text;
+COMMENT ON COLUMN public.subjects.curriculum_url IS 'Official curriculum reference for the subject catalog; does not certify app notes, questions or stream combinations.';

@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { BoardSelect } from "@/components/app/BoardSelect";
+import { BoardManager } from "@/components/admin/BoardManager";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Route = createFileRoute("/_authenticated/admin/academic")({ head: () => ({ meta: [{"title": "कक्षा और विषय प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "विषय, अध्याय, नोट्स और सामग्री का प्रबंधन।"}, {"property": "og:title", "content": "कक्षा और विषय प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "विषय, अध्याय, नोट्स और सामग्री का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Academic });
@@ -21,17 +23,18 @@ const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 
 function Academic() {
   const qc = useQueryClient();
+  const [board, setBoard] = useState("BSEB");
   const [cls, setCls] = useState("10"); const [stream, setStream] = useState("science");
   const [subject, setSubject] = useState<string | null>(null);
   const [chapter, setChapter] = useState<string | null>(null);
-  const subjects = useQuery({ queryKey: ["adm-subj", cls, stream], queryFn: async () => { let q = supabase.from("subjects").select("*").eq("class_level", Number(cls)).order("sort_order"); q = cls === "12" ? q.eq("stream", stream) : q.is("stream", null); return (await q).data ?? []; } });
+  const subjects = useQuery({ queryKey: ["adm-subj", board, cls, stream], queryFn: async () => { let q = supabase.from("subjects").select("*").eq("board_code", board).eq("class_level", Number(cls)).order("sort_order"); q = cls === "12" ? q.eq("stream", stream) : q.is("stream", null); return (await q).data ?? []; } });
   const chapters = useQuery({ queryKey: ["adm-ch", subject], enabled: !!subject, queryFn: async () => (await supabase.from("chapters").select("*").eq("subject_id", subject!).order("sort_order")).data ?? [] });
   const sessions = useQuery({ queryKey: ["sessions"], queryFn: async () => (await supabase.from("academic_sessions").select("*").order("label")).data ?? [] });
   const inv = () => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith("adm-") });
 
   async function addSubject() {
     const hi = prompt("विषय का हिंदी नाम"); if (!hi) return; const en = prompt("English name") ?? hi;
-    const { error } = await supabase.from("subjects").insert({ class_level: Number(cls), stream: cls === "12" ? stream : null, name_hi: hi, name_en: en, sort_order: (subjects.data?.length ?? 0) + 1 });
+    const { error } = await supabase.from("subjects").insert({ board_code: board, class_level: Number(cls), stream: cls === "12" ? stream : null, name_hi: hi, name_en: en, sort_order: (subjects.data?.length ?? 0) + 1 });
     if (error) return toast.error(error.message); await audit("create_subject", "subjects", undefined, { hi }); inv();
   }
   async function move(table: "subjects" | "chapters", list: { id: string; sort_order: number }[], i: number, dir: -1 | 1) {
@@ -43,14 +46,16 @@ function Academic() {
 
   return (
     <div>
-      <PageHeader title="कक्षा, विषय और अध्याय" subtitle="केवल सत्यापित BSEB पाठ्यक्रम के अनुसार अध्याय जोड़ें।" />
+      <PageHeader title="कक्षा, विषय और अध्याय" subtitle="चुने हुए बोर्ड के सत्यापित पाठ्यक्रम और स्रोत के अनुसार सामग्री जोड़ें।" />
+      <BoardManager />
       <Card className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <span className="font-semibold">सत्र:</span>{sessions.data?.map((s) => <button key={s.id} onClick={async () => { await supabase.from("academic_sessions").update({ is_current: false }).neq("id", s.id); await supabase.from("academic_sessions").update({ is_current: true }).eq("id", s.id); qc.invalidateQueries({ queryKey: ["sessions"] }); }} className={`rounded-full border px-3 py-1 ${s.is_current ? "bg-leaf text-leaf-foreground" : ""}`}>{s.label}</button>)}
         <Button size="sm" variant="ghost" onClick={async () => { const l = prompt("नया सत्र (जैसे 2027-28)"); if (l) { await supabase.from("academic_sessions").insert({ label: l }); qc.invalidateQueries({ queryKey: ["sessions"] }); } }}><Plus /> सत्र</Button>
       </Card>
       <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
         <Card>
-          <div className="flex gap-2"><select className={sel} value={cls} onChange={(e) => { setCls(e.target.value); setSubject(null); }}><option value="10">कक्षा 10</option><option value="12">कक्षा 12</option></select>
+          <div className="mb-3"><BoardSelect value={board} onChange={(v) => { setBoard(v); setSubject(null); setChapter(null); }} /></div>
+          <div className="flex flex-wrap gap-2"><select className={sel} value={cls} onChange={(e) => { setCls(e.target.value); setSubject(null); }}><option value="10">कक्षा 10</option><option value="12">कक्षा 12</option></select>
             {cls === "12" && <select className={sel} value={stream} onChange={(e) => { setStream(e.target.value); setSubject(null); }}><option value="science">Science</option><option value="arts">Arts</option><option value="commerce">Commerce</option></select>}</div>
           <div className="mt-3 space-y-1">{subjects.data?.map((s, i) => (
             <div key={s.id} className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm ${subject === s.id ? "bg-primary-soft" : ""}`}>
@@ -107,7 +112,7 @@ function ChapterForm({ v, onDone }: { v: Record<string, unknown>; onDone: () => 
       <Textarea placeholder="परिचय / Overview (Markdown)" rows={4} value={String(f.overview ?? "")} onChange={s("overview")} />
       <Textarea placeholder="सीखने के लक्ष्य" rows={3} value={String(f.objectives ?? "")} onChange={s("objectives")} />
       <div className="flex gap-2"><Input type="number" placeholder="मिनट" value={String(f.estimated_minutes ?? 45)} onChange={s("estimated_minutes")} /><select className={sel} value={String(f.status)} onChange={s("status")}>{STATUSES.map((x) => <option key={x} value={x}>{STATUS_LABEL[x]}</option>)}</select></div>
-      <Input placeholder="स्रोत / संदर्भ (जैसे BSEB पाठ्यपुस्तक, संस्करण)" value={String(f.source_reference ?? "")} onChange={s("source_reference")} />
+      <Input placeholder="स्रोत / संदर्भ (बोर्ड / पाठ्यपुस्तक / संस्करण)" value={String(f.source_reference ?? "")} onChange={s("source_reference")} />
       <Button onClick={save}>सेव करें</Button>
     </div>
   );

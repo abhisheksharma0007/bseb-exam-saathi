@@ -16,19 +16,20 @@ const TYPE: Record<string, string> = { full: "फुल टेस्ट", subjec
 function MockTests() {
   const { profile, user } = useAuth();
   const tests = useQuery({
-    queryKey: ["tests", profile?.class_level, profile?.stream],
+    queryKey: ["tests", profile?.board_code, profile?.class_level, profile?.stream],
     enabled: !!profile?.class_level,
     queryFn: async () => {
-      let q = supabase.from("tests").select("*, subjects(name_hi), test_questions(count)").eq("class_level", profile!.class_level!).order("created_at", { ascending: false });
-      if (profile!.class_level === 12) q = q.or(`stream.is.null,stream.eq.${profile!.stream}`);
+      if (!profile?.class_level) return [];
+      let q = supabase.from("tests").select("*, subjects(name_hi), test_questions(count)").eq("board_code", profile.board_code).eq("class_level", profile.class_level).eq("status", "published").order("created_at", { ascending: false });
+      if (profile.class_level === 12) q = q.or(`stream.is.null,stream.eq.${profile.stream}`);
       const { data, error } = await q; if (error) throw error; return data;
     },
   });
   const attempts = useQuery({ queryKey: ["my-attempts", user?.id], queryFn: async () => (await supabase.from("test_attempts").select("id,test_id,score,total,submitted_at,tests(title)").eq("user_id", user!.id).not("submitted_at", "is", null).order("submitted_at", { ascending: false }).limit(10)).data ?? [] });
   return (
     <div className="space-y-6">
-      <PageHeader title="मॉक टेस्ट" subtitle="परीक्षा जैसा अनुभव — टाइमर, नेविगेशन और विस्तृत रिज़ल्ट" />
-      {tests.isPending ? <Skeleton className="h-32" /> : tests.error ? <ErrorBox error={tests.error} /> : tests.data!.length === 0 ? <Empty title="अभी कोई टेस्ट नहीं" /> : (
+      <PageHeader title="मॉक टेस्ट" subtitle={`${profile?.board_code ?? "BSEB"} · आपकी कक्षा के मॉक टेस्ट`} />
+      {tests.isPending ? <Skeleton className="h-32" /> : tests.error ? <ErrorBox error={tests.error} /> : tests.data!.length === 0 ? <Empty title="अभी कोई टेस्ट नहीं" hint="इस बोर्ड और कक्षा के सत्यापित टेस्ट अभी प्रकाशित नहीं हैं।" /> : (
         <div className="grid gap-3 md:grid-cols-2">
           {tests.data!.map((t) => (
             <Link key={t.id} to="/mock-tests/$id" params={{ id: t.id }} className="rounded-2xl border bg-card p-4 shadow-card hover:shadow-lift">

@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Profile } from "./auth";
+import { academicScope } from "./academics";
 
 export const Q_COLS = "id, chapter_id, subject_id, qtype, question_text, options, difficulty, medium, marks, source_type, source_reference, year, is_vvi, status, model_answer";
 
@@ -11,11 +12,11 @@ async function run<T>(p: PromiseLike<{ data: T | null; error: { message: string 
 }
 
 export const subjectsQuery = (p: Profile | null) => queryOptions({
-  queryKey: ["subjects", p?.class_level, p?.stream],
+  queryKey: ["subjects", academicScope(p).board, p?.class_level, p?.stream],
   enabled: !!p?.class_level,
   queryFn: () => {
     if (!p?.class_level) throw new Error("कक्षा चुनें");
-    let q = supabase.from("subjects").select("*").eq("class_level", p.class_level).eq("is_active", true).order("sort_order");
+    let q = supabase.from("subjects").select("*").eq("board_code", academicScope(p).board).eq("class_level", p.class_level).eq("is_active", true).order("sort_order");
     q = p.class_level === 12 ? q.eq("stream", p.stream ?? "science") : q.is("stream", null);
     return run(q);
   },

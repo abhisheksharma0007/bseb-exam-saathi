@@ -42,8 +42,13 @@ function Dashboard() {
     queryFn: async () => { if (!user) return []; return (await supabase.from("study_tasks").select("*").eq("user_id", user.id).eq("due_date", new Date().toISOString().slice(0, 10)).order("created_at")).data ?? []; },
   });
   const tests = useQuery({
-    queryKey: ["dash-tests", profile?.class_level],
-    queryFn: async () => { if (!profile?.class_level) return []; return (await supabase.from("tests").select("id,title,duration_minutes,starts_at").eq("class_level", profile.class_level).eq("status", "published").order("created_at", { ascending: false }).limit(3)).data ?? []; },
+    queryKey: ["dash-tests", profile?.board_code, profile?.class_level, profile?.stream],
+    queryFn: async () => {
+      if (!profile?.class_level) return [];
+      let q = supabase.from("tests").select("id,title,duration_minutes,starts_at").eq("board_code", profile.board_code).eq("class_level", profile.class_level).eq("status", "published");
+      if (profile.class_level === 12) q = q.or(`stream.is.null,stream.eq.${profile.stream}`);
+      return (await q.order("created_at", { ascending: false }).limit(3)).data ?? [];
+    },
     enabled: !!profile?.class_level,
   });
   const ann = useQuery({
@@ -51,10 +56,10 @@ function Dashboard() {
     queryFn: async () => (await supabase.from("announcements").select("id,title,publish_at,is_official").order("publish_at", { ascending: false }).limit(3)).data ?? [],
   });
 
-  const done = new Set((progress.data?.chapters ?? []).filter((c) => c.completed).map((c) => c.chapter_id));
+  const done = new Set((progress.data?.chapters ?? []).filter((c) => c.completed && subjectIds.includes(c.chapters?.subject_id ?? "")).map((c) => c.chapter_id));
   const totalCh = chapters.data?.length ?? 0;
   const pct = totalCh ? Math.round((done.size / totalCh) * 100) : 0;
-  const answers = progress.data?.answers ?? [];
+  const answers = (progress.data?.answers ?? []).filter((a) => subjectIds.includes(a.subject_id ?? ""));
   const byChapter = new Map<string, { c: number; t: number }>();
   const bySubject = new Map<string, { c: number; t: number }>();
   for (const a of answers) {
@@ -63,15 +68,17 @@ function Dashboard() {
   }
   const weak = (chapters.data ?? []).filter((c) => { const v = byChapter.get(c.id); return v && v.t >= 3 && v.c / v.t < 0.6; }).slice(0, 3);
   const next = (chapters.data ?? []).find((c) => !done.has(c.id));
-  const recent = (progress.data?.chapters ?? []).slice(0, 3);
+  const recent = (progress.data?.chapters ?? []).filter((c) => subjectIds.includes(c.chapters?.subject_id ?? "")).slice(0, 3);
   const todayCount = answers.filter((a) => a.created_at.slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
 
   return (
     <div className="student-dashboard space-y-6">
       <section className="dashboard-hero flex flex-wrap items-center justify-between gap-4">
-        <div><p className="text-sm text-muted-foreground">नमस्ते, {profile?.full_name || "छात्र"}</p><h1 className="mt-1 text-2xl font-bold text-navy md:text-3xl">आज की तैयारी शुरू करें</h1><p className="mt-1 text-sm text-muted-foreground">{classLabel(profile?.class_level, profile?.stream)} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम · {profile?.session_label ?? "—"}</p></div>
+        <div><p className="text-sm text-muted-foreground">नमस्ते, {profile?.full_name || "छात्र"}</p><h1 className="mt-1 text-2xl font-bold text-navy md:text-3xl">आज की तैयारी शुरू करें</h1><p className="mt-1 text-sm text-muted-foreground">{profile?.board_code ?? "BSEB"} · {classLabel(profile?.class_level, profile?.stream)} · {profile?.medium === "english" ? "English" : "हिंदी"} माध्यम · {profile?.session_label ?? "—"}</p></div>
         <Button asChild variant="ghost" className="hidden sm:inline-flex"><Link to="/study-planner"><CalendarCheck /> मेरा स्टडी प्लान</Link></Button>
       </section>
+      <Button asChild variant="outline" size="sm"><Link to="/profile">{profile?.board_code ?? "BSEB"} · बोर्ड / कक्षा बदलें <ArrowRight /></Link></Button>
+      {!subjects.isPending && subjects.data?.length === 0 && <p className="border-l-4 border-saffron bg-saffron-soft px-4 py-3 text-sm text-saffron-foreground">{profile?.board_code} के इस चयन के लिए विषय और सत्यापित सामग्री अभी प्रकाशित नहीं हैं। AI Teacher से सामान्य पढ़ाई के सवाल पूछ सकते हैं।</p>}
       <section className="grid grid-cols-3 gap-2 sm:gap-4">
         <Stat icon={<Target className="h-5 w-5 text-primary" />} label="अध्याय पूरे" value={`${pct}%`} />
         <Stat icon={<Flame className="h-5 w-5 text-saffron" />} label="स्टडी स्ट्रीक" value={`${profile?.current_streak ?? 0} दिन`} />

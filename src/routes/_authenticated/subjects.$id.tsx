@@ -22,10 +22,10 @@ function Subject() {
   const done = useQuery({ queryKey: ["done", user?.id], queryFn: async () => new Set(((await supabase.from("chapter_progress").select("chapter_id").eq("user_id", user!.id).eq("completed", true)).data ?? []).map((r) => r.chapter_id)) });
   return (
     <div>
-      {subject.data && (() => { const ic = subjectIcon(subject.data.name_en, subject.data.name_hi); return <div className={`subject-hero ${ic.tile}`}><img src={ic.src} alt="" width={160} height={160} className="h-20 w-20 object-contain" /><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide opacity-70">विषय</p><h1 className="text-2xl font-bold">{subject.data.name_hi}</h1><p className="text-sm opacity-75">{subject.data.name_en} · {chapters.data?.length ?? 0} अध्याय</p></div><Button asChild size="sm"><Link to="/practice" search={{ subject: id }}>अभ्यास करें</Link></Button></div>; })()}
+      {subject.data && (() => { const ic = subjectIcon(subject.data.name_en, subject.data.name_hi); return <div className={`subject-hero ${ic.tile}`}><img src={ic.src} alt="" width={160} height={160} className="h-20 w-20 object-contain" /><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide opacity-70">विषय</p><h1 className="text-2xl font-bold">{subject.data.name_hi}</h1><p className="text-sm opacity-75">{subject.data.board_code} · {subject.data.name_en} · {chapters.data?.length ?? 0} अध्याय</p></div><Button asChild size="sm"><Link to="/practice" search={{ subject: id }}>अभ्यास करें</Link></Button></div>; })()}
       {!subject.data && <PageHeader title="…" />}
       {chapters.isPending ? <Skeleton className="h-40 rounded-2xl" /> : chapters.error ? <ErrorBox error={chapters.error} />
-        : chapters.data!.length === 0 ? <Empty title="अभी अध्याय नहीं जोड़े गए" hint="सत्यापित BSEB पाठ्यक्रम के अनुसार अध्याय जल्द जोड़े जाएँगे।" />
+        : chapters.data!.length === 0 ? <Empty title="अभी अध्याय नहीं जोड़े गए" hint="इस बोर्ड के सत्यापित पाठ्यक्रम के अध्याय अभी प्रकाशित नहीं हैं।" />
         : (
           <ol className="space-y-2">
             {chapters.data!.map((c, i) => (

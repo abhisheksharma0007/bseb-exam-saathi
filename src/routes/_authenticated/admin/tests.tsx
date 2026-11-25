@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { BoardSelect } from "@/components/app/BoardSelect";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,10 +23,10 @@ function Tests() {
   const tests = useQuery({ queryKey: ["adm-tests"], queryFn: async () => (await supabase.from("tests").select("*, subjects(name_hi), test_questions(count)").order("created_at", { ascending: false })).data ?? [] });
   return (
     <div>
-      <PageHeader title="मॉक टेस्ट बिल्डर" action={<Button size="sm" onClick={() => setEdit({ title: "", class_level: 10, test_type: "subject", duration_minutes: 30, marks_per_question: 1, negative_marks: 0, max_attempts: 3, status: "draft" })}><Plus /> नया टेस्ट</Button>} />
+      <PageHeader title="मॉक टेस्ट बिल्डर" action={<Button size="sm" onClick={() => setEdit({ board_code: "BSEB", title: "", class_level: 10, test_type: "subject", duration_minutes: 30, marks_per_question: 1, negative_marks: 0, max_attempts: 3, status: "draft" })}><Plus /> नया टेस्ट</Button>} />
       <div className="space-y-2">{tests.data?.map((t) => (
         <Card key={t.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
-          <div className="flex-1"><p className="font-bold">{t.title}</p><p className="text-xs text-muted-foreground">कक्षा {t.class_level} {t.stream ?? ""} · {(t.subjects as { name_hi: string } | null)?.name_hi ?? "मिक्स"} · {t.test_type} · {t.duration_minutes} मिनट · {(t.test_questions as unknown as { count: number }[])[0]?.count ?? 0} प्रश्न</p></div>
+          <div className="flex-1"><p className="font-bold">{t.title}</p><p className="text-xs text-muted-foreground">{t.board_code} · कक्षा {t.class_level} {t.stream ?? ""} · {(t.subjects as { name_hi: string } | null)?.name_hi ?? "मिक्स"} · {t.test_type} · {t.duration_minutes} मिनट · {(t.test_questions as unknown as { count: number }[])[0]?.count ?? 0} प्रश्न</p></div>
           <span className="rounded-full bg-muted px-2 text-[11px]">{STATUS_LABEL[t.status]}</span>
           <Button size="sm" variant="ghost" onClick={() => setResults(t.id)}>रिज़ल्ट</Button>
           <Button size="sm" variant="outline" onClick={() => setEdit(t)}>बदलें</Button>
@@ -50,7 +51,7 @@ function TestResults({ id }: { id: string }) {
 function TestForm({ v, onDone }: { v: Record<string, unknown>; onDone: () => void }) {
   const [f, setF] = useState<Record<string, unknown>>(v);
   const [chosen, setChosen] = useState<Set<string> | null>(null);
-  const subjects = useQuery({ queryKey: ["tf-subj", f.class_level, f.stream], queryFn: async () => { let q = supabase.from("subjects").select("id,name_hi").eq("class_level", Number(f.class_level)); q = Number(f.class_level) === 12 ? q.eq("stream", String(f.stream ?? "science")) : q.is("stream", null); return (await q).data ?? []; } });
+  const subjects = useQuery({ queryKey: ["tf-subj", f.board_code, f.class_level, f.stream], queryFn: async () => { let q = supabase.from("subjects").select("id,name_hi").eq("board_code", String(f.board_code ?? "BSEB")).eq("class_level", Number(f.class_level)); q = Number(f.class_level) === 12 ? q.eq("stream", String(f.stream ?? "science")) : q.is("stream", null); return (await q).data ?? []; } });
   const chapters = useQuery({ queryKey: ["tf-ch", f.subject_id], enabled: !!f.subject_id, queryFn: async () => (await supabase.from("chapters").select("id,title_hi").eq("subject_id", f.subject_id as string)).data ?? [] });
   const [chapterFilter, setChapterFilter] = useState("");
   const pool = useQuery({ queryKey: ["tf-pool", f.subject_id, chapterFilter], enabled: !!f.subject_id, queryFn: async () => { let q = supabase.from("questions").select("id,question_text,difficulty,status,chapter_id").eq("subject_id", f.subject_id as string).eq("qtype", "mcq").is("deleted_at", null); if (chapterFilter) q = q.eq("chapter_id", chapterFilter); return (await q.limit(500)).data ?? []; } });
@@ -59,7 +60,7 @@ function TestForm({ v, onDone }: { v: Record<string, unknown>; onDone: () => voi
   const s = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   async function save() {
     if (!String(f.title ?? "").trim()) return toast.error("शीर्षक ज़रूरी");
-    const row = { title: String(f.title), description: (f.description as string) || null, class_level: Number(f.class_level), stream: Number(f.class_level) === 12 ? String(f.stream ?? "science") : null, subject_id: (f.subject_id as string) || null, test_type: String(f.test_type), duration_minutes: Number(f.duration_minutes) || 30, marks_per_question: Number(f.marks_per_question) || 1, negative_marks: Number(f.negative_marks) || 0, max_attempts: Number(f.max_attempts) || 1, starts_at: (f.starts_at as string) ? new Date(f.starts_at as string).toISOString() : null, status: f.status as never };
+    const row = { board_code: String(f.board_code ?? "BSEB"), title: String(f.title), description: (f.description as string) || null, class_level: Number(f.class_level), stream: Number(f.class_level) === 12 ? String(f.stream ?? "science") : null, subject_id: (f.subject_id as string) || null, test_type: String(f.test_type), duration_minutes: Number(f.duration_minutes) || 30, marks_per_question: Number(f.marks_per_question) || 1, negative_marks: Number(f.negative_marks) || 0, max_attempts: Number(f.max_attempts) || 1, starts_at: (f.starts_at as string) ? new Date(f.starts_at as string).toISOString() : null, status: f.status as never };
     const { data, error } = f.id ? await supabase.from("tests").update(row).eq("id", f.id as string).select("id").single() : await supabase.from("tests").insert(row).select("id").single();
     if (error) return toast.error(error.message);
     await supabase.from("test_questions").delete().eq("test_id", data.id);
@@ -68,6 +69,7 @@ function TestForm({ v, onDone }: { v: Record<string, unknown>; onDone: () => voi
   }
   return (
     <div className="space-y-3 text-sm">
+      <BoardSelect value={String(f.board_code ?? "BSEB")} onChange={(board_code) => { setF({ ...f, board_code, subject_id: null }); setChosen(new Set()); setChapterFilter(""); }} />
       <Input placeholder="टेस्ट का नाम" value={String(f.title ?? "")} onChange={s("title")} />
       <Input placeholder="विवरण" value={String(f.description ?? "")} onChange={s("description")} />
       <div className="flex flex-wrap gap-2">

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { subjectsQuery } from "@/lib/queries";
 import { questionsByIds } from "@/lib/learning";
 import { McqCard } from "@/components/app/McqCard";
 import { Card, Empty, PageHeader } from "@/components/app/ui";
@@ -13,9 +14,13 @@ export const Route = createFileRoute("/_authenticated/revision")({
 });
 
 function Revision() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const subjects = useQuery(subjectsQuery(profile));
   const today = new Date().toISOString().slice(0, 10);
-  const items = useQuery({ queryKey: ["revision", user?.id], queryFn: async () => (await supabase.from("revision_items").select("*").eq("user_id", user!.id).order("due_at").limit(500)).data ?? [] });
+  const items = useQuery({ queryKey: ["revision", user?.id, profile?.board_code, profile?.class_level, profile?.stream], enabled: !!subjects.data, queryFn: async () => {
+    if (!user || !subjects.data?.length) return [];
+    return (await supabase.from("revision_items").select("*, questions!inner(subject_id)").eq("user_id", user.id).in("questions.subject_id", subjects.data.map((s) => s.id)).order("due_at").limit(500)).data ?? [];
+  } });
   const settings = useQuery({ queryKey: ["rev-settings"], queryFn: async () => (await supabase.from("app_settings").select("value").eq("key", "revision").maybeSingle()).data?.value as { intervals?: number[] } | undefined });
   const due = (items.data ?? []).filter((i) => i.due_at <= today);
   const upcoming = (items.data ?? []).filter((i) => i.due_at > today);

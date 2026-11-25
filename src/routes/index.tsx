@@ -13,10 +13,10 @@ import sSan from "@/assets/icons/sub-sanskrit.webp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bihar Board Exam Saathi — मैट्रिक और इंटर की स्मार्ट तैयारी" },
-      { name: "description", content: "BSEB कक्षा 10 और 12 (Science, Arts, Commerce) के लिए अध्याय-वार नोट्स, MCQ, PYQ, मॉक टेस्ट, Exam Mentor और हिंदी में AI Teacher।" },
+      { title: "Bihar Board Exam Saathi — CBSE और BSEB 10वीं–12वीं की तैयारी" },
+      { name: "description", content: "CBSE, BSEB और अन्य बोर्ड की कक्षा 10 और 12 (Science, Arts, Commerce) के लिए अध्याय-वार नोट्स, MCQ, PYQ, मॉक टेस्ट, Exam Mentor और हिंदी में AI Teacher।" },
       { property: "og:title", content: "Bihar Board Exam Saathi — पढ़ो स्मार्ट, बोर्ड में स्कोर करो" },
-      { property: "og:description", content: "बिहार बोर्ड छात्रों के लिए हिंदी-प्रथम परीक्षा तैयारी ऐप — AI Teacher, MCQ, PYQ और मॉक टेस्ट।" },
+      { property: "og:description", content: "भारत के बोर्ड छात्रों के लिए हिंदी-प्रथम परीक्षा तैयारी ऐप — AI Teacher, MCQ, PYQ और मॉक टेस्ट।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,14 +36,14 @@ const features = [
 ];
 
 const steps = [
-  ["01", "कक्षा चुनो", "कक्षा 10 या 12, स्ट्रीम और माध्यम — बस एक बार।"],
+  ["01", "बोर्ड और कक्षा चुनो", "अपना बोर्ड, कक्षा 10 या 12, स्ट्रीम और माध्यम।"],
   ["02", "रोज़ अभ्यास करो", "नोट्स पढ़ो, MCQ लगाओ, स्ट्रीक बनाओ।"],
   ["03", "कमज़ोरी सुधारो", "Mentor और रिविज़न सिस्टम गलतियों को दोहराता है।"],
   ["04", "बोर्ड में स्कोर करो", "मॉक टेस्ट से तैयारी परखो, आत्मविश्वास से परीक्षा दो।"],
 ];
 
 const faqs = [
-  ["क्या यह बिहार बोर्ड की आधिकारिक वेबसाइट है?", "नहीं। Bihar Board Exam Saathi एक स्वतंत्र तैयारी मंच है, BSEB या किसी सरकारी संस्था से संबद्ध नहीं है। आधिकारिक सूचना के लिए हमेशा BSEB की वेबसाइट देखें।"],
+  ["क्या यह किसी बोर्ड की आधिकारिक वेबसाइट है?", "नहीं। Bihar Board Exam Saathi एक स्वतंत्र तैयारी मंच है, CBSE, BSEB, किसी अन्य बोर्ड या सरकारी संस्था से संबद्ध नहीं है। आधिकारिक सूचना के लिए अपने बोर्ड की वेबसाइट देखें।"],
   ["क्या यह मुफ़्त है?", "हाँ, फ्री प्लान में नोट्स, अभ्यास और रोज़ सीमित AI सवाल मिलते हैं। अतिरिक्त सुविधाओं के लिए प्लान पेज देखें।"],
   ["AI से बने प्रश्न कैसे पहचानें?", "हर प्रश्न पर स्रोत का लेबल होता है। अभ्यास या AI प्रश्नों को कभी आधिकारिक नहीं बताया जाता।"],
   ["क्या हिंदी माध्यम में पढ़ सकते हैं?", "बिल्कुल — पूरा ऐप हिंदी-प्रथम है, English माध्यम भी उपलब्ध है।"],
@@ -58,18 +58,18 @@ function Home() {
         <div className="hx-ticker" aria-hidden>
           <div className="hx-ticker-track">
             {Array.from({ length: 2 }).map((_, k) => (
-              <span key={k}>कक्षा 10 · 12 Science · 12 Arts · 12 Commerce · नोट्स · MCQ · PYQ · VVI · मॉक टेस्ट · AI Teacher · Exam Mentor · हिंदी + English ·&nbsp;</span>
+              <span key={k}>CBSE · BSEB · कक्षा 10 · 12 Science · 12 Arts · 12 Commerce · नोट्स · MCQ · PYQ · VVI · मॉक टेस्ट · AI Teacher · Exam Mentor · हिंदी + English ·&nbsp;</span>
             ))}
           </div>
         </div>
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-8 md:grid-cols-[1.15fr_1fr] md:pt-14">
           <div>
-            <span className="hx-stamp">BSEB · मैट्रिक &amp; इंटर</span>
+            <span className="hx-stamp">CBSE + BSEB · कक्षा 10 &amp; 12</span>
             <h1 className="hx-title mt-5">
               रट्टा नहीं,<br />
               <span className="hx-under">सही तैयारी</span>
               <svg viewBox="0 0 300 20" className="hx-scribble" aria-hidden><path d="M4 14 C 70 2, 150 2, 296 10" /></svg>
-              <span className="hx-title-sm">बिहार बोर्ड के लिए।</span>
+              <span className="hx-title-sm">आपके बोर्ड के लिए।</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
               अध्याय-वार नोट्स, असली PYQ, मॉक टेस्ट और आपका अपना <b className="text-navy">AI Teacher</b> — जो आपकी गलतियों से सीखकर बताता है कि आज क्या पढ़ना है।
@@ -117,6 +117,13 @@ function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl border-b px-4 py-8">
+        <p className="lp-kicker">अपना बोर्ड चुनें</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {["CBSE", "BSEB", "CISCE", "NIOS", "State Boards"].map((b) => <Button key={b} asChild variant="outline" size="lg"><Link to="/register">{b} <ArrowRight className="h-4 w-4" /></Link></Button>)}
+        </div>
+        <p className="mt-4 text-sm text-muted-foreground">सामग्री की उपलब्धता बोर्ड और कक्षा के अनुसार अलग है। केवल प्रकाशित, स्रोत-लेबल वाली सामग्री दिखाई जाती है।</p>
+      </section>
       {/* SUBJECT MARQUEE */}
       <section className="overflow-hidden py-8">
         <div className="lp-marquee">
@@ -130,7 +137,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <p className="lp-kicker">क्या-क्या मिलेगा</p>
         <h2 className="lp-h2">एक ऐप। <span className="text-saffron">पूरी तैयारी।</span></h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">कोई जेनेरिक कोर्स नहीं — आपकी कक्षा, स्ट्रीम और माध्यम के हिसाब से, सिर्फ़ आपके काम की चीज़ें।</p>
+        <p className="mt-3 max-w-2xl text-muted-foreground">कोई जेनेरिक कोर्स नहीं — आपके बोर्ड, कक्षा, स्ट्रीम और माध्यम के हिसाब से, सिर्फ़ आपके काम की चीज़ें।</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <article key={f.t} className={`lp-feature ${f.big ? "lp-feature-big sm:col-span-2 lg:row-span-2 lg:col-span-1" : ""}`} data-c={i % 6}>

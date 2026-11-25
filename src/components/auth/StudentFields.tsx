@@ -1,8 +1,12 @@
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { academicPrefsError, boardsQuery, type AcademicPrefs } from "@/lib/academics";
+import { ICONS3D } from "@/lib/icons3d";
 
-export type StudentPrefs = { class_level: string; stream: string; medium: string; session_label: string };
+export type StudentPrefs = AcademicPrefs;
 
 const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
   <Button type="button" variant="outline" onClick={onClick} aria-pressed={active}
@@ -12,13 +16,29 @@ const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => v
 );
 
 export function StudentFields({ v, set }: { v: StudentPrefs; set: (p: StudentPrefs) => void }) {
+  const boards = useQuery(boardsQuery);
+  const sessions = useQuery({ queryKey: ["student-sessions"], queryFn: async () => {
+    const { data, error } = await supabase.from("academic_sessions").select("label").order("label", { ascending: false });
+    if (error) throw error;
+    return data.map((s) => s.label);
+  } });
+  const sessionOptions = [...new Set([...(sessions.data ?? []), ...(v.session_label ? [v.session_label] : [])])];
   return (
     <div className="space-y-4">
+      <div className="border-b pb-4">
+        <div className="mb-3 flex items-center gap-3"><img src={ICONS3D.study} alt="" width={44} height={44} /><div><p className="font-bold text-navy">आपका बोर्ड, आपकी तैयारी</p><p className="text-xs text-muted-foreground">कक्षा 10 और 12 · भारत</p></div></div>
+        <Label htmlFor="student-board">शिक्षा बोर्ड</Label>
+        <select id="student-board" aria-label="शिक्षा बोर्ड" value={v.board_code} disabled={boards.isPending} onChange={(e) => set({ ...v, board_code: e.target.value })} className="mt-2 h-12 w-full rounded-md border bg-card px-3 text-sm font-semibold">
+          <option value="">{boards.isPending ? "बोर्ड लोड हो रहे हैं…" : "अपना बोर्ड चुनें"}</option>
+          {boards.data?.map((b) => <option key={b.code} value={b.code}>{b.name_hi} · {b.region}</option>)}
+        </select>
+        {boards.isError && <p className="mt-2 text-sm text-destructive">बोर्ड नहीं मिले। <Button type="button" variant="link" size="sm" onClick={() => boards.refetch()}>फिर कोशिश करें</Button></p>}
+      </div>
       <div>
         <Label>कक्षा</Label>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          <Chip active={v.class_level === "10"} onClick={() => set({ ...v, class_level: "10", stream: "" })}>कक्षा 10 (मैट्रिक)</Chip>
-          <Chip active={v.class_level === "12"} onClick={() => set({ ...v, class_level: "12" })}>कक्षा 12 (इंटर)</Chip>
+          <Chip active={v.class_level === "10"} onClick={() => set({ ...v, class_level: "10", stream: "" })}>कक्षा 10</Chip>
+          <Chip active={v.class_level === "12"} onClick={() => set({ ...v, class_level: "12" })}>कक्षा 12</Chip>
         </div>
       </div>
       {v.class_level === "12" && (
@@ -41,16 +61,13 @@ export function StudentFields({ v, set }: { v: StudentPrefs; set: (p: StudentPre
       <div>
         <Label>सत्र</Label>
         <div className="mt-2 grid grid-cols-2 gap-2">
-          {["2025-26", "2026-27"].map((s) => <Chip key={s} active={v.session_label === s} onClick={() => set({ ...v, session_label: s })}>{s}</Chip>)}
+          {sessionOptions.map((s) => <Chip key={s} active={v.session_label === s} onClick={() => set({ ...v, session_label: s })}>{s}</Chip>)}
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">बोर्ड: बिहार विद्यालय परीक्षा समिति (BSEB)</p>
     </div>
   );
 }
 
 export function prefsError(v: StudentPrefs) {
-  if (!v.class_level) return "कक्षा चुनें";
-  if (v.class_level === "12" && !v.stream) return "स्ट्रीम चुनें";
-  return null;
+  return academicPrefsError(v);
 }

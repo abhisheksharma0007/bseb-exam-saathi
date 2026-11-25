@@ -455,6 +455,33 @@ export type Database = {
         }
         Relationships: []
       }
+      education_boards: {
+        Row: {
+          code: string
+          is_active: boolean
+          name_en: string
+          name_hi: string
+          region: string
+          sort_order: number
+        }
+        Insert: {
+          code: string
+          is_active?: boolean
+          name_en: string
+          name_hi: string
+          region?: string
+          sort_order?: number
+        }
+        Update: {
+          code?: string
+          is_active?: boolean
+          name_en?: string
+          name_hi?: string
+          region?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       flashcards: {
         Row: {
           back: string
@@ -704,6 +731,7 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          board_code: string
           class_level: number | null
           created_at: string
           current_streak: number
@@ -724,6 +752,7 @@ export type Database = {
         }
         Insert: {
           avatar_url?: string | null
+          board_code?: string
           class_level?: number | null
           created_at?: string
           current_streak?: number
@@ -744,6 +773,7 @@ export type Database = {
         }
         Update: {
           avatar_url?: string | null
+          board_code?: string
           class_level?: number | null
           created_at?: string
           current_streak?: number
@@ -762,7 +792,15 @@ export type Database = {
           updated_at?: string
           xp?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_board_code_fkey"
+            columns: ["board_code"]
+            isOneToOne: false
+            referencedRelation: "education_boards"
+            referencedColumns: ["code"]
+          },
+        ]
       }
       question_reports: {
         Row: {
@@ -990,8 +1028,10 @@ export type Database = {
       }
       subjects: {
         Row: {
+          board_code: string
           class_level: number
           created_at: string
+          curriculum_url: string | null
           icon: string | null
           id: string
           is_active: boolean
@@ -1002,8 +1042,10 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          board_code?: string
           class_level: number
           created_at?: string
+          curriculum_url?: string | null
           icon?: string | null
           id?: string
           is_active?: boolean
@@ -1014,8 +1056,10 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          board_code?: string
           class_level?: number
           created_at?: string
+          curriculum_url?: string | null
           icon?: string | null
           id?: string
           is_active?: boolean
@@ -1025,7 +1069,15 @@ export type Database = {
           stream?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "subjects_board_code_fkey"
+            columns: ["board_code"]
+            isOneToOne: false
+            referencedRelation: "education_boards"
+            referencedColumns: ["code"]
+          },
+        ]
       }
       subscriptions: {
         Row: {
@@ -1225,6 +1277,7 @@ export type Database = {
       }
       tests: {
         Row: {
+          board_code: string
           class_level: number
           created_at: string
           description: string | null
@@ -1243,6 +1296,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          board_code?: string
           class_level: number
           created_at?: string
           description?: string | null
@@ -1261,6 +1315,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          board_code?: string
           class_level?: number
           created_at?: string
           description?: string | null
@@ -1279,6 +1334,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "tests_board_code_fkey"
+            columns: ["board_code"]
+            isOneToOne: false
+            referencedRelation: "education_boards"
+            referencedColumns: ["code"]
+          },
           {
             foreignKeyName: "tests_subject_id_fkey"
             columns: ["subject_id"]

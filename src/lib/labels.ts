@@ -8,7 +8,7 @@ export const SOURCE_LABEL: Record<string, { label: string; tone: string }> = {
   demo: { label: "डेमो", tone: "bg-muted text-muted-foreground" },
 };
 export const DISCLAIMER =
-  "Independent study app — not affiliated with or endorsed by Bihar School Examination Board (BSEB) or any government body.";
-export const DISCLAIMER_HI = "यह बिहार बोर्ड परीक्षा तैयारी के लिए एक स्वतंत्र शैक्षिक मंच है। यह बिहार विद्यालय परीक्षा समिति या बिहार सरकार से संबद्ध, समर्थित या आधिकारिक रूप से जुड़ा नहीं है।";
+  "Independent study app — not affiliated with or endorsed by BSEB, CBSE, any other education board or government body.";
+export const DISCLAIMER_HI = "यह बोर्ड परीक्षा तैयारी के लिए एक स्वतंत्र शैक्षिक मंच है। यह BSEB, CBSE, किसी अन्य शिक्षा बोर्ड या सरकारी संस्था से संबद्ध, समर्थित या आधिकारिक रूप से जुड़ा नहीं है।";
 export const classLabel = (c?: number | null, s?: string | null) =>
   c ? `कक्षा ${c}${s ? " · " + (STREAM_LABEL[s] ?? s) : ""}` : "कक्षा चुनें";

@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/register")({
   head: () => ({ meta: [
-    { title: "रजिस्टर करें — Bihar Board Exam Saathi" }, { name: "description", content: "BSEB कक्षा 10 या 12 के लिए मुफ़्त अकाउंट बनाएँ।" },
+    { title: "रजिस्टर करें — Bihar Board Exam Saathi" }, { name: "description", content: "CBSE, BSEB और अन्य बोर्ड की कक्षा 10 या 12 के लिए अकाउंट बनाएँ।" },
     { property: "og:title", content: "रजिस्टर करें — Bihar Board Exam Saathi" }, { property: "og:description", content: "मुफ़्त में तैयारी शुरू करें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
@@ -28,7 +28,7 @@ const schema = z.object({
 
 function Register() {
   const [f, setF] = useState({ full_name: "", email: "", mobile: "", password: "" });
-  const [p, setP] = useState<StudentPrefs>({ class_level: "", stream: "", medium: "hindi", session_label: "2026-27" });
+  const [p, setP] = useState<StudentPrefs>({ board_code: "", class_level: "", stream: "", medium: "hindi", session_label: "2026-27" });
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -59,7 +59,7 @@ function Register() {
   );
 
   return (
-    <AuthCard title="अकाउंट बनाएँ" subtitle="बिहार बोर्ड की तैयारी, आपके हिसाब से">
+    <AuthCard title="अकाउंट बनाएँ" subtitle="आपके बोर्ड की तैयारी, आपके हिसाब से">
       <GoogleButton />
       <div className="my-4 text-center text-xs text-muted-foreground">या ईमेल से</div>
       <form onSubmit={submit} className="space-y-4">
