@@ -11,11 +11,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Search } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { selectedScopeIds } from "@/lib/resources";
 
 const PAGE = 10;
 type Filter = { vvi?: boolean; sourceTypes?: string[]; };
 
 export function QuestionBrowser({ filter }: { filter: Filter }) {
+  const { profile } = useAuth();
+  return <ScopedQuestionBrowser key={`${profile?.board_code}:${profile?.class_level}:${profile?.stream}`} filter={filter} />;
+}
+
+function ScopedQuestionBrowser({ filter }: { filter: Filter }) {
   const { profile } = useAuth();
   const subjects = useQuery(subjectsQuery(profile));
   const [subject, setSubject] = useState("");
@@ -24,11 +30,12 @@ export function QuestionBrowser({ filter }: { filter: Filter }) {
   const [marks, setMarks] = useState("");
   const [page, setPage] = useState(0);
   const ids = subjects.data?.map((s) => s.id) ?? [];
+  const selectedIds = selectedScopeIds(ids, subject);
   const q = useQuery({
     queryKey: ["qbrowse", filter, subject, qtype, search, marks, page, ids.join()],
-    enabled: ids.length > 0,
+    enabled: selectedIds.length > 0,
     queryFn: async () => {
-      let r = supabase.from("questions").select(Q_COLS, { count: "exact" }).in("subject_id", subject ? [subject] : ids);
+      let r = supabase.from("questions").select(Q_COLS, { count: "exact" }).in("subject_id", selectedIds);
       if (filter.vvi) r = r.eq("is_vvi", true);
       if (filter.sourceTypes) r = r.in("source_type", filter.sourceTypes as never);
       if (qtype) r = r.eq("qtype", qtype);
@@ -52,7 +59,7 @@ export function QuestionBrowser({ filter }: { filter: Filter }) {
         </div>
         {q.data && <p className="text-xs text-muted-foreground">{q.data.count} प्रश्न मिले</p>}
       </div>
-      {q.isPending || subjects.isPending ? <Skeleton className="h-40 rounded-2xl" /> : q.error ? <ErrorBox error={q.error} />
+      {subjects.isPending || (selectedIds.length > 0 && q.isPending) ? <Skeleton className="h-40 rounded-2xl" /> : q.error || subjects.error ? <ErrorBox error={q.error ?? subjects.error} />
         : rows.length === 0 ? <Empty title="कोई प्रश्न नहीं मिला" hint="सत्यापित प्रश्न जुड़ते ही यहाँ दिखेंगे।" />
         : <div className="space-y-3">{rows.map((r, i) => r.qtype === "mcq" ? <McqCard key={r.id} q={r} index={page * PAGE + i} /> : <SubjectiveCard key={r.id} q={r} />)}</div>}
       {q.data && q.data.count > PAGE && (

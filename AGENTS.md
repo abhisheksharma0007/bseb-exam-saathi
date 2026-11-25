@@ -50,3 +50,6 @@ use the editor.
 - Native clients use the bearer-verified /api/public/mobile/ai-teacher endpoint, sharing the website teacher handler without purchase CTAs. Why: external native requests cannot rely on website viewer cookies.
 
 - Academic board choices live in education_boards; profile, subject and test board_code scope selection, while chapters/questions/notes inherit their subject board. Preserve legacy BSEB data, validate test/question board consistency in SQL and never copy syllabus between boards. Why: expansion must not mix curricula or invent content.
+- Source-linked materials live in academic_resources with board/class/subject/session scope, original publisher attribution and staff-only editing; link publisher files instead of rehosting them. Why: students need usable material while admins can replace sources without copying private creator content.
+- Keep the publisher URL verification manifest separate from the live resource catalog; student screens read only the editable database catalog. Why: audit provenance survives edits without stale duplicate materials appearing in the app.
+- Adaptive selection intersects requested subjects with the authenticated profile in SQL and derives difficulty only from that academic scope. Why: caller-supplied IDs and old-board history must not mix curricula.

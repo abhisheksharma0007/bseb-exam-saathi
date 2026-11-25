@@ -33,6 +33,7 @@ import { Route as AuthenticatedMistakesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedPyqRouteImport } from './routes/_authenticated/pyq'
+import { Route as AuthenticatedResourcesRouteImport } from './routes/_authenticated/resources'
 import { Route as AuthenticatedRevisionRouteImport } from './routes/_authenticated/revision'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedStudyRouteImport } from './routes/_authenticated/study'
@@ -50,6 +51,7 @@ import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminInsightsRouteImport } from './routes/_authenticated/admin/insights'
 import { Route as AuthenticatedAdminPlansRouteImport } from './routes/_authenticated/admin/plans'
 import { Route as AuthenticatedAdminQuestionsRouteImport } from './routes/_authenticated/admin/questions'
+import { Route as AuthenticatedAdminResourcesRouteImport } from './routes/_authenticated/admin/resources'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
 import { Route as AuthenticatedAdminStudentsRouteImport } from './routes/_authenticated/admin/students'
 import { Route as AuthenticatedAdminSupportRouteImport } from './routes/_authenticated/admin/support'
@@ -187,6 +189,11 @@ const AuthenticatedPyqRoute = AuthenticatedPyqRouteImport.update({
   path: '/pyq',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedResourcesRoute = AuthenticatedResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRevisionRoute = AuthenticatedRevisionRouteImport.update({
   id: '/revision',
   path: '/revision',
@@ -277,6 +284,12 @@ const AuthenticatedAdminQuestionsRoute =
   AuthenticatedAdminQuestionsRouteImport.update({
     id: '/questions',
     path: '/questions',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminResourcesRoute =
+  AuthenticatedAdminResourcesRouteImport.update({
+    id: '/resources',
+    path: '/resources',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
 const AuthenticatedAdminSettingsRoute =
@@ -383,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/pyq': typeof AuthenticatedPyqRoute
+  '/resources': typeof AuthenticatedResourcesRoute
   '/revision': typeof AuthenticatedRevisionRoute
   '/search': typeof AuthenticatedSearchRoute
   '/study': typeof AuthenticatedStudyRoute
@@ -399,6 +413,7 @@ export interface FileRoutesByFullPath {
   '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/admin/questions': typeof AuthenticatedAdminQuestionsRoute
+  '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/support': typeof AuthenticatedAdminSupportRoute
@@ -438,6 +453,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/pyq': typeof AuthenticatedPyqRoute
+  '/resources': typeof AuthenticatedResourcesRoute
   '/revision': typeof AuthenticatedRevisionRoute
   '/search': typeof AuthenticatedSearchRoute
   '/study': typeof AuthenticatedStudyRoute
@@ -454,6 +470,7 @@ export interface FileRoutesByTo {
   '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/admin/questions': typeof AuthenticatedAdminQuestionsRoute
+  '/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/admin/support': typeof AuthenticatedAdminSupportRoute
@@ -496,6 +513,7 @@ export interface FileRoutesById {
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/pyq': typeof AuthenticatedPyqRoute
+  '/_authenticated/resources': typeof AuthenticatedResourcesRoute
   '/_authenticated/revision': typeof AuthenticatedRevisionRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/study': typeof AuthenticatedStudyRoute
@@ -512,6 +530,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/_authenticated/admin/plans': typeof AuthenticatedAdminPlansRoute
   '/_authenticated/admin/questions': typeof AuthenticatedAdminQuestionsRoute
+  '/_authenticated/admin/resources': typeof AuthenticatedAdminResourcesRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/students': typeof AuthenticatedAdminStudentsRoute
   '/_authenticated/admin/support': typeof AuthenticatedAdminSupportRoute
@@ -554,6 +573,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profile'
     | '/pyq'
+    | '/resources'
     | '/revision'
     | '/search'
     | '/study'
@@ -570,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin/insights'
     | '/admin/plans'
     | '/admin/questions'
+    | '/admin/resources'
     | '/admin/settings'
     | '/admin/students'
     | '/admin/support'
@@ -609,6 +630,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profile'
     | '/pyq'
+    | '/resources'
     | '/revision'
     | '/search'
     | '/study'
@@ -625,6 +647,7 @@ export interface FileRouteTypes {
     | '/admin/insights'
     | '/admin/plans'
     | '/admin/questions'
+    | '/admin/resources'
     | '/admin/settings'
     | '/admin/students'
     | '/admin/support'
@@ -666,6 +689,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
     | '/_authenticated/pyq'
+    | '/_authenticated/resources'
     | '/_authenticated/revision'
     | '/_authenticated/search'
     | '/_authenticated/study'
@@ -682,6 +706,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/insights'
     | '/_authenticated/admin/plans'
     | '/_authenticated/admin/questions'
+    | '/_authenticated/admin/resources'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/students'
     | '/_authenticated/admin/support'
@@ -888,6 +913,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPyqRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/resources': {
+      id: '/_authenticated/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof AuthenticatedResourcesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/revision': {
       id: '/_authenticated/revision'
       path: '/revision'
@@ -1007,6 +1039,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminQuestionsRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/resources': {
+      id: '/_authenticated/admin/resources'
+      path: '/resources'
+      fullPath: '/admin/resources'
+      preLoaderRoute: typeof AuthenticatedAdminResourcesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/settings': {
       id: '/_authenticated/admin/settings'
       path: '/settings'
@@ -1116,6 +1155,7 @@ interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminInsightsRoute: typeof AuthenticatedAdminInsightsRoute
   AuthenticatedAdminPlansRoute: typeof AuthenticatedAdminPlansRoute
   AuthenticatedAdminQuestionsRoute: typeof AuthenticatedAdminQuestionsRoute
+  AuthenticatedAdminResourcesRoute: typeof AuthenticatedAdminResourcesRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminStudentsRoute: typeof AuthenticatedAdminStudentsRoute
   AuthenticatedAdminSupportRoute: typeof AuthenticatedAdminSupportRoute
@@ -1132,6 +1172,7 @@ const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren
     AuthenticatedAdminInsightsRoute: AuthenticatedAdminInsightsRoute,
     AuthenticatedAdminPlansRoute: AuthenticatedAdminPlansRoute,
     AuthenticatedAdminQuestionsRoute: AuthenticatedAdminQuestionsRoute,
+    AuthenticatedAdminResourcesRoute: AuthenticatedAdminResourcesRoute,
     AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
     AuthenticatedAdminStudentsRoute: AuthenticatedAdminStudentsRoute,
     AuthenticatedAdminSupportRoute: AuthenticatedAdminSupportRoute,
@@ -1155,6 +1196,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedPyqRoute: typeof AuthenticatedPyqRoute
+  AuthenticatedResourcesRoute: typeof AuthenticatedResourcesRoute
   AuthenticatedRevisionRoute: typeof AuthenticatedRevisionRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
   AuthenticatedStudyRoute: typeof AuthenticatedStudyRoute
@@ -1185,6 +1227,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedPyqRoute: AuthenticatedPyqRoute,
+  AuthenticatedResourcesRoute: AuthenticatedResourcesRoute,
   AuthenticatedRevisionRoute: AuthenticatedRevisionRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
   AuthenticatedStudyRoute: AuthenticatedStudyRoute,

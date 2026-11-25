@@ -12,6 +12,7 @@ const NAV = [
   { to: "/admin/insights", l: "इनसाइट्स", i: Lightbulb },
   { to: "/admin/students", l: "छात्र", i: Users },
   { to: "/admin/academic", l: "कक्षा व विषय", i: BookOpen },
+  { to: "/admin/resources", l: "स्रोत सामग्री", i: ScrollText },
   { to: "/admin/questions", l: "प्रश्न बैंक", i: FileQuestion },
   { to: "/admin/tests", l: "मॉक टेस्ट", i: ClipboardList },
   { to: "/admin/announcements", l: "घोषणाएँ", i: Megaphone },

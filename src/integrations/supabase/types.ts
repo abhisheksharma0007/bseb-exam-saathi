@@ -14,6 +14,71 @@ export type Database = {
   }
   public: {
     Tables: {
+      academic_resources: {
+        Row: {
+          board_code: string
+          class_level: number
+          created_at: string
+          id: string
+          is_official: boolean
+          kind: string
+          medium: string
+          publisher: string
+          session_label: string | null
+          source_url: string
+          status: Database["public"]["Enums"]["content_status"]
+          subject_name: string | null
+          title: string
+          updated_at: string
+          url: string
+          verified_on: string | null
+        }
+        Insert: {
+          board_code: string
+          class_level: number
+          created_at?: string
+          id?: string
+          is_official?: boolean
+          kind: string
+          medium?: string
+          publisher: string
+          session_label?: string | null
+          source_url: string
+          status?: Database["public"]["Enums"]["content_status"]
+          subject_name?: string | null
+          title: string
+          updated_at?: string
+          url: string
+          verified_on?: string | null
+        }
+        Update: {
+          board_code?: string
+          class_level?: number
+          created_at?: string
+          id?: string
+          is_official?: boolean
+          kind?: string
+          medium?: string
+          publisher?: string
+          session_label?: string | null
+          source_url?: string
+          status?: Database["public"]["Enums"]["content_status"]
+          subject_name?: string | null
+          title?: string
+          updated_at?: string
+          url?: string
+          verified_on?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academic_resources_board_code_fkey"
+            columns: ["board_code"]
+            isOneToOne: false
+            referencedRelation: "education_boards"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
       academic_sessions: {
         Row: {
           created_at: string

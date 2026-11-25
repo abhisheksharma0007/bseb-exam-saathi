@@ -21,6 +21,7 @@ export const NAV = [
   { to: "/mistakes", label: "गलती नोटबुक", icon: NotebookPen },
   { to: "/search", label: "खोजें", icon: Search },
   { to: "/study", label: "अध्ययन सामग्री", icon: BookOpen },
+  { to: "/resources", label: "स्रोत लाइब्रेरी", icon: FileText },
   { to: "/practice", label: "MCQ अभ्यास", icon: ListChecks },
   { to: "/pyq", label: "पिछले वर्ष के प्रश्न", icon: FileText },
   { to: "/vvi", label: "VVI प्रश्न", icon: Star },
@@ -51,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const navLinks = NAV.map((n, index) => (
     <div key={n.to}>
-      {[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-5 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}
+      {[0, 6, 15].includes(index) && <p className="px-3 pb-2 pt-5 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}
       <Link to={n.to} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm" activeOptions={{ exact: true }}>
         <span className="nav-chip" data-c={index % 6}><n.icon className="h-[18px] w-[18px]" /></span>{n.label}
       </Link>
@@ -68,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <SheetContent side="left" className="flex w-[85%] max-w-xs flex-col px-3 py-5">
                 <SheetTitle className="px-3 text-left">Exam Saathi</SheetTitle>
                 <SheetDescription className="px-3 text-left">{classLabelForShell(profile)}</SheetDescription>
-                <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 14].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><span className="nav-chip" data-c={index % 6}><n.icon className="h-4 w-4" /></span>{n.label}</Link></SheetClose></div>)}</nav>
+                <nav className="flex-1 overflow-y-auto">{NAV.map((n, index) => <div key={n.to}>{[0, 6, 15].includes(index) && <p className="px-3 pb-2 pt-4 text-xs font-semibold text-muted-foreground">{index === 0 ? "मेरी तैयारी" : index === 6 ? "पढ़ाई और अभ्यास" : "मेरा अकाउंट"}</p>}<SheetClose asChild><Link to={n.to} activeOptions={{ exact: true }} className="app-nav-link flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm"><span className="nav-chip" data-c={index % 6}><n.icon className="h-4 w-4" /></span>{n.label}</Link></SheetClose></div>)}</nav>
                 <Button variant="outline" onClick={signOut}><LogOut /> लॉगआउट</Button>
                 {isStaff && <Button asChild variant="outline"><Link to="/admin"><Shield /> एडमिन पैनल</Link></Button>}
               </SheetContent>
