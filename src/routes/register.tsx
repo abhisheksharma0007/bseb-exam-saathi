@@ -1,8 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { MailCheck } from "lucide-react";
 import { AuthCard, GoogleButton } from "@/components/auth/AuthCard";
 import { StudentFields, prefsError, type StudentPrefs } from "@/components/auth/StudentFields";
 import { Button } from "@/components/ui/button";
@@ -30,7 +29,7 @@ function Register() {
   const [f, setF] = useState({ full_name: "", email: "", mobile: "", password: "" });
   const [p, setP] = useState<StudentPrefs>({ board_code: "", class_level: "", stream: "", medium: "hindi", session_label: "2026-27" });
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
+  const navigate = useNavigate();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,24 +38,16 @@ function Register() {
     const pe = prefsError(p);
     if (pe) return toast.error(pe);
     setBusy(true);
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: r.data.email, password: r.data.password,
       options: { emailRedirectTo: window.location.origin + "/dashboard", data: { full_name: r.data.full_name, mobile: r.data.mobile, ...p } },
     });
     setBusy(false);
     if (error) return toast.error(error.message);
-    setSent(true);
+    if (!data.session) return toast.error("रजिस्टर हो गया — कृपया लॉगिन करें।");
+    toast.success("अकाउंट बन गया!");
+    navigate({ to: "/dashboard" });
   }
-
-  if (sent) return (
-    <AuthCard title="ईमेल चेक करें">
-      <div className="text-center">
-        <MailCheck className="mx-auto h-12 w-12 text-leaf" />
-        <p className="mt-3">हमने <strong>{f.email}</strong> पर कन्फ़र्मेशन लिंक भेजा है। लिंक पर क्लिक करते ही आप अपने डैशबोर्ड पर पहुँच जाएँगे।</p>
-        <p className="mt-2 text-sm text-muted-foreground">ईमेल न दिखे तो स्पैम फ़ोल्डर देखें।</p>
-      </div>
-    </AuthCard>
-  );
 
   return (
     <AuthCard title="अकाउंट बनाएँ" subtitle="आपके बोर्ड की तैयारी, आपके हिसाब से">
