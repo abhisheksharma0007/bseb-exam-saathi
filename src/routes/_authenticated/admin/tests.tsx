@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/tests")({ head: () => ({ meta: [{"title": "मॉक टेस्ट प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "मॉक टेस्ट तैयार करें और परिणाम देखें।"}, {"property": "og:title", "content": "मॉक टेस्ट प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "मॉक टेस्ट तैयार करें और परिणाम देखें।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Tests });
+export const Route = createFileRoute("/_authenticated/admin/tests")({ head: () => ({ meta: [{"title": "मॉक टेस्ट प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "मॉक टेस्ट तैयार करें और परिणाम देखें।"}, {"property": "og:title", "content": "मॉक टेस्ट प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "मॉक टेस्ट तैयार करें और परिणाम देखें।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Tests });
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 
 function Tests() {

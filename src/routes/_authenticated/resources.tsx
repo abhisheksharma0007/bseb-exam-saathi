@@ -7,7 +7,7 @@ import { RESOURCE_KINDS } from "@/lib/resources";
 
 export const Route = createFileRoute("/_authenticated/resources")({
   validateSearch: (s: Record<string, unknown>): { subject?: string; kind?: string } => ({ ...(typeof s.subject === "string" ? { subject: s.subject } : {}), ...(typeof s.kind === "string" && s.kind in RESOURCE_KINDS ? { kind: s.kind } : {}) }),
-  head: () => ({ meta: [{ title: "स्रोत लाइब्रेरी — Bihar Board Exam Saathi" }, { name: "description", content: "CBSE और आपके बोर्ड के स्रोत-सहित पाठ्यक्रम, सैंपल पेपर, अंकन योजनाएँ और सार्वजनिक वीडियो क्लास।" }, { property: "og:title", content: "स्रोत लाइब्रेरी — Bihar Board Exam Saathi" }, { property: "og:description", content: "बोर्ड, कक्षा, विषय और सत्र के अनुसार स्रोत-सहित अध्ययन सामग्री।" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "स्रोत लाइब्रेरी — Exam Saathi" }, { name: "description", content: "CBSE और आपके बोर्ड के स्रोत-सहित पाठ्यक्रम, सैंपल पेपर, अंकन योजनाएँ और सार्वजनिक वीडियो क्लास।" }, { property: "og:title", content: "स्रोत लाइब्रेरी — Exam Saathi" }, { property: "og:description", content: "बोर्ड, कक्षा, विषय और सत्र के अनुसार स्रोत-सहित अध्ययन सामग्री।" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Resources,
 });
 

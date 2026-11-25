@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DeletionRequests } from "@/components/admin/DeletionRequests";
 
-export const Route = createFileRoute("/_authenticated/admin/support")({ head: () => ({ meta: [{"title": "सपोर्ट प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "छात्रों की शिकायत और सामग्री सुधार अनुरोध।"}, {"property": "og:title", "content": "सपोर्ट प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों की शिकायत और सामग्री सुधार अनुरोध।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: SupportAdmin });
+export const Route = createFileRoute("/_authenticated/admin/support")({ head: () => ({ meta: [{"title": "सपोर्ट प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "छात्रों की शिकायत और सामग्री सुधार अनुरोध।"}, {"property": "og:title", "content": "सपोर्ट प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों की शिकायत और सामग्री सुधार अनुरोध।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: SupportAdmin });
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 
 function SupportAdmin() {

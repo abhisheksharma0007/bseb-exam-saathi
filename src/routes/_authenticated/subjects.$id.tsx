@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ResourceShelf } from "@/components/app/ResourceLibrary";
 
 export const Route = createFileRoute("/_authenticated/subjects/$id")({
-  head: () => ({ meta: [{"title": "विषय के अध्याय — Bihar Board Exam Saathi"}, {"name": "description", "content": "अध्याय-वार पढ़ाई"}, {"property": "og:title", "content": "विषय के अध्याय — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "अध्याय-वार पढ़ाई"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "विषय के अध्याय — Exam Saathi"}, {"name": "description", "content": "अध्याय-वार पढ़ाई"}, {"property": "og:title", "content": "विषय के अध्याय — Exam Saathi"}, {"property": "og:description", "content": "अध्याय-वार पढ़ाई"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Subject,
 });
 

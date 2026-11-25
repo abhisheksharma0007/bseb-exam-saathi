@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
-export const Route = createFileRoute("/_authenticated/admin/plans")({ head: () => ({ meta: [{"title": "प्लान प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "प्लान, कीमत और उपयोग सीमा का प्रबंधन।"}, {"property": "og:title", "content": "प्लान प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "प्लान, कीमत और उपयोग सीमा का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Plans });
+export const Route = createFileRoute("/_authenticated/admin/plans")({ head: () => ({ meta: [{"title": "प्लान प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "प्लान, कीमत और उपयोग सीमा का प्रबंधन।"}, {"property": "og:title", "content": "प्लान प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "प्लान, कीमत और उपयोग सीमा का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Plans });
 
 function Plans() {
   const qc = useQueryClient();

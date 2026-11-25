@@ -4,8 +4,8 @@ import { LegalPage } from "@/components/site/PublicLayout";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
-    { title: "संपर्क करें — Bihar Board Exam Saathi" }, { name: "description", content: "Bihar Board Exam Saathi टीम से संपर्क करें — सवाल, सुझाव या सामग्री सुधार।" },
-    { property: "og:title", content: "संपर्क करें — Bihar Board Exam Saathi" }, { property: "og:description", content: "सवाल, सुझाव या सामग्री सुधार के लिए हमसे जुड़ें।" },
+    { title: "संपर्क करें — Exam Saathi" }, { name: "description", content: "Exam Saathi टीम से संपर्क करें — सवाल, सुझाव या सामग्री सुधार।" },
+    { property: "og:title", content: "संपर्क करें — Exam Saathi" }, { property: "og:description", content: "सवाल, सुझाव या सामग्री सुधार के लिए हमसे जुड़ें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: () => (

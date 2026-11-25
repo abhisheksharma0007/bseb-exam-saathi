@@ -15,7 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/chapters/$id")({
-  head: () => ({ meta: [{"title": "अध्याय — Bihar Board Exam Saathi"}, {"name": "description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:title", "content": "अध्याय — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "अध्याय — Exam Saathi"}, {"name": "description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:title", "content": "अध्याय — Exam Saathi"}, {"property": "og:description", "content": "नोट्स, प्रश्न, अभ्यास, फ़्लैशकार्ड और टेस्ट"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Chapter,
 });
 

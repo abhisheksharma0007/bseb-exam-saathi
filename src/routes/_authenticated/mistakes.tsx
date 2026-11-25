@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/mistakes")({
-  head: () => ({ meta: [{"title": "गलती नोटबुक — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपके गलत उत्तर, गलती के प्रकार और दोबारा अभ्यास"}, {"property": "og:title", "content": "गलती नोटबुक — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपके गलत उत्तर, गलती के प्रकार और दोबारा अभ्यास"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "गलती नोटबुक — Exam Saathi"}, {"name": "description", "content": "आपके गलत उत्तर, गलती के प्रकार और दोबारा अभ्यास"}, {"property": "og:title", "content": "गलती नोटबुक — Exam Saathi"}, {"property": "og:description", "content": "आपके गलत उत्तर, गलती के प्रकार और दोबारा अभ्यास"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Mistakes,
 });
 

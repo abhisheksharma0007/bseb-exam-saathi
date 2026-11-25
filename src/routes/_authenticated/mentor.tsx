@@ -16,7 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/mentor")({
-  head: () => ({ meta: [{"title": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:title", "content": "मेरा Exam Mentor — तैयारी स्कोर — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "मेरा Exam Mentor — तैयारी स्कोर — Exam Saathi"}, {"name": "description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:title", "content": "मेरा Exam Mentor — तैयारी स्कोर — Exam Saathi"}, {"property": "og:description", "content": "आपके असली अभ्यास डेटा पर आधारित तैयारी स्कोर और आज का प्लान"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Mentor,
 });
 

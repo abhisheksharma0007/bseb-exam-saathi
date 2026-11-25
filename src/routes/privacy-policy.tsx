@@ -4,13 +4,13 @@ import { DISCLAIMER, DISCLAIMER_HI } from "@/lib/labels";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({ meta: [
-    { title: "गोपनीयता नीति (Privacy Policy) — Bihar Board Exam Saathi" }, { name: "description", content: "Bihar Board Exam Saathi आपकी जानकारी कैसे इकट्ठा, उपयोग और सुरक्षित करता है।" },
-    { property: "og:title", content: "गोपनीयता नीति (Privacy Policy) — Bihar Board Exam Saathi" }, { property: "og:description", content: "Bihar Board Exam Saathi आपकी जानकारी कैसे इकट्ठा, उपयोग और सुरक्षित करता है।" },
+    { title: "गोपनीयता नीति (Privacy Policy) — Exam Saathi" }, { name: "description", content: "Exam Saathi आपकी जानकारी कैसे इकट्ठा, उपयोग और सुरक्षित करता है।" },
+    { property: "og:title", content: "गोपनीयता नीति (Privacy Policy) — Exam Saathi" }, { property: "og:description", content: "Exam Saathi आपकी जानकारी कैसे इकट्ठा, उपयोग और सुरक्षित करता है।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: () => (
     <LegalPage title="गोपनीयता नीति (Privacy Policy)">
-      <p>यह नीति Bihar Board Exam Saathi की वर्तमान वेबसाइट और इसी सेवा से जुड़ने वाले student accounts पर लागू है। Native Android app अभी जारी नहीं हुआ है; उसके अंतिम device permissions और SDK disclosures रिलीज़ से पहले जोड़े जाएँगे।</p>
+      <p>यह नीति Exam Saathi की वर्तमान वेबसाइट और इसी सेवा से जुड़ने वाले student accounts पर लागू है। Native Android app अभी जारी नहीं हुआ है; उसके अंतिम device permissions और SDK disclosures रिलीज़ से पहले जोड़े जाएँगे।</p>
       <h2>अकाउंट और पढ़ाई का डेटा</h2><p>हम नाम, ईमेल, वैकल्पिक मोबाइल नंबर, कक्षा, stream, medium, session, आपकी पढ़ाई की पसंद, MCQ उत्तर, टेस्ट, प्रगति, bookmarks, revision, AI बातचीत, reports, support requests और plan status रखते हैं। इसका उपयोग login, सही सामग्री, प्रगति, limits और सहायता के लिए होता है। यह डेटा Lovable Cloud पर रखा जाता है। पासवर्ड सादे पाठ में नहीं रखे जाते। अधिकृत staff support, moderation और account administration के लिए ज़रूरी डेटा देख सकते हैं।</p>
       <h2>Login और device storage</h2><p>ईमेल/password login उपलब्ध है। Google login चुनने पर Google और Lovable sign-in service से पहचान की पुष्टि होती है। वेबसाइट आपके browser में session token और cached पढ़ाई संबंधी preferences रखती है ताकि login जारी रहे। लॉगआउट पर app का user-specific cache साफ़ होता है। Google Fonts से font files आने पर Google को network request मिलती है।</p>
       <h2>AI, फ़ोटो और आवाज़</h2><p>आपके सवाल, बातचीत का चुना हुआ हिस्सा, भेजी गई image/PDF और ज़रूरी study context Lovable AI Gateway के माध्यम से configured AI provider को भेजे जाते हैं। उत्तर और usage/error records सेवा में रखे जाते हैं। AI provider की स्वतंत्र retention उसकी नीति पर निर्भर है। संवेदनशील व्यक्तिगत जानकारी, पहचान पत्र या पासवर्ड न भेजें। फ़ोटो तभी पढ़ी जाती है जब आप उसे चुनते हैं। आवाज़ पहचान आपके browser/device की speech service पर निर्भर है; आवाज़ उस सेवा को भेजी जा सकती है। बोलकर पढ़ना device/browser की speech synthesis service उपयोग करता है।</p>

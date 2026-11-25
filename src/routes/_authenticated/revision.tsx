@@ -9,7 +9,7 @@ import { Card, Empty, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/revision")({
-  head: () => ({ meta: [{"title": "आज का रिवीजन — Bihar Board Exam Saathi"}, {"name": "description", "content": "स्पेस्ड रिवीजन: सही समय पर कमज़ोर प्रश्नों को दोहराएँ"}, {"property": "og:title", "content": "आज का रिवीजन — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "स्पेस्ड रिवीजन: सही समय पर कमज़ोर प्रश्नों को दोहराएँ"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "आज का रिवीजन — Exam Saathi"}, {"name": "description", "content": "स्पेस्ड रिवीजन: सही समय पर कमज़ोर प्रश्नों को दोहराएँ"}, {"property": "og:title", "content": "आज का रिवीजन — Exam Saathi"}, {"property": "og:description", "content": "स्पेस्ड रिवीजन: सही समय पर कमज़ोर प्रश्नों को दोहराएँ"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Revision,
 });
 

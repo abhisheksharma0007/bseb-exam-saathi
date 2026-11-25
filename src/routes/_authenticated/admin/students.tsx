@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/students")({ head: () => ({ meta: [{"title": "छात्र प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "छात्रों की जानकारी और प्रगति का प्रबंधन।"}, {"property": "og:title", "content": "छात्र प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों की जानकारी और प्रगति का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Students });
+export const Route = createFileRoute("/_authenticated/admin/students")({ head: () => ({ meta: [{"title": "छात्र प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "छात्रों की जानकारी और प्रगति का प्रबंधन।"}, {"property": "og:title", "content": "छात्र प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों की जानकारी और प्रगति का प्रबंधन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Students });
 const PAGE = 25;
 const ROLES = ["super_admin", "content_admin", "question_editor", "support_admin"] as const;
 

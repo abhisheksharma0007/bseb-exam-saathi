@@ -13,9 +13,9 @@ import sSan from "@/assets/icons/sub-sanskrit.webp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bihar Board Exam Saathi — CBSE और BSEB 10वीं–12वीं की तैयारी" },
+      { title: "Exam Saathi — CBSE और BSEB 10वीं–12वीं की तैयारी" },
       { name: "description", content: "CBSE, BSEB और अन्य बोर्ड की कक्षा 10 और 12 (Science, Arts, Commerce) के लिए अध्याय-वार नोट्स, MCQ, PYQ, मॉक टेस्ट, Exam Mentor और हिंदी में AI Teacher।" },
-      { property: "og:title", content: "Bihar Board Exam Saathi — पढ़ो स्मार्ट, बोर्ड में स्कोर करो" },
+      { property: "og:title", content: "Exam Saathi — पढ़ो स्मार्ट, बोर्ड में स्कोर करो" },
       { property: "og:description", content: "भारत के बोर्ड छात्रों के लिए हिंदी-प्रथम परीक्षा तैयारी ऐप — AI Teacher, MCQ, PYQ और मॉक टेस्ट।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,7 +43,7 @@ const steps = [
 ];
 
 const faqs = [
-  ["क्या यह किसी बोर्ड की आधिकारिक वेबसाइट है?", "नहीं। Bihar Board Exam Saathi एक स्वतंत्र तैयारी मंच है, CBSE, BSEB, किसी अन्य बोर्ड या सरकारी संस्था से संबद्ध नहीं है। आधिकारिक सूचना के लिए अपने बोर्ड की वेबसाइट देखें।"],
+  ["क्या यह किसी बोर्ड की आधिकारिक वेबसाइट है?", "नहीं। Exam Saathi एक स्वतंत्र तैयारी मंच है, CBSE, BSEB, किसी अन्य बोर्ड या सरकारी संस्था से संबद्ध नहीं है। आधिकारिक सूचना के लिए अपने बोर्ड की वेबसाइट देखें।"],
   ["क्या यह मुफ़्त है?", "हाँ, फ्री प्लान में नोट्स, अभ्यास और रोज़ सीमित AI सवाल मिलते हैं। अतिरिक्त सुविधाओं के लिए प्लान पेज देखें।"],
   ["AI से बने प्रश्न कैसे पहचानें?", "हर प्रश्न पर स्रोत का लेबल होता है। अभ्यास या AI प्रश्नों को कभी आधिकारिक नहीं बताया जाता।"],
   ["क्या हिंदी माध्यम में पढ़ सकते हैं?", "बिल्कुल — पूरा ऐप हिंदी-प्रथम है, English माध्यम भी उपलब्ध है।"],
@@ -66,10 +66,10 @@ function Home() {
           <div>
             <span className="hx-stamp">CBSE + BSEB · कक्षा 10 &amp; 12</span>
             <h1 className="hx-title mt-5">
-              रट्टा नहीं,<br />
-              <span className="hx-under">सही तैयारी</span>
+              Exam<br />
+              <span className="hx-under">Saathi</span>
               <svg viewBox="0 0 300 20" className="hx-scribble" aria-hidden><path d="M4 14 C 70 2, 150 2, 296 10" /></svg>
-              <span className="hx-title-sm">आपके बोर्ड के लिए।</span>
+              <span className="hx-title-sm">आपका बोर्ड। आपकी तैयारी।</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
               अध्याय-वार नोट्स, असली PYQ, मॉक टेस्ट और आपका अपना <b className="text-navy">AI Teacher</b> — जो आपकी गलतियों से सीखकर बताता है कि आज क्या पढ़ना है।

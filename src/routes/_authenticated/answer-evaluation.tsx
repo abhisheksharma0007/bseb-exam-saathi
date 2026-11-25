@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/answer-evaluation")({
-  head: () => ({ meta: [{"title": "AI उत्तर जाँच — Bihar Board Exam Saathi"}, {"name": "description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:title", "content": "AI उत्तर जाँच — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "AI उत्तर जाँच — Exam Saathi"}, {"name": "description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:title", "content": "AI उत्तर जाँच — Exam Saathi"}, {"property": "og:description", "content": "हस्तलिखित उत्तर की फ़ोटो से फ़ीडबैक"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Evaluate,
 });
 

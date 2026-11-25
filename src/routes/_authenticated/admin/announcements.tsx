@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 
-export const Route = createFileRoute("/_authenticated/admin/announcements")({ head: () => ({ meta: [{"title": "घोषणा प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "छात्रों के लिए घोषणाएँ और सूचनाएँ।"}, {"property": "og:title", "content": "घोषणा प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों के लिए घोषणाएँ और सूचनाएँ।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Ann });
+export const Route = createFileRoute("/_authenticated/admin/announcements")({ head: () => ({ meta: [{"title": "घोषणा प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "छात्रों के लिए घोषणाएँ और सूचनाएँ।"}, {"property": "og:title", "content": "घोषणा प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "छात्रों के लिए घोषणाएँ और सूचनाएँ।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Ann });
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 const empty = { title: "", body: "", category: "platform", target_class: "", target_stream: "", target_medium: "", source_url: "", is_official: false, status: "published", publish_at: "" };
 

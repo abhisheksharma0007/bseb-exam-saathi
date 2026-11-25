@@ -16,7 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { DeleteAccountPanel } from "@/components/app/DeleteAccountPanel";
 
 export const Route = createFileRoute("/_authenticated/profile")({
-  head: () => ({ meta: [{"title": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:title", "content": "प्रोफ़ाइल और प्रगति — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "प्रोफ़ाइल और प्रगति — Exam Saathi"}, {"name": "description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:title", "content": "प्रोफ़ाइल और प्रगति — Exam Saathi"}, {"property": "og:description", "content": "आपकी जानकारी और प्रगति"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Profile,
 });
 

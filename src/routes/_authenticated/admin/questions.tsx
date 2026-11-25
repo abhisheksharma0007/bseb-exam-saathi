@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/questions")({ head: () => ({ meta: [{"title": "प्रश्न बैंक प्रबंधन — Bihar Board Exam Saathi Admin"}, {"name": "description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:title", "content": "प्रश्न बैंक प्रबंधन — Bihar Board Exam Saathi Admin"}, {"property": "og:description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Questions });
+export const Route = createFileRoute("/_authenticated/admin/questions")({ head: () => ({ meta: [{"title": "प्रश्न बैंक प्रबंधन — Exam Saathi Admin"}, {"name": "description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:title", "content": "प्रश्न बैंक प्रबंधन — Exam Saathi Admin"}, {"property": "og:description", "content": "प्रश्नों का आयात, सत्यापन और प्रकाशन।"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}, {"name": "robots", "content": "noindex"}] }), component: Questions });
 const sel = "h-9 rounded-lg border bg-card px-2 text-sm";
 const PAGE = 30;
 const COLS = "id, chapter_id, subject_id, qtype, question_text, options, difficulty, medium, marks, source_type, source_reference, year, is_vvi, status, model_answer, subjects!inner(name_hi, class_level, stream, board_code)";

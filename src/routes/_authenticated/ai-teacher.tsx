@@ -15,7 +15,7 @@ import { ContentReportButton } from "@/components/app/ContentReportButton";
 
 export const Route = createFileRoute("/_authenticated/ai-teacher")({
   validateSearch: z.object({ chapter: z.string().optional() }),
-  head: () => ({ meta: [{"title": "Bihar Board AI Teacher — Bihar Board Exam Saathi"}, {"name": "description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:title", "content": "Bihar Board AI Teacher — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "AI Teacher — Exam Saathi"}, {"name": "description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:title", "content": "AI Teacher — Exam Saathi"}, {"property": "og:description", "content": "हिंदी में डाउट पूछें, फ़ोटो से सवाल हल करें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Teacher,
 });
 
@@ -101,7 +101,7 @@ function Teacher() {
             <div className="teacher-intro mx-auto max-w-lg">
               <img src={ICONS3D.ai} alt="" width={160} height={160} className="teacher-hero-bot" />
               <h1 className="text-center font-display text-3xl font-extrabold text-navy">आज क्या <span className="text-saffron">पढ़ें?</span></h1>
-              <p className="mt-1 text-center text-sm text-muted-foreground">आपका Bihar Board AI Teacher</p>
+              <p className="mt-1 text-center text-sm text-muted-foreground">आपका AI Teacher</p>
               <div className="mt-4 grid grid-cols-2 gap-2">{STARTERS.map((s, index) => { const img = [ICONS3D.study, ICONS3D.mcq, ICONS3D.paper, ICONS3D.vvi][index] ?? ICONS3D.study; return <button type="button" key={s} onClick={() => send(s)} className="teacher-starter" data-c={index}><img src={img} alt="" width={160} height={160} loading="lazy" /><span>{s}</span><ArrowUpRight className="teacher-starter-arrow h-4 w-4" /></button>; })}</div>
             </div>
           )}

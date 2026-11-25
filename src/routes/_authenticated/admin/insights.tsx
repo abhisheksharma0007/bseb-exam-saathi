@@ -7,7 +7,7 @@ import { Card, ErrorBox, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/admin/insights")({
-  head: () => ({ meta: [{"title": "इनसाइट्स — Admin — Bihar Board Exam Saathi"}, {"name": "description", "content": "असली छात्र डेटा से कार्रवाई योग्य इनसाइट्स"}, {"property": "og:title", "content": "इनसाइट्स — Admin — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "असली छात्र डेटा से कार्रवाई योग्य इनसाइट्स"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "इनसाइट्स — Admin — Exam Saathi"}, {"name": "description", "content": "असली छात्र डेटा से कार्रवाई योग्य इनसाइट्स"}, {"property": "og:title", "content": "इनसाइट्स — Admin — Exam Saathi"}, {"property": "og:description", "content": "असली छात्र डेटा से कार्रवाई योग्य इनसाइट्स"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Insights,
 });
 

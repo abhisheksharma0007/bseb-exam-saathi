@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/search")({
   validateSearch: z.object({ q: z.string().optional() }),
-  head: () => ({ meta: [{"title": "खोजें — Bihar Board Exam Saathi"}, {"name": "description", "content": "विषय, अध्याय, नोट्स, PYQ और VVI प्रश्न खोजें"}, {"property": "og:title", "content": "खोजें — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "विषय, अध्याय, नोट्स, PYQ और VVI प्रश्न खोजें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "खोजें — Exam Saathi"}, {"name": "description", "content": "विषय, अध्याय, नोट्स, PYQ और VVI प्रश्न खोजें"}, {"property": "og:title", "content": "खोजें — Exam Saathi"}, {"property": "og:description", "content": "विषय, अध्याय, नोट्स, PYQ और VVI प्रश्न खोजें"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: SearchPage,
 });
 

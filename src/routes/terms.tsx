@@ -4,8 +4,8 @@ import { DISCLAIMER, DISCLAIMER_HI } from "@/lib/labels";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({ meta: [
-    { title: "नियम और शर्तें (Terms) — Bihar Board Exam Saathi" }, { name: "description", content: "Bihar Board Exam Saathi के उपयोग के नियम और शर्तें।" },
-    { property: "og:title", content: "नियम और शर्तें (Terms) — Bihar Board Exam Saathi" }, { property: "og:description", content: "Bihar Board Exam Saathi के उपयोग के नियम और शर्तें।" },
+    { title: "नियम और शर्तें (Terms) — Exam Saathi" }, { name: "description", content: "Exam Saathi के उपयोग के नियम और शर्तें।" },
+    { property: "og:title", content: "नियम और शर्तें (Terms) — Exam Saathi" }, { property: "og:description", content: "Exam Saathi के उपयोग के नियम और शर्तें।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: () => (

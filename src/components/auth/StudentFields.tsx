@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { academicPrefsError, boardsQuery, type AcademicPrefs } from "@/lib/academics";
+import { academicPrefsError, type AcademicPrefs } from "@/lib/academics";
 import { ICONS3D } from "@/lib/icons3d";
+import { BoardSelect } from "@/components/app/BoardSelect";
 
 export type StudentPrefs = AcademicPrefs;
 
@@ -16,7 +17,6 @@ const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => v
 );
 
 export function StudentFields({ v, set }: { v: StudentPrefs; set: (p: StudentPrefs) => void }) {
-  const boards = useQuery(boardsQuery);
   const sessions = useQuery({ queryKey: ["student-sessions"], queryFn: async () => {
     const { data, error } = await supabase.from("academic_sessions").select("label").order("label", { ascending: false });
     if (error) throw error;
@@ -28,11 +28,7 @@ export function StudentFields({ v, set }: { v: StudentPrefs; set: (p: StudentPre
       <div className="border-b pb-4">
         <div className="mb-3 flex items-center gap-3"><img src={ICONS3D.study} alt="" width={44} height={44} /><div><p className="font-bold text-navy">आपका बोर्ड, आपकी तैयारी</p><p className="text-xs text-muted-foreground">कक्षा 10 और 12 · भारत</p></div></div>
         <Label htmlFor="student-board">शिक्षा बोर्ड</Label>
-        <select id="student-board" aria-label="शिक्षा बोर्ड" value={v.board_code} disabled={boards.isPending} onChange={(e) => set({ ...v, board_code: e.target.value })} className="mt-2 h-12 w-full rounded-md border bg-card px-3 text-sm font-semibold">
-          <option value="">{boards.isPending ? "बोर्ड लोड हो रहे हैं…" : "अपना बोर्ड चुनें"}</option>
-          {boards.data?.map((b) => <option key={b.code} value={b.code}>{b.name_hi} · {b.region}</option>)}
-        </select>
-        {boards.isError && <p className="mt-2 text-sm text-destructive">बोर्ड नहीं मिले। <Button type="button" variant="link" size="sm" onClick={() => boards.refetch()}>फिर कोशिश करें</Button></p>}
+        <div className="mt-2"><BoardSelect id="student-board" label="शिक्षा बोर्ड" value={v.board_code} onChange={(board_code) => set({ ...v, board_code })} /></div>
       </div>
       <div>
         <Label>कक्षा</Label>

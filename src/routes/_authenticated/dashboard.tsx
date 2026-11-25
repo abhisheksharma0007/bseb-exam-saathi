@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ICONS3D, subjectIcon } from "@/lib/icons3d";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{"title": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"name": "description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:title", "content": "डैशबोर्ड — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "डैशबोर्ड — Exam Saathi"}, {"name": "description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:title", "content": "डैशबोर्ड — Exam Saathi"}, {"property": "og:description", "content": "आपकी तैयारी का सारांश"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: Dashboard,
 });
 

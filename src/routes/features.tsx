@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/features")({
   head: () => ({ meta: [
-    { title: "सुविधाएँ — Bihar Board Exam Saathi" }, { name: "description", content: "नोट्स, MCQ इंजन, PYQ, VVI, मॉक टेस्ट, AI Teacher, उत्तर जाँच और स्टडी प्लानर।" },
-    { property: "og:title", content: "सुविधाएँ — Bihar Board Exam Saathi" }, { property: "og:description", content: "बोर्ड परीक्षा तैयारी की हर ज़रूरी सुविधा एक जगह।" },
+    { title: "सुविधाएँ — Exam Saathi" }, { name: "description", content: "नोट्स, MCQ इंजन, PYQ, VVI, मॉक टेस्ट, AI Teacher, उत्तर जाँच और स्टडी प्लानर।" },
+    { property: "og:title", content: "सुविधाएँ — Exam Saathi" }, { property: "og:description", content: "बोर्ड परीक्षा तैयारी की हर ज़रूरी सुविधा एक जगह।" },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   component: Features,

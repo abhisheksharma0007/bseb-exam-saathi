@@ -7,7 +7,7 @@ import { Card, Empty, ErrorBox, PageHeader } from "@/components/app/ui";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/_authenticated/mock-tests/")({
-  head: () => ({ meta: [{"title": "मॉक टेस्ट — Bihar Board Exam Saathi"}, {"name": "description", "content": "फुल, विषय, अध्याय और मॉडल पेपर टेस्ट"}, {"property": "og:title", "content": "मॉक टेस्ट — Bihar Board Exam Saathi"}, {"property": "og:description", "content": "फुल, विषय, अध्याय और मॉडल पेपर टेस्ट"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "मॉक टेस्ट — Exam Saathi"}, {"name": "description", "content": "फुल, विषय, अध्याय और मॉडल पेपर टेस्ट"}, {"property": "og:title", "content": "मॉक टेस्ट — Exam Saathi"}, {"property": "og:description", "content": "फुल, विषय, अध्याय और मॉडल पेपर टेस्ट"}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   component: MockTests,
 });
 
