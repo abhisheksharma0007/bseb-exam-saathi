@@ -31,13 +31,13 @@ question answers must never be exposed client-side.
   `POST https://bseb-exam-saathi.lovable.app/api/public/mobile/ai-teacher`
   with a bearer session token. No purchase CTAs.
 - `app.json` — name **Exam Saathi**, slug `exam-saathi`, version `1.0.0`,
-  Android package `com.examsaathi.app`
+  Android package `com.examssaathi.app`
 - `eas.json` — `production` builds an **AAB**, `development` / `preview`
   build an **APK**
 
 ## Android package name — read this first
 
-`com.examsaathi.app` is set in `app.json` (`android.package`) and in
+`com.examssaathi.app` is set in `app.json` (`android.package`) and in
 `eas.json` via the same app config. **It can only be changed before the
 first Play Store upload.** After the first upload to a Play Console
 account, the package name is fixed forever for that app listing. If the
