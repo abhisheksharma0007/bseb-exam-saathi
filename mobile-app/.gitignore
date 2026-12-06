@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+*.jks
+*.keystore
+
+# Env - never commit real keys
+.env
+.env.local
+.env.*.local
+
+# EAS / Play Store secrets - never commit
+play-service-account.json
+*.p8
+*.p12
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
