@@ -100,12 +100,12 @@ export default function Home() {
         </TouchableOpacity>
       ) : (
         <>
-          <Link href="/(auth)/register" asChild>
+          <Link href="/register" asChild>
             <TouchableOpacity style={styles.primary}>
               <Text style={styles.primaryText}>मुफ़्त शुरू करें →</Text>
             </TouchableOpacity>
           </Link>
-          <Link href="/(auth)/login" asChild>
+          <Link href="/login" asChild>
             <TouchableOpacity style={styles.ghost}>
               <Text style={styles.ghostText}>लॉगिन करें</Text>
             </TouchableOpacity>
@@ -146,7 +146,7 @@ export default function Home() {
       <Text style={styles.kicker}>अपना बोर्ड चुनें</Text>
       <View style={styles.boardRow}>
         {['CBSE', 'BSEB', 'CISCE', 'NIOS', 'State Boards'].map((b) => (
-          <Link key={b} href="/(auth)/register" asChild>
+          <Link key={b} href="/register" asChild>
             <TouchableOpacity style={styles.boardChip}>
               <Text style={styles.boardChipText}>{b}</Text>
             </TouchableOpacity>
@@ -209,7 +209,7 @@ export default function Home() {
       <View style={styles.cta}>
         <Text style={styles.ctaTitle}>आज से शुरू करो, बोर्ड में चमको।</Text>
         <Text style={styles.ctaSub}>फ्री अकाउंट — 30 सेकंड में।</Text>
-        <Link href="/(auth)/register" asChild>
+        <Link href="/register" asChild>
           <TouchableOpacity style={styles.saffron}>
             <Text style={styles.saffronText}>अकाउंट बनाएँ</Text>
           </TouchableOpacity>
