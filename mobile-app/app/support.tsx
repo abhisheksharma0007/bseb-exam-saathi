@@ -1,7 +1,8 @@
 // Support — ticket form + own ticket list (with admin replies and
 // reopen) + the email card as fallback. The support email is still
 // unverified (audit §7.3) — the note says so honestly.
-import { Linking, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
+import * as Linking from 'expo-linking';
 import { useCallback, useState } from 'react';
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View, StyleSheet } from 'react-native'
 import { EmptyCard, ErrorBox, LoadingView } from '../src/components/Ui';
