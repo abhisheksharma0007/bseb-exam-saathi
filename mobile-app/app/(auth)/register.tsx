@@ -53,13 +53,13 @@ export default function Register() {
     // First signed-up user becomes super_admin via the server signup trigger.
     // Do not decide admin rights on the client.
     if (data.session) {
-      router.replace('/(auth)/onboarding');
+      router.replace('/onboarding');
     } else {
       // Email confirmation required: no session yet.
       Alert.alert(
         'ईमेल देखें',
         'कन्फ़र्मेशन लिंक आपके ईमेल पर भेजा गया है। लिंक से ईमेल वेरिफ़ाई करें, फिर लॉगिन करें।',
-        [{ text: 'ठीक है', onPress: () => router.replace('/(auth)/login') }],
+        [{ text: 'ठीक है', onPress: () => router.replace('/login') }],
       );
     }
   }
@@ -94,7 +94,7 @@ export default function Register() {
       <TouchableOpacity style={common.primaryButton} onPress={onRegister} disabled={busy}>
         <Text style={common.primaryButtonText}>{busy ? 'रुकें…' : 'अकाउंट बनाएँ'}</Text>
       </TouchableOpacity>
-      <Link href="/(auth)/login" style={styles.link}>
+      <Link href="/login" style={styles.link}>
         पहले से अकाउंट है? लॉगिन करें
       </Link>
     </View>
