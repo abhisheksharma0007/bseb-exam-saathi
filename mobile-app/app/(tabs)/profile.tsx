@@ -177,7 +177,7 @@ export default function Profile() {
             </View>
           )}
 
-          <Link href="/(auth)/onboarding" asChild>
+          <Link href="/onboarding" asChild>
             <TouchableOpacity style={common.ghostButton}>
               <Text style={common.ghostButtonText}>बोर्ड / कक्षा बदलें</Text>
             </TouchableOpacity>
