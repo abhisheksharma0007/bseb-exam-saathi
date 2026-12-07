@@ -26,15 +26,15 @@ import { classLabel, mediumLabel } from '../../src/lib/labels';
 import { COLORS, common } from '../../src/lib/theme';
 
 const NAV_CARDS: Array<{ href: string; title: string; desc: string }> = [
-  { href: '/(tabs)/study', title: 'पढ़ाई', desc: 'नोट्स और अध्याय' },
-  { href: '/(tabs)/practice', title: 'MCQ अभ्यास', desc: 'स्मार्ट MCQ और रिवीजन' },
+  { href: '/study', title: 'पढ़ाई', desc: 'नोट्स और अध्याय' },
+  { href: '/practice', title: 'MCQ अभ्यास', desc: 'स्मार्ट MCQ और रिवीजन' },
   { href: '/ai-teacher', title: 'AI Teacher', desc: 'डाउट पूछो, स्टेप-बाय-स्टेप हल पाओ' },
   { href: '/mock-tests', title: 'मॉक टेस्ट', desc: 'असली परीक्षा जैसा टाइमर' },
   { href: '/pyq', title: 'PYQ बैंक', desc: 'पिछले वर्षों के प्रश्न' },
   { href: '/vvi', title: 'VVI प्रश्न', desc: 'सबसे ज़रूरी प्रश्न' },
   { href: '/mistakes', title: 'गलती नोटबुक', desc: 'गलतियों से सीखो' },
   { href: '/revision', title: 'आज का रिवीजन', desc: 'दोहराव — 1 → 3 → 7 → 14 → 30 दिन' },
-  { href: '/(tabs)/mentor', title: 'Exam Mentor', desc: 'आज क्या पढ़ना है' },
+  { href: '/mentor', title: 'Exam Mentor', desc: 'आज क्या पढ़ना है' },
   { href: '/search', title: 'खोजें', desc: 'अध्याय, नोट्स, प्रश्न' },
   { href: '/resources', title: 'अध्ययन सामग्री', desc: 'पाठ्यक्रम, सैंपल पेपर, किताबें' },
   { href: '/leaderboard', title: 'लीडरबोर्ड', desc: 'टॉप छात्र' },
@@ -169,7 +169,7 @@ export default function Dashboard() {
             </Text>
             <TouchableOpacity
               style={styles.linkBtn}
-              onPress={() => router.push('/(tabs)/practice')}
+              onPress={() => router.push('/practice')}
             >
               <Text style={styles.linkBtnText}>आज का अभ्यास शुरू करें →</Text>
             </TouchableOpacity>
@@ -190,7 +190,7 @@ export default function Dashboard() {
                   • महारत {Math.round(w.mastery * 100)}% — रिवीजन करें
                 </Text>
               ))}
-              <TouchableOpacity style={styles.linkBtn} onPress={() => router.push('/(tabs)/mentor')}>
+              <TouchableOpacity style={styles.linkBtn} onPress={() => router.push('/mentor')}>
                 <Text style={styles.linkBtnText}>Mentor में पूरा प्लान देखें →</Text>
               </TouchableOpacity>
             </View>
