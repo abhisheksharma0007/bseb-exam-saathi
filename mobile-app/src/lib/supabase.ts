@@ -21,7 +21,19 @@ if (!supabaseUrl || !supabaseAnonKey || supabaseAnonKey === 'PASTE_PUBLISHABLE_K
   );
 }
 
-export const supabase = createClient(supabaseUrl ?? '', supabaseAnonKey ?? '', {
+// CRASH FIX (Dec 7): EAS cloud builds do NOT upload .env (it is git-ignored),
+// so the anon key is undefined in release builds unless it is set as an EAS
+// secret. supabase-js throws "supabaseKey is required" for an empty key at
+// import time, which closed the app the moment it opened. Use a non-empty
+// placeholder so the client can be created; real calls then fail with 401
+// and screens show honest errors. Set the real key with:
+//   npx eas-cli secret:create --scope project --name EXPO_PUBLIC_SUPABASE_ANON_KEY
+const effectiveAnonKey =
+  supabaseAnonKey && supabaseAnonKey !== 'PASTE_PUBLISHABLE_KEY_HERE'
+    ? supabaseAnonKey
+    : 'missing-key-placeholder';
+
+export const supabase = createClient(supabaseUrl ?? 'https://examssaathi.com/supabase', effectiveAnonKey, {
   auth: {
     storage: SecureStorageAdapter as any,
     autoRefreshToken: true,
