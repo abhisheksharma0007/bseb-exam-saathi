@@ -13,13 +13,13 @@ export default function TabsLayout() {
     supabase.auth.getSession().then(async ({ data }) => {
       if (cancelled) return;
       if (!data.session) {
-        router.replace('/(auth)/login');
+        router.replace('/login');
         return;
       }
       try {
         const p = (await fetchProfile(data.session.user.id)) as { onboarded?: boolean | null } | null;
         if (p && p.onboarded === false) {
-          router.replace('/(auth)/onboarding');
+          router.replace('/onboarding');
         }
       } catch {
         // Profile read failure must not lock the user out of the tabs.
