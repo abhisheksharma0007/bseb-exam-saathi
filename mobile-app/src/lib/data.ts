@@ -578,7 +578,7 @@ export async function fetchTestQuestions(testId: string): Promise<
     .eq('test_id', testId)
     .order('sort_order');
   throwIf(error);
-  return ((data ?? []) as { questions: { id: string; question_text: string; options: unknown; chapter_id: string | null } | null }[])
+  return ((data ?? []) as unknown as { questions: { id: string; question_text: string; options: unknown; chapter_id: string | null } | null }[])
     .map((r) => r.questions)
     .filter((q): q is { id: string; question_text: string; options: unknown; chapter_id: string | null } => !!q);
 }
@@ -620,7 +620,7 @@ export async function fetchMyAttempts(uid: string, limit = 10): Promise<
     .order('submitted_at', { ascending: false })
     .limit(limit);
   throwIf(error);
-  return (data ?? []) as { id: string; test_id: string; started_at: string; submitted_at: string | null; score: number | null; correct: number | null; incorrect: number | null; unattempted: number | null; total: number | null; tests: { title: string } | null }[];
+  return (data ?? []) as unknown as { id: string; test_id: string; started_at: string; submitted_at: string | null; score: number | null; correct: number | null; incorrect: number | null; unattempted: number | null; total: number | null; tests: { title: string } | null }[];
 }
 
 export async function fetchAttempt(id: string): Promise<{
