@@ -48,6 +48,7 @@ use the editor.
 - AI/notes reports use owner-scoped content_reports; MCQs retain question_reports. Why: streamed answers need moderation without changing quiz scoring.
 - Account deletion is an idempotent owner-request RPC followed by authorized server-side staff processing, storage removal, student-data purge and Auth deletion in that order. Why: failures retain a retryable request rather than silently leaving orphaned private data.
 - Native clients use the bearer-verified /api/public/mobile/ai-teacher endpoint, sharing the website teacher handler without purchase CTAs. Why: external native requests cannot rely on website viewer cookies.
+- App emails use Lovable managed sending through the server-only template helper and verified sender domain; never add email queues, browser sends, or custom unsubscribe pages. Why: delivery, suppression and unsubscribe handling stay centralized and secure.
 
 - Academic board choices live in education_boards; profile, subject and test board_code scope selection, while chapters/questions/notes inherit their subject board. Preserve legacy BSEB data, validate test/question board consistency in SQL and never copy syllabus between boards. Why: expansion must not mix curricula or invent content.
 - Source-linked materials live in academic_resources with board/class/subject/session scope, original publisher attribution and staff-only editing; link publisher files instead of rehosting them. Why: students need usable material while admins can replace sources without copying private creator content.

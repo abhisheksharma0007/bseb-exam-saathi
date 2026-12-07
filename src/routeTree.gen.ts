@@ -66,6 +66,7 @@ import { Route as AuthenticatedResultsIdRouteImport } from './routes/_authentica
 import { Route as AuthenticatedSubjectsIndexRouteImport } from './routes/_authenticated/subjects.index'
 import { Route as AuthenticatedSubjectsIdRouteImport } from './routes/_authenticated/subjects.$id'
 import { Route as ApiPublicMobileAiTeacherRouteImport } from './routes/api/public/mobile/ai-teacher'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -371,6 +372,12 @@ const ApiPublicMobileAiTeacherRoute =
     path: '/api/public/mobile/ai-teacher',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -429,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/practice/': typeof AuthenticatedPracticeIndexRoute
   '/subjects/': typeof AuthenticatedSubjectsIndexRoute
   '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -486,6 +494,7 @@ export interface FileRoutesByTo {
   '/practice': typeof AuthenticatedPracticeIndexRoute
   '/subjects': typeof AuthenticatedSubjectsIndexRoute
   '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -546,6 +555,7 @@ export interface FileRoutesById {
   '/_authenticated/practice/': typeof AuthenticatedPracticeIndexRoute
   '/_authenticated/subjects/': typeof AuthenticatedSubjectsIndexRoute
   '/api/public/mobile/ai-teacher': typeof ApiPublicMobileAiTeacherRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -606,6 +616,7 @@ export interface FileRouteTypes {
     | '/practice/'
     | '/subjects/'
     | '/api/public/mobile/ai-teacher'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -663,6 +674,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/subjects'
     | '/api/public/mobile/ai-teacher'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -722,6 +734,7 @@ export interface FileRouteTypes {
     | '/_authenticated/practice/'
     | '/_authenticated/subjects/'
     | '/api/public/mobile/ai-teacher'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -741,6 +754,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ApiAiTeacherRoute: typeof ApiAiTeacherRoute
   ApiPublicMobileAiTeacherRoute: typeof ApiPublicMobileAiTeacherRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1144,6 +1158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMobileAiTeacherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1267,6 +1288,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ApiAiTeacherRoute: ApiAiTeacherRoute,
   ApiPublicMobileAiTeacherRoute: ApiPublicMobileAiTeacherRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
