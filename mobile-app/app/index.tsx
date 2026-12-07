@@ -71,7 +71,10 @@ export default function Home() {
   const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setLoggedIn(!!data.session));
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setLoggedIn(!!data.session))
+      .catch(() => setLoggedIn(false));
   }, []);
 
   return (
