@@ -41,7 +41,7 @@ export default function ForgotPassword() {
       {sent ? (
         <>
           <Text style={styles.sent}>✓ रीसेट लिंक भेज दिया गया है। अपना इनबॉक्स (और स्पैम) देखें।</Text>
-          <TouchableOpacity style={common.primaryButton} onPress={() => router.replace('/(auth)/login')}>
+          <TouchableOpacity style={common.primaryButton} onPress={() => router.replace('/login')}>
             <Text style={common.primaryButtonText}>लॉगिन पेज पर जाएँ</Text>
           </TouchableOpacity>
         </>
