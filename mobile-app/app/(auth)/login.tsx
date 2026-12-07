@@ -41,7 +41,7 @@ export default function Login() {
     try {
       const p = (await fetchProfile(data.user.id)) as { onboarded?: boolean | null } | null;
       if (p && p.onboarded === false) {
-        router.replace('/(auth)/onboarding');
+        router.replace('/onboarding');
         return;
       }
     } catch {
@@ -72,10 +72,10 @@ export default function Login() {
       <TouchableOpacity style={common.primaryButton} onPress={onLogin} disabled={busy}>
         <Text style={common.primaryButtonText}>{busy ? 'रुकें…' : 'लॉगिन करें'}</Text>
       </TouchableOpacity>
-      <Link href="/(auth)/forgot-password" style={styles.link}>
+      <Link href="/forgot-password" style={styles.link}>
         पासवर्ड भूल गए?
       </Link>
-      <Link href="/(auth)/register" style={styles.link}>
+      <Link href="/register" style={styles.link}>
         अकाउंट नहीं है? रजिस्टर करें
       </Link>
       <Text style={common.note}>
